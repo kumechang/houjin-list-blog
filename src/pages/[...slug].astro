@@ -1,0 +1,95 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Toc from '../components/Toc.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE, abs, formatDate, postPath } from '../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'posts'> };
+const { Content, headings } = await render(post);
+const d = post.data;
+
+const others = (await getCollection('posts'))
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+
+const url = abs(postPath(post.id));
+const image = d.ogImage ?? d.heroImage;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    image: image ? [abs(image)] : undefined,
+    datePublished: d.pubDate.toISOString(),
+    dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+    inLanguage: 'ja',
+    keywords: d.tags.length ? d.tags.join(',') : undefined,
+    author: { '@type': 'Person', name: SITE.author },
+    publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: abs('/favicon.svg') } },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'コラム', item: abs('/category/column/') },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  image={image}
+  type="article"
+  publishedTime={d.pubDate}
+  modifiedTime={d.updatedDate ?? d.pubDate}
+  jsonLd={jsonLd}
+>
+  <article class="read">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'コラム', href: '/category/column/' }, { name: d.title }]} />
+    <header class="page-head">
+      <div class="meta">
+        <span>公開: <time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time></span>
+        {d.updatedDate && formatDate(d.updatedDate) !== formatDate(d.pubDate) && (
+          <span>更新: <time datetime={d.updatedDate.toISOString()}>{formatDate(d.updatedDate)}</time></span>
+        )}
+        <span>投稿者: {SITE.author}</span>
+      </div>
+      <h1>{d.title}</h1>
+    </header>
+    {d.heroImage && (
+      <figure class="hero-img">
+        <img src={d.heroImage} alt={d.heroAlt} width={d.heroWidth ?? 850} height={d.heroHeight ?? 550} fetchpriority="high" decoding="async" />
+      </figure>
+    )}
+    <div class="prose">
+      <Toc headings={headings} />
+      <Content />
+    </div>
+
+    <aside class="cta" aria-label="営業リスト販売ショップ">
+      <p>営業リストどっとこむでは、法人名簿を1件1円以下で販売しています。</p>
+      <a class="btn" href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップへ</a>
+    </aside>
+  </article>
+
+  {others.length > 0 && (
+    <section class="container related">
+      <h2>その他のコラム</h2>
+      <ul class="card-grid">{others.map((p) => <PostCard post={p} />)}</ul>
+    </section>
+  )}
+</BaseLayout>

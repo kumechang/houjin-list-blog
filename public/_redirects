@@ -1,0 +1,37 @@
+# 旧WordPressサイトのURLを新サイトへ 301 リダイレクト (Cloudflare Pages / Netlify 形式)
+# SEO評価を引き継ぐため、旧URLが残るものは必ず新URLへ飛ばす。
+
+# フィード
+/feed            /rss.xml  301
+/feed/           /rss.xml  301
+/comments/feed/  /rss.xml  301
+
+# 旧サイトマップ (Rank Math) -> 新サイトマップ
+/sitemap.xml          /sitemap-index.xml  301
+/sitemap_index.xml    /sitemap-index.xml  301
+/wp-sitemap.xml       /sitemap-index.xml  301
+/post-sitemap.xml     /sitemap-index.xml  301
+/page-sitemap.xml     /sitemap-index.xml  301
+/category-sitemap.xml /sitemap-index.xml  301
+
+# 記事が少ない薄いカテゴリ一覧は「コラム」一覧に統合
+/category/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9/  /category/column/  301
+/category/%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/  /category/column/  301
+/category/%E9%A1%A7%E5%AE%A2%E7%8D%B2%E5%BE%97/  /category/column/  301
+/category/%E5%96%B6%E6%A5%AD/  /category/column/  301
+/category/%E3%83%87%E3%83%BC%E3%82%BF%E5%88%86%E6%9E%90/  /category/column/  301
+/category/ec%E3%82%B5%E3%82%A4%E3%83%88/  /category/column/  301
+/category/b2b%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/  /category/column/  301
+/category/b2c%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/  /category/column/  301
+/category/%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/  /category/column/  301
+/category/sns%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/  /category/column/  301
+/category/%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/  /category/column/  301
+/category/%E3%83%AA%E3%82%B9%E3%83%88%E8%B2%A9%E5%A3%B2/  /category/column/  301
+
+# 著者アーカイブ
+/author/admin/  /about/  301
+
+# WordPress 管理系 (存在しないので404でよいが、ボット対策として明示)
+/wp-login.php   /  301
+/wp-admin       /  301
+/wp-admin/      /  301
