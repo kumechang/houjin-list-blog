@@ -34,6 +34,20 @@ heroHeight: 550
 
 目次・パンくず・構造化データ(JSON-LD)・sitemap・RSS・「その他のコラム」は自動生成されます。
 
+## 毎日コラムの自動公開
+
+毎朝(日本時間7時台)、Claude Code のスケジュール起動セッションがコラムを1本書いて公開します。基準は次の文書にまとまっています。
+
+| ファイル | 内容 |
+| --- | --- |
+| `docs/column-guidelines.md` | 編集方針(ありきたりを避ける原則、切り口の型、事実の扱い、SEO設計、商品への誘導) |
+| `docs/daily-runbook.md` | 毎日の手順(テーマ決定 → 執筆 → 検証 → 公開)と、基準を満たせない日の対処 |
+| `docs/topic-log.md` | 公開ログ(テーマ・型・キーワードが重ならないための記録) |
+| `src/data/products.json` | BASE商品データ(商品リンク・件数・価格の根拠) |
+| `scripts/validate-posts.mjs` | 記事の品質チェック (`npm run validate`) |
+
+**商品を追加・価格変更したとき**は、`src/data/products.json` を更新してください(記事内の価格・件数の照合に使います)。
+
 ## SEO 設定の要点
 
 | 項目 | 内容 |
