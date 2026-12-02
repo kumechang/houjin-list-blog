@@ -4,10 +4,11 @@
 //   npm run validate -- <記事のパス>...   指定した記事だけ検証
 //   npm run validate -- --all             旧記事を含む全記事を検証 (監査用)
 // エラーがあれば終了コード1。自動公開の関門として使う。
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 
 const POSTS_DIR = 'src/content/posts';
+const ROOT = '.';
 const products = JSON.parse(readFileSync('src/data/products.json', 'utf8')).products;
 const byId = new Map(products.map((p) => [p.id, p]));
 
@@ -55,6 +56,9 @@ for (const path of files) {
     const n = [...fm.description].length;
     if (n < 60 || n > 150) E(`description は60〜150字 (現在${n}字。目安は90〜120字)`);
   }
+  if (!fm.heroImage) E('heroImage がありません。`node scripts/make-hero.mjs <スラッグ>` でアイキャッチを生成してください');
+  else if (!/^https?:/.test(fm.heroImage) && !existsSync(join(ROOT, 'public', fm.heroImage))) E(`heroImage のファイルが見つかりません: public${fm.heroImage}`);
+  if (fm.heroImage && !fm.heroAlt) E('heroAlt (画像の代替テキスト) がありません');
   if (fm.pubDate) {
     const d = new Date(fm.pubDate);
     if (Number.isNaN(+d)) E('pubDate が日付として読めません');
@@ -64,7 +68,8 @@ for (const path of files) {
   const others = all.filter((p) => p.slug !== slug);
   if (others.some((p) => p.fm.title === fm.title)) E('他の記事と title が重複しています');
   if (others.some((p) => p.fm.description === fm.description)) E('他の記事と description が重複しています');
-  if (!Array.isArray(fm.tags) || fm.tags.length < 2 || fm.tags.length > 6) W('tags は2〜6個');
+  if (!Array.isArray(fm.tags) || fm.tags.length < 3 || fm.tags.length > 6) W('tags は3〜6個にしてください (docs/column-guidelines.md の「タグの付け方」を参照)');
+  else if (!fm.tags.some((t) => ['営業リスト', '法人名簿', '営業先リスト'].includes(t))) W('tags に「営業リスト」「法人名簿」「営業先リスト」のいずれかを入れてください (サイトの軸になる検索キーワード)');
 
   // --- 本文の構造 ---
   const text = plain(body);

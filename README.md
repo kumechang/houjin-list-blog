@@ -23,7 +23,7 @@ description: "検索結果に表示される説明文 (80〜120字目安)"
 pubDate: "2026-12-01T10:00:00+09:00"
 updatedDate: "2026-12-01T10:00:00+09:00"   # 省略可
 tags: ["営業", "マーケティング"]             # 省略可
-heroImage: "/wp-content/uploads/…jpg"        # 省略可 (850x550 推奨)
+heroImage: "/images/posts/<スラッグ>.jpg"   # node scripts/make-hero.mjs <スラッグ> で自動生成
 heroAlt: "画像の説明"
 heroWidth: 850
 heroHeight: 550

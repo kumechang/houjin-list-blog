@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { SITE, abs } from '../lib/site';
+import { getTagPages, tagPath } from '../lib/tags';
+const tagPages = (await getTagPages()).slice(0, 8);
 const description = 'フリーランス、小規模事業者の応援をしたい。その想いでリストの販売をはじめました。';
 ---
 <BaseLayout
@@ -42,6 +44,24 @@ const description = 'フリーランス、小規模事業者の応援をした�
         <li>Amazon AWS</li>
         <li>Node JS</li>
       </ul>
+
+      <h2>営業リストどっとこむが大切にしていること</h2>
+      <ul>
+        <li><strong>低価格</strong>: 1件あたり1円を切る価格設定にしています。駆け出しのフリーランスや小規模事業者の方でも、無理なく営業先を増やせることを大切にしています。</li>
+        <li><strong>細分化</strong>: 全件を詰め込んだリストだけではなく、カテゴリー別・地方別に分けています。営業したい範囲だけを、必要な分だけ購入できます。</li>
+        <li><strong>即利用可能</strong>: お買い上げいただいたリストは、その場でダウンロードしてすぐに使い始めることができます。</li>
+      </ul>
+
+      <h2>取り扱っているリスト</h2>
+      <p>Yahoo!ショッピングの商品カテゴリー別リスト、八地方区分の地方別リスト、Yahoo!ショッピング・au PAY マーケット・カラーミーショップの全件データを、CSVデータで販売しています。リストの種類や価格の目安は<a href="/">トップページ</a>で、最新の商品は<a href={SITE.shopUrl} rel="noopener" target="_blank">ショップ</a>でご確認いただけます。</p>
+
+      <h2>コラムについて</h2>
+      <p>営業リストをどのように活用できるか、事例や計算をもとに<a href="/category/column/">コラム</a>で紹介しています。営業先リストの作り方、職種別のおすすめ業種、リストの選び方など、営業を始めたばかりの方にも役立つ内容を毎日更新しています。</p>
+      {tagPages.length > 0 && (
+        <ul class="tag-list">
+          {tagPages.map(([t, ps]) => <li><a href={tagPath(t)}>{t}<span>{ps.length}</span></a></li>)}
+        </ul>
+      )}
 
       <h2>オンラインショップを見てみる</h2>
       <p>クローラーで集め、使いやすく整形したリストを販売しています。ぜひ1度ショップにご来店ください。</p>

@@ -6,6 +6,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import Toc from '../components/Toc.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE, abs, formatDate, postPath } from '../lib/site';
+import { getTagPages, tagPath } from '../lib/tags';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -21,6 +22,7 @@ const others = (await getCollection('posts'))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
   .slice(0, 3);
 
+const linkable = new Set((await getTagPages()).map(([t]) => t));
 const url = abs(postPath(post.id));
 const image = d.ogImage ?? d.heroImage;
 const jsonLd = [
@@ -71,6 +73,11 @@ const jsonLd = [
         <span>投稿者: {SITE.author}</span>
       </div>
       <h1>{d.title}</h1>
+      {d.tags.length > 0 && (
+        <ul class="tag-list" aria-label="タグ">
+          {d.tags.map((t) => <li>{linkable.has(t) ? <a href={tagPath(t)}>{t}</a> : <span>{t}</span>}</li>)}
+        </ul>
+      )}
     </header>
     {d.heroImage && (
       <figure class="hero-img">

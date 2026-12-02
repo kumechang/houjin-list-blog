@@ -55,6 +55,10 @@ export default defineConfig({
           item.lastmod = newestIso;
           item.changefreq = 'daily';
           item.priority = 0.9;
+        } else if (path.startsWith('/tag/')) {
+          item.lastmod = newestIso;
+          item.changefreq = 'weekly';
+          item.priority = 0.6;
         } else if (path === '/about/') {
           item.changefreq = 'yearly';
           item.priority = 0.5;

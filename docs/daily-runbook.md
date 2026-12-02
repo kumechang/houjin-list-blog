@@ -28,7 +28,16 @@ TZ=Asia/Tokyo date +%F    # 今日の日付(日本時間)
 - 数字は商品データ・出典・明示した仮定だけ。事実確認が必要な記述は `WebSearch`/`WebFetch` で確認し、出典リンクを入れる。
 - 書いたら**一度読み返し**、定型句・空疎な段落・断定的な表現を削る。
 
-## 4. 検証
+## 4. アイキャッチ画像の生成と検証
+
+記事ファイルを保存したら、アイキャッチ画像(1200×630、サイトのデザインに合わせたタイトルカード)を自動生成する。フロントマターに `heroImage` / `heroAlt` / `heroWidth` / `heroHeight` / `ogImage` も自動で追記される。
+
+```bash
+node scripts/make-hero.mjs <スラッグ>    # public/images/posts/<スラッグ>.jpg を生成
+```
+
+生成した画像は Read で開いて、タイトルが見切れていないか・折り返しが不自然でないかを確認する(問題があれば記事の `title` を調整して再生成)。画像ファイルは記事と一緒にコミットする(`git add public/images`)。
+
 
 ```bash
 npm run validate     # エラー0にする。警告も内容を見て直す
@@ -44,7 +53,7 @@ npm run build        # 成功させる
 
 ```bash
 git checkout -b claude/daily-column-$(TZ=Asia/Tokyo date +%F)
-git add src/content/posts docs/topic-log.md
+git add src/content/posts public/images docs/topic-log.md
 git commit -m "コラム追加: <記事タイトル>"
 git push -u origin HEAD
 ```
@@ -63,7 +72,7 @@ git push -u origin HEAD
 3. **`WebSearch` / `WebFetch` が使えない・失敗する**ときは、外部の統計や法令に触れない型(A/C/D/F/G)で書き、「調査・統計」「法律」の記述は入れない。
 4. **ビルドが通らない**ときは、今日の記事のフロントマター・表・リンクの書式を疑って直す。それでも直らないときのみ、記事を簡素な構成(表や画像なし)にして通す。
 5. 公開が済んだら、記事の質を落とした点(省いた調査など)を報告に書く。
-6. 公開済みの記事を壊す変更(既存記事の削除、既存スラッグの変更、デザイン・設定ファイルの変更)はしない。変更してよいのは、今日の記事と `docs/topic-log.md` だけ。
+6. 公開済みの記事を壊す変更(既存記事の削除、既存スラッグの変更、デザイン・設定ファイルの変更)はしない。変更してよいのは、今日の記事・そのアイキャッチ画像(`public/images/posts/`)・`docs/topic-log.md` だけ。
 
 どうしても公開に至らなかった場合(GitHubへのpushができない等、記事以外の障害)だけは、原因と、記事ファイルの内容を報告に残して終了する。
 
