@@ -5,6 +5,7 @@ import PostCard from '../components/PostCard.astro';
 import PriceCalc from '../components/PriceCalc.astro';
 import { SITE, abs, postPath } from '../lib/site';
 import { getTagPages, tagPath } from '../lib/tags';
+import { JOBS, jobPath } from '../data/jobs';
 import products from '../data/products.json';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
@@ -175,6 +176,19 @@ const jsonLd = [
         <li>農家</li>
         <li>地域の小売業</li>
         <li>輸入業</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band paper" aria-labelledby="free-title">
+    <div class="container">
+      <h2 class="section-title" id="free-title">フリーランスの方へ</h2>
+      <p class="lead">営業リストどっとこむは、フリーランス・小規模事業者の営業を応援します。職業別の営業の進め方や、営業に使えるツールを用意しています。</p>
+      <ul class="job-grid">
+        <li><a href="/freelance/"><strong>フリーランスの営業ガイド</strong><span>営業の流れと、職業別（{JOBS.map((j) => j.name).join('・')}）のガイドをまとめています。</span></a></li>
+        <li><a href="/tools/records-calculator/"><strong>必要件数の逆算ツール</strong><span>1日の営業件数から、必要なリストの件数と合うリストを計算します。</span></a></li>
+        <li><a href="/tools/email/"><strong>営業メール文例・作成ツール</strong><span>職業別の文例に、自分の情報を入れて作成し、コピーして使えます。</span></a></li>
+        <li><a href="/lists/"><strong>営業リスト一覧</strong><span>カテゴリー別・地方別・全件データの件数と価格を比べられます。</span></a></li>
       </ul>
     </div>
   </section>

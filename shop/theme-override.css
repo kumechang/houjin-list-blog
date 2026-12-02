@@ -1,0 +1,128 @@
+/* ==========================================================================
+   営業リストどっとこむ ショップ用デザイン (ブログ https://houjin-list-shop.work/ と統一)
+   ・BASEのテンプレートタグ ({...} / {block:...}) には一切手を入れず、CSSの上書きだけで見た目を変えています。
+   ・読みやすさ重視: 文字を13px→15px、行間1.85、単語の途中で切れる折り返し(break-all)を廃止。
+   ・色: ネイビー #0e1a2b / ゴールド #c8a464 / 背景 #f3f4f6
+   ========================================================================== */
+:root { --ink:#0e1a2b; --chalk:#f3f4f6; --gold:#c8a464; --gold-deep:#86672a; --line:#dfe3ea; --muted:#5b6676; }
+
+html body.shop {
+  background: var(--chalk) !important; background-image: none !important;
+  color: var(--ink);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 15px; line-height: 1.85; letter-spacing: .02em;
+  word-break: normal; overflow-wrap: break-word; line-break: strict;
+  -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+}
+html body.shop ::selection { background: var(--gold); color: var(--ink); }
+body.shop a:focus-visible, body.shop button:focus-visible, body.shop input:focus-visible, body.shop select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- ヘッダー ---------- */
+body.shop #mainHeader { display: flow-root; width: auto; max-width: none; margin: 0 0 40px; padding: 0; background: #fff; border-bottom: 1px solid var(--line); }
+body.shop #shopHeader { max-width: 960px; margin: 0 auto; padding: 0 10px; }
+body.shop #shopHeader h1 { margin: 34px 0 26px; font-size: 26px; font-weight: 700; letter-spacing: .06em; line-height: 1.4; color: var(--ink); }
+body.shop #shopHeader h1 a { color: var(--ink); }
+body.shop #shopHeader h1 img { max-width: 100%; height: auto; }
+
+/* ナビゲーション: 画面いっぱいのネイビー帯 */
+body.shop #shopHeader nav {
+  margin: 0; border: 0; background: var(--ink); color: #fff;
+  font-size: 13px; font-weight: 500; letter-spacing: .14em;
+  box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax);
+}
+body.shop #shopHeader nav ul li { height: auto; line-height: 1.5; }
+body.shop #shopHeader nav ul li:hover { height: auto; border-bottom: 0; }
+body.shop #shopHeader nav > ul > li > a,
+body.shop #shopHeader nav > ul > li > #category-menu > span { color: #fff !important; display: block; padding: 14px 10px; box-shadow: inset 0 -2px 0 transparent; transition: color .25s, box-shadow .25s; }
+body.shop #shopHeader nav > ul > li > a:hover,
+body.shop #shopHeader nav > ul > li > #category-menu > span:hover { color: var(--gold) !important; box-shadow: inset 0 -2px 0 var(--gold); }
+body.shop #shopHeader nav ul li.itemSearch { height: auto; }
+body.shop #shopHeader nav ul li.itemSearch form { height: 46px; }
+body.shop #shopHeader nav ul li.itemSearch form input { color: #fff; height: 22px; }
+body.shop #shopHeader nav ul li.itemSearch form input::placeholder { color: #8d99ab; letter-spacing: .1em; }
+body.shop #shopHeader nav ul li.itemSearch form .itemSearch__btn span { color: #fff !important; }
+body.shop .titleForSearchResult { font-size: 15px; font-weight: 700; padding-bottom: 24px; }
+body.shop .pinnedBlog { padding-bottom: 24px; }
+body.shop .pinnedBlog .pinnedBlog_title a { border-bottom: 1px solid var(--gold); }
+body.shop .categoryTitle01 { font-weight: 700; letter-spacing: .08em; }
+
+/* ---------- 商品一覧 ---------- */
+body.shop#shopTopPage .itemList {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  width: auto; max-width: 960px; margin: 0 auto; padding: 0 10px; overflow: visible;
+}
+@media (min-width: 481px) { body.shop#shopTopPage .itemList { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 769px) { body.shop#shopTopPage .itemList { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; width: auto; } }
+body.shop#shopTopPage .item {
+  float: none; width: auto; margin: 0; padding: 0; text-align: left;
+  background: #fff; border: 1px solid var(--line);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s;
+}
+@media (min-width: 769px) { body.shop#shopTopPage .item { width: auto; padding: 0; margin: 0; } }
+body.shop#shopTopPage .item:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(14,26,43,.5); }
+body.shop#shopTopPage .item .itemImg { width: auto; height: auto; line-height: normal; border: 0; padding: 0; background: #fff; }
+body.shop#shopTopPage .item:hover .itemImg { border: 0; padding: 0; }
+@media (min-width: 769px) { body.shop#shopTopPage .item .itemImg { width: auto; height: auto; } body.shop#shopTopPage .item .itemImg img { max-width: none; max-height: none; } }
+body.shop#shopTopPage .item .itemImg img.image-resize { padding: 10px; box-sizing: border-box; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+body.shop#shopTopPage .item:hover .itemImg img.image-resize { transform: scale(1.03); }
+body.shop#shopTopPage .item a { color: var(--ink); }
+body.shop#shopTopPage .item:hover a { color: var(--gold-deep); }
+body.shop#shopTopPage .item .itemTitle { margin: 0; padding: 14px 14px 6px; text-align: left; border-top: 1px solid var(--line); }
+body.shop#shopTopPage .item a .itemTitle h2 {
+  width: auto; margin: 0; font-size: 14px; font-weight: 700; line-height: 1.65; letter-spacing: .02em;
+  white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+@media (min-width: 769px) { body.shop#shopTopPage .item a .itemTitle h2 { width: auto; } }
+body.shop#shopTopPage .item .itemDetail { padding: 0 14px 14px; }
+body.shop#shopTopPage .item .itemDetail .itemPrice { font-size: 15px; font-weight: 700; letter-spacing: .02em; text-align: left; font-variant-numeric: tabular-nums; color: var(--ink); }
+body.shop#shopTopPage .item .itemDetail .discountPrice { color: var(--gold-deep); }
+body.shop#shopTopPage .item .itemDetail .discountPrice__ratio { border-color: var(--gold-deep); font-size: 11px; }
+body.shop#shopTopPage .item .itemDetail .discountPrice__calcPrice { font-size: 15px; }
+body.shop#shopTopPage .item .comingSoon { color: var(--gold-deep); font-size: 13px; letter-spacing: .1em; margin: 0; padding: 0 14px 14px; }
+body.shop#shopTopPage .item .preOrder, body.shop#shopTopPage .item .lottery, body.shop#shopTopPage .item .takeout, body.shop#shopTopPage .item .community { margin: 0 14px 14px; border-color: var(--ink); color: var(--ink); font-size: 11px; }
+body.shop#shopTopPage .item .community { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+body.shop#shopTopPage .item .itemImg a .soldout_cover p { color: var(--ink); letter-spacing: .12em; }
+
+/* ---------- 商品詳細 ---------- */
+/* 詳細ページの横幅・内側の並びはBASE標準のまま (崩れ防止)。縦方向の余白と罫線だけ足す */
+body.shop#shopDetailPage #mainContent { margin-bottom: 60px; padding-top: 32px; padding-bottom: 40px; border: 1px solid var(--line); background: #fff; }
+@media (min-width: 769px) { body.shop#shopDetailPage #mainContent { padding-top: 48px; padding-bottom: 56px; } }
+body.shop#shopDetailPage header h1.itemTitle { color: var(--ink); font-size: 21px; font-weight: 700; line-height: 1.55; margin-bottom: 28px; padding-left: 14px; border-left: 4px solid var(--gold); letter-spacing: .02em; }
+@media (min-width: 769px) { body.shop#shopDetailPage header h1.itemTitle { font-size: 26px; margin-bottom: 44px; } }
+body.shop#shopDetailPage #slideImg .imgBox { border-radius: 2px; }
+body.shop#shopDetailPage #mainContent .purchase { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+body.shop#shopDetailPage .itemPrice h2 { color: var(--ink); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 24px 0; }
+body.shop#shopDetailPage .itemPrice .discountPrice__calcPrice, body.shop#shopDetailPage .itemPrice .discountPrice__ratio { color: var(--gold-deep); border-color: var(--gold-deep); }
+body.shop#shopDetailPage #purchase_form label, body.shop#shopDetailPage #purchase_form .purchaseElement label { font-size: 14px; font-weight: 700; color: var(--ink); }
+body.shop#shopDetailPage #purchase_form input, body.shop#shopDetailPage #purchase_form select { font-size: 15px; border-radius: 2px; }
+body.shop#shopDetailPage #purchase_form .purchaseButton .purchaseButton__btn { background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .14em; padding: 18px 0; border-radius: 2px; transition: background .25s, color .25s, transform .25s; }
+body.shop#shopDetailPage #purchase_form .purchaseButton .purchaseButton__btn:not(.purchaseButton__btn--outOfStock):hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); opacity: 1; }
+body.shop#shopDetailPage #itemAttention { color: var(--muted); font-size: 12px; line-height: 1.8; }
+body.shop#shopDetailPage #itemAttention .attention a { color: var(--muted); }
+body.shop#shopDetailPage .itemDescription { margin: 44px 0 24px; }
+body.shop#shopDetailPage .itemDescription p { font-size: 15px; line-height: 1.95; margin-bottom: 1em; }
+body.shop#shopDetailPage .report a { font-size: 12px; }
+body.shop#shopDetailPage .preOrder__label, body.shop#shopDetailPage .lottery__label, body.shop#shopDetailPage .takeout__label { border-color: var(--ink); color: var(--ink); }
+
+/* ---------- About / お問い合わせ など ---------- */
+body.shop .main { box-sizing: border-box; width: auto; max-width: 960px; background: #fff; border: 1px solid var(--line); }
+body.shop .main #about { width: auto; max-width: 820px; padding: 48px 20px 56px; color: var(--ink); }
+@media (min-width: 769px) { body.shop .main #about { padding: 80px 30px; } }
+body.shop .main #about h2 { text-transform: none; color: var(--ink); font-size: 22px; font-weight: 700; letter-spacing: .06em; line-height: 1.5; margin-bottom: 28px; padding-left: 14px; border-left: 4px solid var(--gold); }
+@media (min-width: 769px) { body.shop .main #about h2 { font-size: 30px; margin-bottom: 44px; } }
+body.shop .main #about h3 { font-size: 21px; line-height: 1.6; margin: 40px 0 14px; }
+body.shop .main #about p { font-size: 15px; line-height: 1.95; margin-bottom: 1em; }
+body.shop .main #about a { color: #1b4b9b; text-decoration: underline; text-underline-offset: 3px; }
+body.shop .inquirySection { padding: 36px 20px; }
+@media (min-width: 769px) { body.shop .inquirySection { padding: 60px; } }
+body.shop .inquirySection h1 { text-transform: none; color: var(--ink); font-size: 26px; font-weight: 700; line-height: 1.5; letter-spacing: .06em; margin-bottom: 24px; padding-left: 14px; border-left: 4px solid var(--gold); }
+body.shop .inquirySection p { color: var(--ink); font-size: 14px; line-height: 1.85; }
+
+/* ---------- フッター ---------- */
+body.shop #mainFooter { max-width: 960px; margin: 60px auto 0; padding: 28px 10px 70px; border-top: 1px solid var(--line); font-weight: 500; }
+body.shop #mainFooter .footerMenu ul li { color: var(--muted); font-size: 12px; }
+body.shop #mainFooter .footerMenu a.footerNav { color: var(--muted) !important; letter-spacing: .06em; transition: color .25s; }
+body.shop #mainFooter .footerMenu a.footerNav:hover { color: var(--gold-deep) !important; }
+
+/* ---------- 動きを減らす設定の尊重 ---------- */
+@media (prefers-reduced-motion: reduce) { body.shop *, body.shop *::before, body.shop *::after { transition: none !important; animation: none !important; } }

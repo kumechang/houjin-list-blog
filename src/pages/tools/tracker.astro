@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, abs } from '../../lib/site';
+const title = '営業先リスト管理シート（無料配布）｜営業日・結果を記録するテンプレート';
+const description = '営業先の企業、営業した日、返信の有無、結果、次のアクションを記録できる営業先リストの管理シート（CSV）を無料で配布します。表計算ソフトで開いてすぐに使えます。管理のコツも紹介します。';
+const cols = [
+  ['企業名', '営業先の会社名・ショップ名'],
+  ['ECサイトのURL', '相手のショップのURL。見直すときに便利です'],
+  ['業種・カテゴリー', '食品、ファッションなど。反応のよい業種を調べるときに使います'],
+  ['連絡先', 'メールアドレス、電話番号、問い合わせフォームのURL'],
+  ['営業した日', '同じ企業に重複して連絡しないための記録'],
+  ['営業の方法', 'メール、フォーム、電話など'],
+  ['返信', 'あり・なし'],
+  ['結果', '商談につながった、断られた、保留など'],
+  ['次のアクション', '制作例を送る、時期を見て再提案する、など'],
+  ['次に連絡する日', '時期が合わなかった企業への再提案の日'],
+  ['メモ', '相手のショップで気づいたこと、返信の内容など'],
+];
+const faq = [
+  { q: '管理シートはどの表計算ソフトで開けますか？', a: 'CSV形式なので、Excel、Googleスプレッドシート、Numbersなど、ほとんどの表計算ソフトで開けます。文字化けする場合は、文字コードをUTF-8にして開いてください。' },
+  { q: '営業リストを購入した場合、このシートに取り込めますか？', a: '営業リストどっとこむのリストはCSVデータなので、企業名や連絡先の列を、このシートの列に貼り付けて使えます。' },
+  { q: 'どのくらいの頻度で更新すればよいですか？', a: '営業メールを送った日に、その場で記録するのがおすすめです。後からまとめて記録すると、抜けや重複が出やすくなります。' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: '営業先リスト管理シート', url: abs('/tools/tracker/'), description, isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'ツール', item: abs('/tools/') },
+      { '@type': 'ListItem', position: 3, name: '営業先リスト管理シート', item: abs('/tools/tracker/') },
+    ] },
+  ]}
+>
+  <div class="wide">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '営業先リスト管理シート' }]} />
+    <div class="page-head">
+      <p class="eyebrow">DOWNLOAD</p>
+      <h1>営業先リスト管理シート</h1>
+      <p class="lead" style="margin-top:.8rem">{description}</p>
+    </div>
+    <p style="margin:1.6rem 0"><a class="btn" href="/downloads/sales-tracker.csv" download data-event="download_tracker">管理シート（CSV）をダウンロード</a></p>
+
+    <div class="prose">
+      <h2>シートの項目</h2>
+      <div class="table-wrap">
+        <table class="spec spec-list">
+          <thead><tr><th>項目</th><th>書くこと</th></tr></thead>
+          <tbody>
+            {cols.map(([a, b]) => <tr><th scope="row">{a}</th><td class="wrap" style="white-space:normal">{b}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>管理のコツ</h2>
+      <ol>
+        <li><strong>送った日に記録する</strong>: 後でまとめて書くと、抜けや重複が出ます。</li>
+        <li><strong>「次に連絡する日」を入れる</strong>: 時期が合わなかっただけの企業に、季節を変えて再提案できます。</li>
+        <li><strong>業種ごとに反応を見る</strong>: 返信が多かった業種に絞ると、効率が上がります。</li>
+        <li><strong>断られた理由を残す</strong>: 次の文面を直すヒントになります。</li>
+      </ol>
+      <p>営業メールの文例は<a href="/tools/email/">営業メール文例・作成ツール</a>、必要なリストの件数は<a href="/tools/records-calculator/">必要件数の逆算ツール</a>をご覧ください。</p>
+
+      <h2>よくある質問</h2>
+      <dl class="faq">
+        {faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, abs } from '../../lib/site';
+import { LISTS, listPath, snapshotLabel } from '../../lib/lists';
+const data = LISTS.map((l) => ({ name: l.name, kind: l.kind, slug: l.slug, path: listPath(l.slug), records: l.records, price: l.price, perRecord: l.yenPerRecord, url: l.url }));
+const title = '営業リストは何件必要？必要件数の逆算ツール';
+const description = '1日の営業件数・月の営業日数・使い切りたい期間を入れるだけで、必要な営業リストの件数と、合うリストの候補を計算します。買いすぎ・足りなすぎを防げます。';
+---
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: '必要件数の逆算ツール', url: abs('/tools/records-calculator/'), description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'ツール', item: abs('/tools/') },
+      { '@type': 'ListItem', position: 3, name: '必要件数の逆算ツール', item: abs('/tools/records-calculator/') },
+    ] },
+  ]}
+>
+  <div class="wide">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '必要件数の逆算ツール' }]} />
+    <div class="page-head">
+      <p class="eyebrow">TOOL</p>
+      <h1>営業リストは何件必要？<br>必要件数の逆算ツール</h1>
+      <p class="lead" style="margin-top:.8rem">{description}</p>
+    </div>
+
+    <form class="tool" id="calc" onsubmit="return false">
+      <label>1日に営業できる件数
+        <input type="number" id="perDay" min="1" max="2000" value="50" inputmode="numeric"><span>件</span>
+      </label>
+      <label>1か月の営業日数
+        <input type="number" id="days" min="1" max="31" value="20" inputmode="numeric"><span>日</span>
+      </label>
+      <label>使い切りたい期間
+        <select id="months">
+          <option value="1">1か月</option>
+          <option value="3" selected>3か月</option>
+          <option value="6">6か月</option>
+          <option value="12">1年</option>
+        </select>
+      </label>
+    </form>
+
+    <section class="result" aria-live="polite">
+      <p class="result-lead">必要な件数の目安</p>
+      <p class="result-num"><span id="need">3,000</span><small>件</small></p>
+      <p class="result-sub" id="needSub">1日50件 × 月20日 × 3か月</p>
+    </section>
+
+    <h2 class="section-title" style="margin-top:3rem">この件数に合うリスト</h2>
+    <p id="match-note" class="lead"></p>
+    <div class="table-wrap">
+      <table class="spec spec-list" id="matchTable">
+        <thead><tr><th>リスト</th><th>件数（目安）</th><th>価格</th><th>使い切る目安</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。使い切る目安は、入力したペースで営業した場合の月数です。</p>
+
+    <div class="prose">
+      <h2>使い方の考え方</h2>
+      <p>営業リストは、大きいほど得とは限りません。使い切れなかった分は、買ったのに触れていないリストになります。まず自分のペースから必要な件数を決め、その件数に近いリストを選びます。</p>
+      <p>詳しい考え方は、コラム<a href="/how-many-records-to-buy/">「営業リストは何件買うべき？月の営業キャパから逆算する方法」</a>で解説しています。職業別のおすすめは<a href="/freelance/">フリーランスの営業ガイド</a>をご覧ください。</p>
+      <p><a class="btn" href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップへ</a></p>
+    </div>
+  </div>
+  <script type="application/json" id="lists-data" set:html={JSON.stringify(data)}></script>
+  <script is:inline>
+    (function () {
+      var lists = JSON.parse(document.getElementById('lists-data').textContent);
+      var $ = function (id) { return document.getElementById(id); };
+      var fmt = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
+      var kindLabel = { category: 'カテゴリー別', region: '地方別', all: '全件データ' };
+      function run() {
+        var perDay = Math.max(1, +$('perDay').value || 1), days = Math.max(1, +$('days').value || 1), months = +$('months').value;
+        var need = perDay * days * months, perMonth = perDay * days;
+        $('need').textContent = fmt(need);
+        $('needSub').textContent = '1日' + fmt(perDay) + '件 × 月' + fmt(days) + '日 × ' + (months === 12 ? '1年' : months + 'か月');
+        // 必要件数に近い順に5件
+        var sorted = lists.slice().sort(function (a, b) { return Math.abs(a.records - need) - Math.abs(b.records - need); }).slice(0, 5).sort(function (a, b) { return a.records - b.records; });
+        $('match-note').textContent = '必要な件数（約' + fmt(need) + '件）に近いリストを、近い順に5件選んでいます。';
+        var tb = $('matchTable').querySelector('tbody'); tb.innerHTML = '';
+        sorted.forEach(function (l) {
+          var m = l.records / perMonth;
+          var use = m < 1 ? '1か月未満' : '約' + (Math.round(m * 10) / 10) + 'か月';
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<th scope="row"><a href="' + l.path + '">' + l.name + '</a><small>' + kindLabel[l.kind] + '</small></th>' +
+            '<td data-label="件数（目安）">約' + fmt(l.records) + '件</td><td data-label="価格">¥' + fmt(l.price) + '</td><td data-label="使い切る目安">' + use + '</td>';
+          tb.appendChild(tr);
+        });
+      }
+      ['perDay', 'days', 'months'].forEach(function (id) { $(id).addEventListener('input', run); $(id).addEventListener('change', run); });
+      run();
+    })();
+  </script>
+</BaseLayout>
