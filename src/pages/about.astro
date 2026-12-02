@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { SITE, abs } from '../lib/site';
+const description = 'フリーランス、小規模事業者の応援をしたい。その想いでリストの販売をはじめました。';
+---
+<BaseLayout
+  title="営業リストどっとこむについて（About）"
+  description={description}
+  image="/wp-content/uploads/2022/08/13460_color.png"
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: '営業リストどっとこむについて',
+      url: abs('/about/'),
+      isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: 'About', item: abs('/about/') },
+      ],
+    },
+  ]}
+>
+  <div class="read">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'About' }]} />
+    <div class="page-head"><h1>営業リストどっとこむについて</h1></div>
+    <div class="prose">
+      <p>フリーランス、小規模事業者の応援をしたい。その想いでリストの販売をはじめました。</p>
+      <p>まだ駆け出しのフリーランス、行き詰まりを感じている小規模事業者の方々、必要なことは『営業』と『新たな顧客獲得』になります。</p>
+      <p>そういったみなさんに、1円でも多くの売上げを立ててほしい、1日でも早く新たな取引先を見つけてほしい、そのために自分たちにできることは何かと考えたときに、法人名簿の販売だと思いました。</p>
+      <p>営業先は我々が探します。1件でも多くの顧客にアタックして、新たな取引先と素敵な出会いがあるよう、心からお祈りしております。</p>
+      <figure><img src="/wp-content/uploads/2022/08/13460_color.png" alt="一段高い台の上でガッツポーズをする人のイラスト" width="361" height="348" decoding="async" /></figure>
+
+      <h2>私達のテクノロジー</h2>
+      <p>私達は「クローラー」と呼ばれるツールを開発し、そのツールを使って法人の情報をインターネット上から収集しています。ここで集めた情報はすべてインターネット上で公開されているものなので、違法性はありません。</p>
+      <ul>
+        <li>Amazon AWS</li>
+        <li>Node JS</li>
+      </ul>
+
+      <h2>オンラインショップを見てみる</h2>
+      <p>クローラーで集め、使いやすく整形したリストを販売しています。ぜひ1度ショップにご来店ください。</p>
+      <p class="center"><a class="btn" href={SITE.shopUrl} rel="noopener" target="_blank">ショップ</a></p>
+    </div>
+  </div>
+</BaseLayout>

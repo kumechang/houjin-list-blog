@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, postPath } from '../lib/site';
+interface Props { post: CollectionEntry<'posts'>; eager?: boolean }
+const { post, eager = false } = Astro.props;
+const d = post.data;
+---
+<li class="card">
+  <a href={postPath(post.id)}>
+    {d.heroImage
+      ? <div class="card-thumb"><img src={d.heroImage} alt={d.heroAlt} width={d.heroWidth ?? 850} height={d.heroHeight ?? 550} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+      : <div class="card-thumb empty" aria-hidden="true">COLUMN</div>}
+    <div class="card-body">
+      <div class="card-meta"><time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time></div>
+      <h3 class="card-title">{d.title}</h3>
+      <p class="card-desc">{d.description}</p>
+    </div>
+  </a>
+</li>

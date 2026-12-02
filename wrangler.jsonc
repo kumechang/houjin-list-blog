@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare の Workers プロジェクト名と一致させる
+  "name": "houjin-list-blog",
+  "compatibility_date": "2026-12-01",
+
+  // `wrangler deploy` の前に依存関係のインストールとビルドを実行する
+  // (Cloudflare 側のビルドコマンドが空でもデプロイできるようにする)
+  "build": {
+    "command": "npm ci && npm run build"
+  },
+
+  // Astro が出力した静的ファイルを配信 (_redirects / _headers も dist 内のものが使われる)
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
