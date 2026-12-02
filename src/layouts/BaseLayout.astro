@@ -1,4 +1,7 @@
 ---
+import '@fontsource/shippori-mincho/700.css';
+import '@fontsource/zen-kaku-gothic-new/400.css';
+import '@fontsource/zen-kaku-gothic-new/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -15,8 +18,10 @@ interface Props {
   modifiedTime?: Date;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
+  /** 記事ページで読了バーを表示 */
+  progress?: boolean;
 }
-const { title, description, rawTitle = false, image = SITE.defaultOgImage, type = 'website', publishedTime, modifiedTime, noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, rawTitle = false, image = SITE.defaultOgImage, type = 'website', publishedTime, modifiedTime, noindex = false, jsonLd = [], progress = false } = Astro.props;
 
 const fullTitle = rawTitle ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -32,7 +37,7 @@ const ogImage = image.startsWith('http') ? image : abs(image);
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large'} />
     <meta name="google-site-verification" content={SITE.googleSiteVerification} />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#0e1a2b" />
 
     <meta property="og:locale" content={SITE.locale} />
     <meta property="og:type" content={type} />
@@ -64,11 +69,28 @@ const ogImage = image.startsWith('http') ? image : abs(image);
     </script>
   </head>
   <body>
+    {progress && <div class="progress" aria-hidden="true" data-progress></div>}
     <a class="skip-link" href="#main">本文へスキップ</a>
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    {progress && (
+      <script>
+        const bar = document.querySelector<HTMLElement>('[data-progress]');
+        if (bar) {
+          let ticking = false;
+          const update = () => {
+            const h = document.documentElement;
+            const max = h.scrollHeight - h.clientHeight;
+            bar.style.transform = `scaleX(${max > 0 ? Math.min(1, h.scrollTop / max) : 0})`;
+            ticking = false;
+          };
+          addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+          update();
+        }
+      </script>
+    )}
   </body>
 </html>

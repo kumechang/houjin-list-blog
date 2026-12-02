@@ -1,11 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, postPath } from '../lib/site';
-interface Props { post: CollectionEntry<'posts'>; eager?: boolean }
-const { post, eager = false } = Astro.props;
+interface Props { post: CollectionEntry<'posts'>; eager?: boolean; feature?: boolean }
+const { post, eager = false, feature = false } = Astro.props;
 const d = post.data;
+const Wrapper = feature ? 'div' : 'li';
 ---
-<li class="card">
+<Wrapper class={feature ? 'feature-post' : 'card'}>
   <a href={postPath(post.id)}>
     {d.heroImage
       ? <div class="card-thumb"><img src={d.heroImage} alt={d.heroAlt} width={d.heroWidth ?? 850} height={d.heroHeight ?? 550} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
@@ -16,4 +17,4 @@ const d = post.data;
       <p class="card-desc">{d.description}</p>
     </div>
   </a>
-</li>
+</Wrapper>

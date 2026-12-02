@@ -3,9 +3,18 @@ import { SITE } from '../lib/site';
 ---
 <footer class="site-footer">
   <div class="container">
-    <p>
-      <a href="/about/">About</a> ・ <a href="/category/column/">コラム</a> ・ <a href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップ</a>
-    </p>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">{SITE.name}</p>
+        <p>{SITE.tagline}。フリーランス・小規模事業者のための営業リスト販売サイトです。</p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/category/column/">コラム</a></li>
+        <li><a href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップ</a></li>
+      </ul>
+    </div>
     <p class="copy">copyright © <a href="/">{SITE.name}</a>, All rights reserved.</p>
   </div>
 </footer>
