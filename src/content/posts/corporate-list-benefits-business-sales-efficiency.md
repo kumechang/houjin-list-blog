@@ -4,6 +4,11 @@ description: "法人企業リストを使用することで、営業効率化に
 pubDate: "2023-04-19T17:14:15+09:00"
 category: "コラム"
 tags: ["データ分析", "マーケティング", "営業"]
+heroImage: "/images/posts/corporate-list-benefits-business-sales-efficiency.jpg"
+heroAlt: "営業効率化に役立つ！法人企業リストの活用方法（営業リストどっとこむ コラムのアイキャッチ）"
+heroWidth: 1200
+heroHeight: 630
+ogImage: "/images/posts/corporate-list-benefits-business-sales-efficiency.jpg"
 ---
 
 法人企業リストを使用することで、営業効率化に大きな効果をもたらすことができます。本記事では、法人企業リストの活用方法について解説し、ビジネスの成功につながるポイントをご紹介します。
