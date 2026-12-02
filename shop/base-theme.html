@@ -2060,7 +2060,11 @@ body.shop .main #about h2 { text-transform: none; color: var(--ink); font-size: 
 body.shop .main #about h3 { font-size: 21px; line-height: 1.6; margin: 40px 0 14px; }
 body.shop .main #about p { font-size: 15px; line-height: 1.95; margin-bottom: 1em; }
 body.shop .main #about a { color: #1b4b9b; text-decoration: underline; text-underline-offset: 3px; }
-body.shop .inquirySection { padding: 36px 20px; }
+body.shop .inquirySection { box-sizing: border-box; max-width: 100%; padding: 36px 20px; }
+body.shop .inquirySection form, body.shop .inquirySection dl, body.shop .inquirySection dd { box-sizing: border-box; max-width: 100%; }
+body.shop .inquirySection dl dd input, body.shop .inquirySection dl dd textarea { max-width: 100%; font-family: inherit; font-size: 16px; }
+body.shop .inquirySection .control-panel input#buttonLeave { max-width: 100%; }
+body.shop .inquirySection a { overflow-wrap: anywhere; }
 @media (min-width: 769px) { body.shop .inquirySection { padding: 60px; } }
 body.shop .inquirySection h1 { text-transform: none; color: var(--ink); font-size: 26px; font-weight: 700; line-height: 1.5; letter-spacing: .06em; margin-bottom: 24px; padding-left: 14px; border-left: 4px solid var(--gold); }
 body.shop .inquirySection p { color: var(--ink); font-size: 14px; line-height: 1.85; }
