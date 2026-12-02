@@ -2,10 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import PriceCalc from '../components/PriceCalc.astro';
 import { SITE, abs } from '../lib/site';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-const latest = posts.slice(0, 6);
+const [featured, ...rest] = posts;
+const more = rest.slice(0, 3);
 
 const jsonLd = [
   {
@@ -33,40 +35,44 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <section class="hero">
-    <div class="container hero-inner">
+    <div class="container hero-grid">
       <div>
-        <h1>法人名簿を格安販売</h1>
-        <p>営業リストとして活用いただける法人名簿を販売しています。1件あたり1円以下の単価設定をしています。<br />カテゴリー、都道府県ごとにリストを分け、必要な分だけ安い金額で購入することが可能です。</p>
-        <p><a class="btn btn-lg" href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップへ</a></p>
+        <h1><span class="line"><span>法人名簿を</span></span><span class="line"><span>格安販売</span></span></h1>
+        <p>営業リストとして活用いただける法人名簿を販売しています。1件あたり1円以下の単価設定をしています。カテゴリー、都道府県ごとにリストを分け、必要な分だけ安い金額で購入することが可能です。</p>
+        <div class="hero-cta">
+          <a class="btn" href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップへ</a>
+          <a class="btn btn-ghost" href="/category/column/">コラムを読む</a>
+        </div>
       </div>
-      <img src="/wp-content/uploads/2022/08/13525_color-3.png" alt="ノートパソコンを持つスーツ姿のビジネスパーソンのイラスト" width="475" height="573" fetchpriority="high" decoding="async" />
+      <PriceCalc />
     </div>
   </section>
 
-  <section class="section">
-    <div class="container two-col">
+  <section class="band">
+    <div class="container split">
       <div>
-        <h2>法人名簿にお金を出す理由は？</h2>
-        <p>営業において大事なことは、営業先の母数を増やすことです。1件1件自分で連絡先を調べている時間があれば、その時間で1通でも営業メールを送るほうが成約に繋がります。<br />営業リストはお金を出して手に入れましょう。</p>
+        <h2 class="section-title">法人名簿にお金を出す理由は？</h2>
+        <p class="lead">営業において大事なことは、営業先の母数を増やすことです。1件1件自分で連絡先を調べている時間があれば、その時間で1通でも営業メールを送るほうが成約に繋がります。</p>
+        <p class="lead">営業リストはお金を出して手に入れましょう。</p>
       </div>
-      <img src="/wp-content/uploads/2019/02/home-img.jpg" alt="商談で握手を交わす二人の手元" width="334" height="206" loading="lazy" decoding="async" />
+      <figure class="duo"><img src="/wp-content/uploads/2019/02/home-img.jpg" alt="商談で握手を交わす二人の手元" width="334" height="206" loading="lazy" decoding="async" /></figure>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="band paper">
     <div class="container">
-      <h2>営業リストどっとこむの特徴</h2>
-      <p>「営業リストどっとこむ」では、他の法人名簿販売業者と一味違うリストを作成しています。</p>
-      <div class="features">
-        <div class="feature">
+      <h2 class="section-title">営業リストどっとこむの特徴</h2>
+      <p class="lead">「営業リストどっとこむ」では、他の法人名簿販売業者と一味違うリストを作成しています。</p>
+      <div class="points">
+        <div class="point">
           <h3>低価格</h3>
           <p>他社サイトでは1件あたり5円〜10円の価格設定がされていますが、営業リストどっとこむでは<strong>1件あたり1円を切る</strong>価格設定をしています。</p>
         </div>
-        <div class="feature">
+        <div class="point">
           <h3>細分化</h3>
           <p>よくある全件詰め込みリストではなく、それぞれのお客様の用途に合わせ、<strong>リストを細分化したカテゴリーで作成</strong>しています。</p>
         </div>
-        <div class="feature">
+        <div class="point">
           <h3>即利用可能</h3>
           <p>お買い上げいただいたリストは、<strong>その場でダウンロードしてすぐに使い始めることが可能</strong>です。メールで到着を待つ必要はありません。</p>
         </div>
@@ -74,11 +80,11 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="band">
     <div class="container">
-      <h2>活用いただける業種の方</h2>
-      <p>営業リストどっとこむの法人名簿リストは多くの皆様にご活用いただいています。</p>
-      <ul class="tick-list">
+      <h2 class="section-title">活用いただける業種の方</h2>
+      <p class="lead">営業リストどっとこむの法人名簿リストは、多くの皆様にご活用いただいています。</p>
+      <ul class="chips">
         <li>フリーランスWebデザイナー</li>
         <li>フリーランスライター</li>
         <li>カメラマン</li>
@@ -89,35 +95,35 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container two-col">
+  <section class="band dark shop-band on-dark">
+    <div class="container split flip">
       <div>
-        <h2>ショップを見に行く</h2>
-        <p>どのようなリストがあるか、まずはショップを見てください。<br />新商品も随時追加していきます。</p>
+        <h2 class="section-title">ショップを見に行く</h2>
+        <p class="lead">どのようなリストがあるか、まずはショップを見てください。新商品も随時追加していきます。</p>
         <p><a class="btn" href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップへ</a></p>
       </div>
-      <img src="/wp-content/uploads/2019/02/home-img-1.jpg" alt="デスクの上のノートパソコンと白い椅子" width="370" height="223" loading="lazy" decoding="async" />
+      <figure class="duo"><img src="/wp-content/uploads/2019/02/home-img-1.jpg" alt="デスクの上のノートパソコンと白い椅子" width="370" height="223" loading="lazy" decoding="async" /></figure>
     </div>
   </section>
 
-  <section class="section">
+  <section class="band">
     <div class="container">
-      <h2>違法ではないの？</h2>
-      <p>営業リストどっとこむのリストは、全てインターネットに公開されているもの利用しています。</p>
-      <p>世界中の誰でも見ることができる情報のため違法性はありません。</p>
-      <p>私達は「クローラー」と呼ばれる、自動的にインターネット上の情報を集めるシステムを開発し、そのシステムを使って情報を集めています。</p>
+      <h2 class="section-title">違法ではないの？</h2>
+      <p class="lead">営業リストどっとこむのリストは、全てインターネットに公開されているもの利用しています。</p>
+      <p class="lead">世界中の誰でも見ることができる情報のため違法性はありません。</p>
+      <p class="lead">私達は「クローラー」と呼ばれる、自動的にインターネット上の情報を集めるシステムを開発し、そのシステムを使って情報を集めています。</p>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="band paper">
     <div class="container">
-      <h2>コラム</h2>
-      <p>私達のリストをどのように活用していけるか、いくつかの事例をもとに記事にしています。</p>
-      <h3 style="margin:1.5rem 0 0">新着コラム</h3>
+      <h2 class="section-title">コラム</h2>
+      <p class="lead">私達のリストをどのように活用していけるか、いくつかの事例をもとに記事にしています。</p>
+      {featured && <PostCard post={featured} feature />}
       <ul class="card-grid">
-        {latest.map((p) => <PostCard post={p} />)}
+        {more.map((p) => <PostCard post={p} />)}
       </ul>
-      <p class="center" style="margin-top:2rem"><a class="btn" href="/category/column/">コラム一覧へ</a></p>
+      <p style="margin-top:2.5rem"><a class="btn btn-ghost" href="/category/column/">コラム一覧へ</a></p>
     </div>
   </section>
 </BaseLayout>

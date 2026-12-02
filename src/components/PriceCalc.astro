@@ -1,0 +1,68 @@
+---
+// ヒーローの主役: 件数を動かすと、1件あたりの単価から算出した料金の目安が動く。
+// 単価はサイト掲載の文言ベース: 自社「1件1円以下」/ 他社「1件5〜10円」
+const initial = 10000;
+const yen = (n: number) => `¥${n.toLocaleString('ja-JP')}`;
+---
+<section class="calc" aria-labelledby="calc-title" data-calc>
+  <h2 class="calc-title" id="calc-title">料金の目安</h2>
+  <div class="calc-count">
+    <label for="calc-range">リストの件数</label>
+    <output for="calc-range" data-out="count">{initial.toLocaleString('ja-JP')}件</output>
+  </div>
+  <input id="calc-range" type="range" min="1000" max="100000" step="1000" value={initial} data-range />
+
+  <div class="calc-row ours">
+    <div class="calc-row-head"><span>営業リストどっとこむ（1件1円以下）</span><strong data-out="ours">最大 {yen(initial * 1)}</strong></div>
+    <div class="bar" aria-hidden="true"><i style="--w:.1"></i></div>
+  </div>
+  <div class="calc-row">
+    <div class="calc-row-head"><span>他社の目安（1件5〜10円）</span><strong data-out="others">{yen(initial * 5)}〜{yen(initial * 10)}</strong></div>
+    <div class="bar" aria-hidden="true"><i style="--w:1"></i></div>
+  </div>
+  <div class="calc-row">
+    <div class="calc-row-head"><span>差額の目安</span><strong data-out="diff">{yen(initial * 4)}〜{yen(initial * 9)}</strong></div>
+  </div>
+  <p class="calc-note">※1件あたりの単価から算出した目安です。実際の価格は各リストの商品ページでご確認ください。</p>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-calc]');
+  if (root) {
+    const range = root.querySelector<HTMLInputElement>('[data-range]')!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const yen = (n: number) => '¥' + Math.round(n).toLocaleString('ja-JP');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 値は [最小, 最大] の組。表示形式ごとに描画関数を持つ。
+    const views: Record<string, (v: number[]) => string> = {
+      count: ([n]) => `${Math.round(n).toLocaleString('ja-JP')}件`,
+      ours: ([n]) => `最大 ${yen(n)}`,
+      others: ([a, b]) => `${yen(a)}〜${yen(b)}`,
+      diff: ([a, b]) => `${yen(a)}〜${yen(b)}`,
+    };
+    const targets = (n: number): Record<string, number[]> => ({
+      count: [n], ours: [n], others: [n * 5, n * 10], diff: [n * 4, n * 9],
+    });
+    let current = targets(Number(range.value));
+    let raf = 0;
+
+    const render = (vals: Record<string, number[]>) => {
+      for (const k of Object.keys(views)) out(k).textContent = views[k](vals[k]);
+    };
+    const animateTo = (to: Record<string, number[]>) => {
+      cancelAnimationFrame(raf);
+      if (reduce) { current = to; render(to); return; }
+      const from = current, t0 = performance.now(), dur = 420;
+      const step = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        const vals: Record<string, number[]> = {};
+        for (const k of Object.keys(to)) vals[k] = to[k].map((v, i) => from[k][i] + (v - from[k][i]) * e);
+        render(vals); current = vals;
+        if (p < 1) raf = requestAnimationFrame(step); else current = to;
+      };
+      raf = requestAnimationFrame(step);
+    };
+    range.addEventListener('input', () => animateTo(targets(Number(range.value))));
+  }
+</script>

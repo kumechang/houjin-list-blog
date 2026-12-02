@@ -37,10 +37,11 @@ const description = '営業リスト・法人名簿の活用方法や、フリ�
     <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'コラム' }]} />
     <div class="page-head">
       <h1>コラム</h1>
-      <p>{description}</p>
+      <p class="lead" style="margin-top:.8rem">{description}</p>
     </div>
+    <PostCard post={posts[0]} feature eager />
     <ul class="card-grid">
-      {posts.map((p, i) => <PostCard post={p} eager={i < 3} />)}
+      {posts.slice(1).map((p, i) => <PostCard post={p} eager={i < 2} />)}
     </ul>
   </div>
 </BaseLayout>
