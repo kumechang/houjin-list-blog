@@ -106,7 +106,9 @@ for (const path of files) {
   // --- 内部リンク ---
   const internal = [...body.matchAll(/\]\((\/[^)\s#]+?)\/?\)/g)].map((m) => decodeURIComponent(m[1]).replace(/^\/|\/$/g, ''));
   const goodInternal = internal.filter((s) => slugs.has(s) && s !== slug);
-  for (const s of internal) if (!slugs.has(s) && !s.startsWith('category') && s !== 'about' && s !== '') E(`内部リンク /${s}/ の記事が存在しません`);
+  const EVERGREEN = /^(freelance|lists|tools|tag)(\/|$)/;   // 常設ページ (職業ガイド・リスト解説・ツール・タグ)
+  for (const s of internal) if (!slugs.has(s) && !s.startsWith('category') && !EVERGREEN.test(s) && s !== 'about' && s !== '') E(`内部リンク /${s}/ の記事が存在しません`);
+  if (!internal.some((s) => /^(freelance|lists|tools)(\/|$)/.test(s))) W('常設ページ (/freelance/ /lists/ /tools/) へのリンクがありません。記事から職業ガイド・リスト解説・ツールへ送客してください');
   if (new Set(goodInternal).size < 2) E('過去のコラムへの内部リンクが2本以上必要です');
 
   // --- 文章の質 ---

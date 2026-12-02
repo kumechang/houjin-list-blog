@@ -66,6 +66,17 @@ const ogImage = image.startsWith('http') ? image : abs(image);
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', id);
+      // ショップ(BASE)へのリンククリックを計測: どのページが購入につながっているかを見るため
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('listshop.base.ec') !== -1) {
+          gtag('event', 'click_shop', { link_url: href, link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname, is_item_page: /\/items\//.test(href) });
+        } else if (a.hasAttribute('download')) {
+          gtag('event', 'file_download', { link_url: href, page_path: location.pathname });
+        }
+      }, true);
     </script>
   </head>
   <body>

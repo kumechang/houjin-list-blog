@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, abs } from '../../lib/site';
+import { LISTS, KIND_LABEL, ofKind, listPath, yen, num, snapshotLabel } from '../../lib/lists';
+
+const groups = (['category', 'region', 'all'] as const).map((k) => ({ kind: k, label: KIND_LABEL[k], items: ofKind(k) }));
+const description = `営業リスト（法人名簿）の一覧。Yahoo!ショッピングのカテゴリー別${ofKind('category').length}種類、八地方区分の地方別${ofKind('region').length}種類、モールごとの全件データ${ofKind('all').length}種類を、件数・価格・1件あたりの単価とあわせて紹介します。`;
+const min = Math.min(...LISTS.map((l) => l.yenPerRecord));
+---
+<BaseLayout
+  title="営業リスト（法人名簿）一覧｜カテゴリー別・地方別・全件データ"
+  description={description}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '営業リスト（法人名簿）一覧',
+      url: abs('/lists/'),
+      isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') },
+      mainEntity: { '@type': 'ItemList', itemListElement: LISTS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(listPath(l.slug)), name: l.title })) },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: '営業リスト一覧', item: abs('/lists/') },
+      ],
+    },
+  ]}
+>
+  <div class="wide">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: '営業リスト一覧' }]} />
+    <div class="page-head">
+      <h1>営業リスト（法人名簿）一覧</h1>
+      <p class="lead" style="margin-top:.8rem">{description}</p>
+    </div>
+
+    <div class="prose">
+      <p>営業リストどっとこむのリストは、すべてCSVデータで、購入後すぐにダウンロードして使えます。どのリストも1件あたり1円以下です。目的に合わせて、必要な範囲だけを購入できます。</p>
+      <ul>
+        <li><strong>営業したい分野が決まっている</strong>: カテゴリー別のリストから選びます。</li>
+        <li><strong>営業したい地域が決まっている</strong>: 地方別のリストから選びます。</li>
+        <li><strong>できるだけ幅広く営業したい</strong>: 全件データから選びます。</li>
+      </ul>
+      <p>何件買えばよいか迷ったら、<a href="/tools/records-calculator/">必要件数の逆算ツール</a>で、営業のペースから必要な件数を計算できます。職業別のおすすめは、<a href="/freelance/">フリーランスの営業ガイド</a>をご覧ください。</p>
+    </div>
+
+    {groups.map((g) => (
+      <section class="list-group" aria-labelledby={`g-${g.kind}`}>
+        <h2 class="section-title" id={`g-${g.kind}`}>{g.label}（{g.items.length}種類）</h2>
+        <div class="table-wrap">
+          <table class="spec spec-list">
+            <thead><tr><th>リスト</th><th>件数（目安）</th><th>価格</th><th>1件あたり</th></tr></thead>
+            <tbody>
+              {g.items.map((l) => (
+                <tr>
+                  <th scope="row"><a href={listPath(l.slug)}>{l.name}</a>{l.kind === 'all' && <small>{l.mall}</small>}</th>
+                  <td data-label="件数（目安）">約{num(l.records)}件</td>
+                  <td data-label="価格">{yen(l.price)}</td>
+                  <td data-label="1件あたり">約{l.yenPerRecord.toFixed(2)}円</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+    <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。最新の内容は<a href={SITE.shopUrl} rel="noopener" target="_blank">ショップの商品ページ</a>でご確認ください。最も安いリストは1件あたり約{min.toFixed(2)}円です。</p>
+    <p style="margin:2rem 0 4rem"><a class="btn" href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップへ</a></p>
+  </div>
+</BaseLayout>

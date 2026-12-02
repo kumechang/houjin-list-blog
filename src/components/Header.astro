@@ -3,8 +3,11 @@ import { SITE } from '../lib/site';
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Home' },
-  { href: '/about/', label: 'About' },
+  { href: '/freelance/', label: 'フリーランス営業' },
+  { href: '/lists/', label: 'リスト一覧' },
+  { href: '/tools/', label: 'ツール' },
   { href: '/category/column/', label: 'コラム' },
+  { href: '/about/', label: 'About' },
 ];
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---

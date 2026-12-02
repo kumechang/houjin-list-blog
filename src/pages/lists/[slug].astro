@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, abs } from '../../lib/site';
+import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel, type ListItem } from '../../lib/lists';
+import { JOBS, jobPath } from '../../data/jobs';
+
+export function getStaticPaths() {
+  return LISTS.map((l) => ({ params: { slug: l.slug }, props: { item: l } }));
+}
+const { item } = Astro.props as { item: ListItem };
+const l = item;
+
+// 同じ種類で、件数が近いリスト (前後2件ずつ)
+const sameKind = LISTS.filter((x) => x.kind === l.kind).sort((a, b) => a.records - b.records);
+const idx = sameKind.findIndex((x) => x.id === l.id);
+const near = sameKind.filter((_, i) => i !== idx && Math.abs(i - idx) <= 2);
+
+// 1日50件・月20営業日で使い切るまでの目安
+const perMonth = 50 * 20;
+const months = l.records / perMonth;
+const monthsLabel = months < 1 ? '1か月未満' : `約${Math.round(months * 10) / 10}か月`;
+
+const jobs = l.jobs.map((s) => JOBS.find((j) => j.slug === s)!).filter(Boolean);
+const jobReason = (jobSlug: string) => JOBS.find((j) => j.slug === jobSlug)?.best.find((b) => b.list === l.slug)?.reason;
+
+const kindText = KIND_LABEL[l.kind];
+const description = `${l.title}。約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${l.angle}`.slice(0, 150);
+
+const faq = [
+  { q: `${l.name}のリストは何件入っていますか？`, a: `約${num(l.records)}件です（${snapshotLabel}時点の商品ページの表示）。価格は${yen(l.price)}で、1件あたり約${l.yenPerRecord.toFixed(2)}円です。` },
+  { q: '購入後すぐに使えますか？', a: 'はい。お買い上げいただいたリストは、その場でダウンロードして、すぐに使い始められます。形式はCSVデータです。' },
+  { q: `${l.name}のリストは、何か月分の営業に使えますか？`, a: `1日50件・月20営業日（月1,000件）のペースで営業すると、${monthsLabel}で使い切る計算です。ペースに合わせた件数の選び方は、必要件数の逆算ツールで計算できます。` },
+];
+---
+<BaseLayout
+  title={`${l.title}｜約${num(l.records)}件・${yen(l.price)}`}
+  description={description}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: l.title,
+      url: abs(listPath(l.slug)),
+      description,
+      isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: '営業リスト一覧', item: abs('/lists/') },
+        { '@type': 'ListItem', position: 3, name: l.name, item: abs(listPath(l.slug)) },
+      ],
+    },
+  ]}
+>
+  <div class="wide">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: '営業リスト一覧', href: '/lists/' }, { name: l.name }]} />
+    <div class="page-head">
+      <p class="eyebrow">{kindText}</p>
+      <h1>{l.title}</h1>
+      <p class="lead" style="margin-top:.8rem">{l.angle}</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>件数（目安）</dt><dd>約{num(l.records)}件</dd></div>
+      <div><dt>価格</dt><dd>{yen(l.price)}</dd></div>
+      <div><dt>1件あたり</dt><dd>約{l.yenPerRecord.toFixed(2)}円</dd></div>
+      <div><dt>形式</dt><dd>CSVデータ</dd></div>
+    </dl>
+    <p class="note">※{snapshotLabel}時点の商品ページの表示にもとづく目安です。最新の内容は商品ページでご確認ください。</p>
+    <p style="margin:1.4rem 0 0"><a class="btn" href={l.url} rel="noopener" target="_blank">このリストを見る（ショップへ）</a></p>
+
+    <div class="prose">
+      <h2>このリストの特徴</h2>
+      <p>{l.angle}</p>
+      {l.prefectures && <p>対象の都道府県は、{l.prefectures}です。</p>}
+      <p>購入したリストは、その場でダウンロードして、すぐに使い始められます。表計算ソフトなどにそのまま取り込んで、営業した日や結果を書き足しながら管理できます。</p>
+
+      <h2>こんな営業に向いています</h2>
+      <ul>
+        {l.ideas.map((i) => <li>{i}</li>)}
+      </ul>
+
+      <h2>おすすめの職業</h2>
+      <p>このリストは、次の職業の方が営業先を探すときに向いています。職業ごとの営業の進め方は、各ガイドにまとめています。</p>
+      <ul>
+        {jobs.map((j) => <li><a href={jobPath(j.slug)}>{j.name}の営業ガイド</a>{jobReason(j.slug) ? `：${jobReason(j.slug)}` : ''}</li>)}
+      </ul>
+
+      <h2>使い切れる件数か、考える</h2>
+      <p>営業リストは、使い切れなければ得になりません。1日50件ずつ営業メールを送り、月20営業日で営業すると、月に1,000件です。このペースだと、約{num(l.records)}件のリストは{monthsLabel}で使い切る計算になります。</p>
+      <p>自分のペースに合わせて計算したい場合は、<a href="/tools/records-calculator/">必要件数の逆算ツール</a>をお使いください。</p>
+
+      {near.length > 0 && (
+        <>
+          <h2>件数が近いリストと比べる</h2>
+          <div class="table-wrap">
+            <table class="spec spec-list">
+              <thead><tr><th>リスト</th><th>件数（目安）</th><th>価格</th><th>1件あたり</th></tr></thead>
+              <tbody>
+                {[l, ...near].sort((a, b) => a.records - b.records).map((x) => (
+                  <tr class={x.id === l.id ? 'is-current' : undefined}>
+                    <th scope="row">{x.id === l.id ? x.name : <a href={listPath(x.slug)}>{x.name}</a>}</th>
+                    <td data-label="件数（目安）">約{num(x.records)}件</td>
+                    <td data-label="価格">{yen(x.price)}</td>
+                    <td data-label="1件あたり">約{x.yenPerRecord.toFixed(2)}円</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      <h2>よくある質問</h2>
+      <dl class="faq">
+        {faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+      <p><a href="/lists/">すべての営業リストを見る</a></p>
+    </div>
+  </div>
+</BaseLayout>

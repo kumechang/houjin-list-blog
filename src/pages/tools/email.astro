@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { abs } from '../../lib/site';
+import { JOBS, jobPath } from '../../data/jobs';
+const title = '営業メールの文例・作成ツール｜職業別（Webデザイナー・カメラマンなど）';
+const description = 'フリーランスの営業メールの文例を、職業別に用意しました。自分の名前や相手のショップの情報を入れるだけで文面を作成でき、コピーしてそのまま使えます。件名の例と、書くときのコツも紹介します。';
+const data = JOBS.map((j) => ({ slug: j.slug, name: j.name, subject: j.mail.subject, body: j.mail.body }));
+const faq = [
+  { q: '営業メールは、どのくらいの長さがよいですか？', a: '相手がすぐに読めるよう、自己紹介、相手のショップに触れた一言、提案の要点、制作例のリンクの4つに絞って、短くまとめます。' },
+  { q: '件名には何を書けばよいですか？', a: '相手のショップ名と、提案の内容を入れます。誰に向けたメールかが分かると、開いてもらいやすくなります。' },
+  { q: '同じ文面を全員に送ってもよいですか？', a: '土台の文面は同じで構いませんが、「相手のショップで気づいた点」は1件ずつ書き換えるのがおすすめです。' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: '営業メール文例・作成ツール', url: abs('/tools/email/'), description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'ツール', item: abs('/tools/') },
+      { '@type': 'ListItem', position: 3, name: '営業メール文例・作成ツール', item: abs('/tools/email/') },
+    ] },
+  ]}
+>
+  <div class="wide">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '営業メール文例・作成ツール' }]} />
+    <div class="page-head">
+      <p class="eyebrow">TOOL</p>
+      <h1>営業メールの文例・作成ツール</h1>
+      <p class="lead" style="margin-top:.8rem">{description}</p>
+    </div>
+
+    <form class="tool tool-col" id="mail" onsubmit="return false">
+      <label>職業
+        <select id="job">{data.map((j) => <option value={j.slug}>{j.name}</option>)}</select>
+      </label>
+      <label>あなたのお名前（屋号）
+        <input type="text" id="me" placeholder="例: 山田 太郎">
+      </label>
+      <label>相手のショップ名
+        <input type="text" id="shop" placeholder="例: 〇〇ストア">
+      </label>
+      <label>相手のショップで気づいたこと
+        <input type="text" id="notice" placeholder="例: 新商品の写真が少なく、魅力が伝わりきっていない">
+      </label>
+      <label>制作例・実績のURL
+        <input type="text" id="portfolio" placeholder="例: https://example.com/works">
+      </label>
+    </form>
+
+    <div class="mail-out">
+      <label class="out-label" for="subject">件名</label>
+      <input type="text" id="subject" readonly>
+      <label class="out-label" for="body">本文</label>
+      <textarea id="body" rows="16" readonly></textarea>
+      <div class="out-actions">
+        <button type="button" class="btn" id="copyAll">件名と本文をコピー</button>
+        <span id="copied" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <p class="note">※入力した内容はお使いのブラウザの中だけで処理され、サイトには送信されません。</p>
+
+    <div class="prose">
+      <h2>営業メールを書くときのコツ</h2>
+      <ol>
+        <li><strong>相手のショップを見たうえで書く</strong>: 「拝見しました」の一言と、気づいたことが、同じ文面の一斉送信との違いになります。</li>
+        <li><strong>提案は1つに絞る</strong>: あれもこれも書かず、最初は1つの提案に絞ります。</li>
+        <li><strong>制作例を添える</strong>: 言葉より制作例のほうが、仕上がりのイメージが伝わります。</li>
+        <li><strong>返信しやすい終わり方にする</strong>: 「ご興味があればご返信ください」のように、相手の負担が小さい終わり方にします。</li>
+      </ol>
+      <p>営業先のリストは<a href="/lists/">営業リスト一覧</a>から、職業ごとの営業の進め方は各ガイドで確認できます。</p>
+      <ul>
+        {JOBS.map((j) => <li><a href={jobPath(j.slug)}>{j.name}の営業ガイド</a></li>)}
+      </ul>
+
+      <h2>職業別の文例（そのまま読める版）</h2>
+      <p>{'{'}相手{'}'} {'{'}自分{'}'} {'{'}気づき{'}'} {'{'}実績{'}'} の部分は、上のツールに入力すると置き換わります。</p>
+      {JOBS.map((j) => (
+        <details class="sample">
+          <summary>{j.name}の営業メール文例</summary>
+          <p class="sample-sub"><strong>件名:</strong> {j.mail.subject}</p>
+          <pre>{j.mail.body}</pre>
+        </details>
+      ))}
+
+      <h2>よくある質問</h2>
+      <dl class="faq">
+        {faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+  <script type="application/json" id="mail-data" set:html={JSON.stringify(data)}></script>
+  <script is:inline>
+    (function () {
+      var data = JSON.parse(document.getElementById('mail-data').textContent);
+      var $ = function (id) { return document.getElementById(id); };
+      function rep(s) {
+        var me = $('me').value.trim() || '（お名前）', shop = $('shop').value.trim() || '（ショップ名）';
+        var notice = $('notice').value.trim() || '（ショップで気づいたこと）', pf = $('portfolio').value.trim() || '（制作例のURL）';
+        return s.split('{相手}').join(shop).split('{自分}').join(me).split('{気づき}').join(notice).split('{実績}').join(pf);
+      }
+      function run() {
+        var j = data.filter(function (x) { return x.slug === $('job').value; })[0] || data[0];
+        $('subject').value = rep(j.subject); $('body').value = rep(j.body);
+      }
+      ['job', 'me', 'shop', 'notice', 'portfolio'].forEach(function (id) { $(id).addEventListener('input', run); $(id).addEventListener('change', run); });
+      $('copyAll').addEventListener('click', function () {
+        var text = '件名: ' + $('subject').value + '\n\n' + $('body').value;
+        var done = function () { $('copied').textContent = 'コピーしました'; setTimeout(function () { $('copied').textContent = ''; }, 2500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { $('body').select(); document.execCommand('copy'); done(); });
+        else { $('body').select(); document.execCommand('copy'); done(); }
+        if (window.gtag) gtag('event', 'copy_mail_template', { job: $('job').value });
+      });
+      run();
+    })();
+  </script>
+</BaseLayout>

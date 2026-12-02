@@ -55,6 +55,19 @@ export default defineConfig({
           item.lastmod = newestIso;
           item.changefreq = 'daily';
           item.priority = 0.9;
+        } else if (path === '/freelance/' || path === '/lists/') {
+          item.lastmod = newestIso;
+          item.changefreq = 'weekly';
+          item.priority = 0.9;
+        } else if (path.startsWith('/freelance/')) {
+          item.changefreq = 'monthly';
+          item.priority = 0.8;
+        } else if (path.startsWith('/lists/')) {
+          item.changefreq = 'monthly';
+          item.priority = 0.7;
+        } else if (path.startsWith('/tools/')) {
+          item.changefreq = 'monthly';
+          item.priority = path === '/tools/' ? 0.6 : 0.7;
         } else if (path.startsWith('/tag/')) {
           item.lastmod = newestIso;
           item.changefreq = 'weekly';

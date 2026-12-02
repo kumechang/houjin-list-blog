@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PostCard from '../../components/PostCard.astro';
+import { SITE, abs } from '../../lib/site';
+import { JOBS, jobPath } from '../../data/jobs';
+import { tagPath } from '../../lib/tags';
+
+const posts = (await getCollection('posts')).filter((p) => p.data.tags.includes('フリーランス')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()).slice(0, 6);
+const title = 'フリーランスの営業ガイド｜営業先の探し方・営業メール・リストの選び方';
+const description = 'フリーランスが新規の取引先を見つけるための営業ガイド。営業の流れ、職業別（Webデザイナー・カメラマン・ライターなど）の営業先の探し方、営業メールの文例、営業リストの選び方をまとめました。';
+const flow = [
+  { t: '誰の何を助けるかを決める', b: '自分の仕事が、どんな企業のどんな悩みを解決できるのかを一文で言えるようにします。' },
+  { t: '営業先の業種を絞る', b: '新商品が続けて出る、写真や文章が売上に影響するなど、自分の仕事の依頼が繰り返し発生しそうな業種を選びます。' },
+  { t: '営業先のリストを用意する', b: '自分で探すと1件あたり2〜3分かかります。時間を営業に回したい場合は、営業リストを購入する方法があります。' },
+  { t: '営業メールを送る', b: '相手のショップを見たうえで、提案の要点と制作例を短く伝えます。文例は職業ごとに用意しています。' },
+  { t: '記録して、反応のよい業種に絞る', b: '送った日・返信の有無・結果を記録し、反応のあった業種や時期に絞って営業を続けます。' },
+];
+const faq = [
+  { q: 'フリーランスの営業は、何から始めればよいですか？', a: '最初に、営業する業種を絞ります。そのうえで営業先のリストを用意し、1日に送る件数を決めて、営業メールを送り始めます。' },
+  { q: '営業先を自分で探すのと、リストを買うのとどちらがよいですか？', a: '自分で探すと1件あたり2〜3分かかります。件数が多いほど、リストの購入のほうが時間を節約できます。必要な件数は、逆算ツールで計算できます。' },
+  { q: '営業メールの返信が来ないときはどうすればよいですか？', a: 'まず、営業先の業種が合っているか、文面が相手のショップに触れているかを見直します。反応のあった業種に絞って送ると、効率が上がります。' },
+  { q: '実績がなくても営業してよいですか？', a: '架空の商品でもよいので、制作例を1〜2点用意して営業メールに添えます。小さな案件から始めて、実績にしていきます。' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'フリーランスの営業ガイド', url: abs('/freelance/'), description, isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') },
+      mainEntity: { '@type': 'ItemList', itemListElement: JOBS.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(jobPath(j.slug)), name: j.title })) } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'フリーランスの営業ガイド', item: abs('/freelance/') },
+    ] },
+  ]}
+>
+  <div class="wide">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'フリーランスの営業ガイド' }]} />
+    <div class="page-head">
+      <p class="eyebrow">FOR FREELANCE</p>
+      <h1>フリーランスの営業ガイド</h1>
+      <p class="lead" style="margin-top:.8rem">{description}</p>
+    </div>
+
+    <div class="prose">
+      <h2>フリーランスの営業の流れ</h2>
+      <ol class="flow">
+        {flow.map((f) => <li><strong>{f.t}</strong><span>{f.b}</span></li>)}
+      </ol>
+    </div>
+
+    <section aria-labelledby="jobs-title" class="block">
+      <h2 class="section-title" id="jobs-title">職業別の営業ガイド</h2>
+      <p class="lead">職業ごとに、営業先にしやすい企業、おすすめのリスト、営業メールの組み立て方をまとめています。</p>
+      <ul class="job-grid">
+        {JOBS.map((j) => (
+          <li><a href={jobPath(j.slug)}><strong>{j.name}</strong><span>{j.lead}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="tools-title" class="block">
+      <h2 class="section-title" id="tools-title">営業に使えるツール</h2>
+      <ul class="job-grid">
+        <li><a href="/tools/records-calculator/"><strong>必要件数の逆算ツール</strong><span>1日の営業件数から、必要なリストの件数と、合うリストを計算します。</span></a></li>
+        <li><a href="/tools/email/"><strong>営業メール文例・作成ツール</strong><span>職業別の文例を、自分の情報を入れて作成し、コピーして使えます。</span></a></li>
+        <li><a href="/tools/tracker/"><strong>営業先リスト管理シート</strong><span>営業日・結果などを記録できる表計算用のファイルを配布しています。</span></a></li>
+        <li><a href="/lists/"><strong>営業リスト一覧</strong><span>カテゴリー別・地方別・全件データの件数と価格を比べられます。</span></a></li>
+      </ul>
+    </section>
+
+    {posts.length > 0 && (
+      <section class="block" aria-labelledby="cols-title">
+        <h2 class="section-title" id="cols-title">フリーランス向けのコラム</h2>
+        <ul class="card-grid">{posts.map((p) => <PostCard post={p} />)}</ul>
+        <p style="margin-top:1.6rem"><a href={tagPath('フリーランス')}>「フリーランス」のコラムをもっと見る</a></p>
+      </section>
+    )}
+
+    <section class="block" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">よくある質問</h2>
+      <dl class="faq">
+        {faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+    </section>
+  </div>
+</BaseLayout>

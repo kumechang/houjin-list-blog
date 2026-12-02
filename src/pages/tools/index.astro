@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, abs } from '../../lib/site';
+const tools = [
+  { href: '/tools/records-calculator/', t: '必要件数の逆算ツール', d: '1日の営業件数と営業日数から、必要なリストの件数を計算し、合う営業リストを提案します。' },
+  { href: '/tools/email/', t: '営業メール文例・作成ツール', d: '職業別の営業メール文例を、自分の名前や相手のショップの情報を入れて作成し、コピーして使えます。' },
+  { href: '/tools/tracker/', t: '営業先リスト管理シート', d: '営業した日・返信・結果・次のアクションを記録できる、表計算ソフト用のファイル（CSV）を配布しています。' },
+];
+const description = 'フリーランスの営業に使える無料ツール。必要なリストの件数を逆算するツール、営業メールの文例と作成ツール、営業先リストの管理シートを配布しています。';
+---
+<BaseLayout
+  title="営業に使える無料ツール｜件数の逆算・メール文例・管理シート"
+  description={description}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '営業に使える無料ツール', url: abs('/tools/'), description, isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'ツール', item: abs('/tools/') },
+    ] },
+  ]}
+>
+  <div class="wide">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'ツール' }]} />
+    <div class="page-head">
+      <p class="eyebrow">TOOLS</p>
+      <h1>営業に使える無料ツール</h1>
+      <p class="lead" style="margin-top:.8rem">{description}</p>
+    </div>
+    <ul class="job-grid">
+      {tools.map((x) => <li><a href={x.href}><strong>{x.t}</strong><span>{x.d}</span></a></li>)}
+    </ul>
+    <p style="margin:2.4rem 0 4rem">職業ごとの営業の進め方は、<a href="/freelance/">フリーランスの営業ガイド</a>をご覧ください。</p>
+  </div>
+</BaseLayout>

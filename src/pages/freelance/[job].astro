@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PostCard from '../../components/PostCard.astro';
+import { SITE, abs } from '../../lib/site';
+import { JOBS, jobPath, type Job } from '../../data/jobs';
+import { bySlug, listPath, yen, num, snapshotLabel } from '../../lib/lists';
+
+export function getStaticPaths() {
+  return JOBS.map((job) => ({ params: { job: job.slug }, props: { job } }));
+}
+const { job } = Astro.props as { job: Job };
+const posts = (await getCollection('posts')).filter((p) => job.columns.includes(p.id));
+const bests = job.best.map((b) => ({ ...b, item: bySlug(b.list)! })).filter((b) => b.item);
+const others = JOBS.filter((j) => j.slug !== job.slug);
+const url = abs(jobPath(job.slug));
+---
+<BaseLayout
+  title={job.title}
+  description={job.description}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: job.title, description: job.description, inLanguage: 'ja', mainEntityOfPage: url, author: { '@type': 'Person', name: SITE.author }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: abs('/favicon.svg') } } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: job.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'フリーランスの営業ガイド', item: abs('/freelance/') },
+      { '@type': 'ListItem', position: 3, name: `${job.name}の営業`, item: url },
+    ] },
+  ]}
+>
+  <div class="wide">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'フリーランスの営業ガイド', href: '/freelance/' }, { name: `${job.name}の営業` }]} />
+    <div class="page-head">
+      <p class="eyebrow">職業別ガイド</p>
+      <h1>{job.title}</h1>
+      <p class="lead" style="margin-top:.8rem">{job.lead}</p>
+    </div>
+
+    <div class="prose">
+      <h2>{job.name}が営業先にしやすい企業</h2>
+      <p>{job.why}</p>
+
+      <h2>おすすめの営業リスト</h2>
+      <p>営業リストどっとこむのリストの中から、{job.name}が営業先を探すときに向いているものを紹介します。</p>
+      <div class="table-wrap">
+        <table class="spec spec-list">
+          <thead><tr><th>リスト</th><th>件数（目安）</th><th>価格</th><th>向いている理由</th></tr></thead>
+          <tbody>
+            {bests.map((b) => (
+              <tr>
+                <th scope="row"><a href={listPath(b.item.slug)}>{b.item.name}</a></th>
+                <td data-label="件数（目安）">約{num(b.item.records)}件</td>
+                <td data-label="価格">{yen(b.item.price)}</td>
+                <td data-label="向いている理由" class="wrap">{b.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。そのほかのリストは<a href="/lists/">営業リスト一覧</a>をご覧ください。</p>
+
+      <h2>営業の進め方</h2>
+      <ol class="flow">
+        {job.steps.map((s) => <li><strong>{s.title}</strong><span>{s.body}</span></li>)}
+      </ol>
+
+      <h2>提案の切り口の例</h2>
+      <ul>
+        {job.pitches.map((p) => <li>{p}</li>)}
+      </ul>
+
+      <h2>実績・制作例の用意</h2>
+      <p>{job.portfolio}</p>
+
+      <h2>よくある失敗</h2>
+      <ul>
+        {job.mistakes.map((m) => <li>{m}</li>)}
+      </ul>
+
+      <h2>営業メールの文例とツール</h2>
+      <p>{job.name}向けの営業メールの文例は、<a href="/tools/email/">営業メール文例・作成ツール</a>で確認できます。営業した記録は<a href="/tools/tracker/">営業先リスト管理シート</a>で管理できます。必要な件数は<a href="/tools/records-calculator/">必要件数の逆算ツール</a>で計算できます。</p>
+
+      <h2>よくある質問</h2>
+      <dl class="faq">
+        {job.faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+    </div>
+
+    {posts.length > 0 && (
+      <section class="related-cols" aria-label="関連コラム">
+        <h2 class="section-title">関連するコラム</h2>
+        <ul class="card-grid">{posts.map((p) => <PostCard post={p} />)}</ul>
+      </section>
+    )}
+
+    <section class="related-cols" aria-label="ほかの職業">
+      <h2 class="section-title">ほかの職業の営業ガイド</h2>
+      <ul class="tag-list">
+        {others.map((j) => <li><a href={jobPath(j.slug)}>{j.name}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
