@@ -1949,8 +1949,11 @@ body.shop #shopHeader h1 img { max-width: 100%; height: auto; }
 body.shop #shopHeader nav {
   margin: 0; border: 0; background: var(--ink); color: #fff;
   font-size: 13px; font-weight: 500; letter-spacing: .14em;
-  box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax);
+  position: relative; z-index: 30; isolation: isolate;
 }
+/* 画面いっぱいの帯は疑似要素で描く (clip-path だとカテゴリーのポップアップまで切れるため) */
+body.shop #shopHeader nav::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: var(--ink); }
+html body.shop { overflow-x: hidden; }
 body.shop #shopHeader nav ul li { height: auto; line-height: 1.5; }
 body.shop #shopHeader nav ul li:hover { height: auto; border-bottom: 0; }
 body.shop #shopHeader nav > ul > li > a,
@@ -1966,6 +1969,29 @@ body.shop .titleForSearchResult { font-size: 15px; font-weight: 700; padding-bot
 body.shop .pinnedBlog { padding-bottom: 24px; }
 body.shop .pinnedBlog .pinnedBlog_title a { border-bottom: 1px solid var(--gold); }
 body.shop .categoryTitle01 { font-weight: 700; letter-spacing: .08em; }
+
+/* ナビのカテゴリー (ホバー/タップでポップアップ) */
+body.shop #shopHeader nav #category-menu { position: relative; }
+body.shop #shopHeader nav #category-menu .category-list { padding-top: 0; left: 0; min-width: 220px; text-align: left; letter-spacing: .04em; }
+body.shop #shopHeader nav #category-menu:hover .category-list,
+body.shop #shopHeader nav #category-menu.is-open .category-list { display: block; position: absolute; z-index: 9999; }
+body.shop #shopHeader nav #category-menu .category-list ul { display: block; width: auto; max-width: 280px; margin: 0; padding: 6px 0; background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--gold); border-radius: 0; box-shadow: 0 18px 36px -14px rgba(14,26,43,.45); }
+body.shop #shopHeader nav #category-menu .category-list ul li { display: block; flex: none; width: 100%; height: auto; line-height: 1.6; text-align: left; }
+body.shop #shopHeader nav #category-menu .category-list ul li:hover { background: var(--chalk); border: 0; height: auto; }
+body.shop #shopHeader nav #category-menu .category-list ul li a,
+body.shop #shopHeader nav #category-menu:hover .category-list ul li a { display: block; padding: 9px 18px; max-width: none; color: var(--ink) !important; font-size: 13px; font-weight: 500; letter-spacing: .04em; white-space: normal; text-decoration: none; }
+body.shop #shopHeader nav #category-menu .category-list ul li a:hover { color: var(--gold-deep) !important; text-decoration: none; }
+@media (min-width: 769px) {
+  body.shop #shopHeader nav #category-menu .category-list ul.appsItemCategoryTag_lowerchild { display: none; position: absolute; left: 100%; top: -8px; z-index: 1; min-width: 200px; }
+  body.shop #shopHeader nav #category-menu .appsItemCategoryTag_child:hover > ul.appsItemCategoryTag_lowerchild { display: block; }
+}
+@media (max-width: 768px) {
+  body.shop #shopHeader nav ul li { position: static; }
+  body.shop #shopHeader nav #category-menu { position: static; }
+  body.shop #shopHeader nav #category-menu .category-list { left: 0; right: 0; min-width: 0; }
+  body.shop #shopHeader nav #category-menu .category-list ul { max-width: none; }
+  body.shop #shopHeader nav #category-menu .category-list ul.appsItemCategoryTag_lowerchild { display: block; position: static; min-width: 0; padding: 0 0 0 14px; box-shadow: none; border: 0; }
+}
 
 /* ---------- 商品一覧 ---------- */
 body.shop#shopTopPage .itemList {
@@ -2048,6 +2074,16 @@ body.shop #mainFooter .footerMenu a.footerNav:hover { color: var(--gold-deep) !i
 /* ---------- 動きを減らす設定の尊重 ---------- */
 @media (prefers-reduced-motion: reduce) { body.shop *, body.shop *::before, body.shop *::after { transition: none !important; animation: none !important; } }
     </style>
+    <script>
+    /* スマホでカテゴリーをタップして開閉する (PCはホバーで開く) */
+    document.addEventListener('DOMContentLoaded', function () {
+        var m = document.getElementById('category-menu');
+        if (!m) return;
+        var label = m.querySelector('span');
+        if (label) label.addEventListener('click', function (e) { e.stopPropagation(); m.classList.toggle('is-open'); });
+        document.addEventListener('click', function (e) { if (!m.contains(e.target)) m.classList.remove('is-open'); });
+    });
+    </script>
 </head>
 <body id="{block:IndexPage}shopTopPage{/block:IndexPage}{block:ItemPage}shopDetailPage{/block:ItemPage}" class="shop template">
 {block:AppsInformationBanner}
