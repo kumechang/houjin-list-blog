@@ -4,8 +4,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, abs, postPath } from '../../../lib/site';
+import { getTagPages, tagPath } from '../../../lib/tags';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const tagPages = await getTagPages();
 const description = '営業リスト・法人名簿の活用方法や、フリーランス・小規模事業者向けの営業先リストの作り方など、営業リストどっとこむのコラム一覧です。';
 ---
 <BaseLayout
@@ -38,6 +40,15 @@ const description = '営業リスト・法人名簿の活用方法や、フリ�
     <div class="page-head">
       <h1>コラム</h1>
       <p class="lead" style="margin-top:.8rem">{description}</p>
+      <p style="margin-top:.8rem">営業先リストの作り方、営業リストの選び方、職種別におすすめの業種、地域ごとの特徴など、営業を始めたばかりのフリーランス・小規模事業者の方に役立つコラムを毎日更新しています。気になるテーマから読み進めてください。</p>
+      {tagPages.length > 0 && (
+        <div class="tag-more" style="margin-top:1.4rem">
+          <h2 class="subhead">テーマから探す</h2>
+          <ul class="tag-list">
+            {tagPages.map(([t, ps]) => <li><a href={tagPath(t)}>{t}<span>{ps.length}</span></a></li>)}
+          </ul>
+        </div>
+      )}
     </div>
     <PostCard post={posts[0]} feature eager />
     <ul class="card-grid">

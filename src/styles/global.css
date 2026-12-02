@@ -241,3 +241,47 @@ main { display: block; }
   .site-header { position: static; }
   .calc-row-head { flex-direction: column; align-items: flex-start; gap: .1rem; }
 }
+
+/* --- タグ --- */
+.tag-list { list-style: none; padding: 0; margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tag-list a, .tag-list span { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: .1rem .95rem; font-size: .85rem; line-height: 1.9; text-decoration: none; transition: background .25s, color .25s, border-color .25s; }
+.tag-list a::before, .tag-list span::before { content: "#"; color: var(--gold-deep); font-weight: 700; }
+.tag-list a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tag-list a span { border: 0; background: none; padding: 0; font-size: .75rem; color: #6b7686; }
+.tag-list a span::before { content: none; }
+.tag-list a:hover span { color: #cbd3df; }
+.tag-more { margin-top: 4rem; padding-bottom: 3rem; }
+
+/* --- TOP: 肉付けセクション --- */
+.table-wrap { margin-top: 1.8rem; overflow-x: auto; }
+.spec { width: 100%; border-collapse: collapse; font-size: .98rem; min-width: 640px; }
+.spec th, .spec td { border-bottom: 1px solid var(--line); padding: 1rem .9rem; text-align: left; vertical-align: top; }
+.spec thead th { font-size: .82rem; letter-spacing: .08em; color: #5b6676; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.spec tbody th { font-weight: 700; }
+.spec tbody th small { display: block; margin-top: .25rem; font-size: .8rem; font-weight: 400; color: #5b6676; line-height: 1.7; }
+.spec td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { margin-top: 1rem; font-size: .85rem; color: #5b6676; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
+.steps li { counter-increment: step; position: relative; padding: 1.3rem 1.3rem 1.3rem 4.2rem; background: #fff; border: 1px solid var(--line); }
+.steps li::before { content: counter(step); position: absolute; left: 1.2rem; top: 1.15rem; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border: 1px solid var(--gold-deep); color: var(--gold-deep); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps h3 { font-size: 1.1rem; margin: 0 0 .35rem; }
+.steps p { margin: 0; font-size: .95rem; }
+@media (min-width: 820px) { .steps { grid-template-columns: repeat(4, 1fr); } .steps li { padding: 4.2rem 1.3rem 1.3rem; } .steps li::before { left: 1.3rem; top: 1.3rem; } }
+.faq { margin: 1.8rem 0 0; border-top: 1px solid var(--line); }
+.faq > div { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+.faq dt { font-weight: 700; font-size: 1.05rem; padding-left: 2rem; position: relative; }
+.faq dt::before { content: "Q"; position: absolute; left: 0; top: 0; color: var(--gold-deep); font-weight: 700; }
+.faq dd { margin: .6rem 0 0; padding-left: 2rem; position: relative; color: #3a475b; }
+.faq dd::before { content: "A"; position: absolute; left: 0; top: 0; color: var(--ink); font-weight: 700; }
+.subhead { font-size: 1.05rem; margin: 0 0 .2rem; }
+.points .point a { color: var(--link); }
+
+@media (max-width: 640px) {
+  .spec { min-width: 0; }
+  .spec thead { display: none; }
+  .spec, .spec tbody, .spec tr, .spec th, .spec td { display: block; width: 100%; }
+  .spec tr { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .spec th, .spec td { border: 0; padding: .15rem 0; }
+  .spec td { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+  .spec td::before { content: attr(data-label); color: #5b6676; font-size: .85rem; }
+}

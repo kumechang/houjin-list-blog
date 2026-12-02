@@ -3,10 +3,40 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import PriceCalc from '../components/PriceCalc.astro';
-import { SITE, abs } from '../lib/site';
+import { SITE, abs, postPath } from '../lib/site';
+import { getTagPages, tagPath } from '../lib/tags';
+import products from '../data/products.json';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const latest = posts.slice(0, 6); // 新着コラム: 最新順に6件
+const tagPages = (await getTagPages()).slice(0, 10);
+
+// 商品データ (src/data/products.json) からリストの種類ごとの規模を集計する
+const [sy, sm] = products.snapshot.split('-');
+const snapshotLabel = `${sy}年${Number(sm)}月`;
+const yen = (n: number) => `¥${n.toLocaleString('ja-JP')}`;
+const num = (n: number) => n.toLocaleString('ja-JP');
+const stat = (kind: string) => {
+  const a = products.products.filter((x) => x.kind === kind);
+  return {
+    n: a.length,
+    minPrice: Math.min(...a.map((x) => x.price)),
+    maxPrice: Math.max(...a.map((x) => x.price)),
+    minRec: Math.min(...a.map((x) => x.records)),
+    maxRec: Math.max(...a.map((x) => x.records)),
+  };
+};
+const cat = stat('category'), reg = stat('region'), all = stat('all');
+
+const faq = [
+  { q: '営業リスト（法人名簿）とは何ですか？', a: '営業先となる企業の情報をまとめたデータです。営業リストどっとこむでは、インターネット上に公開されている企業の情報を収集し、CSVデータとして販売しています。' },
+  { q: '1件あたりの価格はいくらですか？', a: '1件あたり1円以下の価格設定です。他社サイトでは1件あたり5円〜10円の価格設定が見られますが、営業リストどっとこむでは1件あたり1円を切る価格で提供しています。' },
+  { q: 'どのような種類のリストがありますか？', a: `Yahoo!ショッピングのカテゴリー別（${cat.n}種類）、地方別（${reg.n}種類）、ECモールごとの全件データ（${all.n}種類）があります。用途に合わせて、必要な分だけ購入できます。` },
+  { q: '購入後すぐに使えますか？', a: 'はい。お買い上げいただいたリストは、その場でダウンロードしてすぐに使い始めることができます。メールで到着を待つ必要はありません。' },
+  { q: 'どのくらいの件数を買えばよいですか？', a: '1日に営業できる件数から逆算して選ぶのがおすすめです。計算方法はコラム「営業リストは何件買うべき？」で解説しています。' },
+  { q: 'リストの利用は違法ではないのですか？', a: '営業リストどっとこむのリストは、すべてインターネットに公開されている情報を利用しています。世界中の誰でも見ることができる情報のため、違法性はありません。' },
+  { q: 'どのような人が利用していますか？', a: 'フリーランスのWebデザイナーやライター、カメラマン、農家、地域の小売業、輸入業の方など、多くの皆様にご活用いただいています。' },
+];
 
 const jsonLd = [
   {
@@ -24,6 +54,11 @@ const jsonLd = [
     url: abs('/'),
     logo: abs('/favicon.svg'),
     sameAs: [SITE.shopUrl],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
 ---
@@ -58,7 +93,15 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="band paper">
+  <section class="band paper" aria-labelledby="what-title">
+    <div class="container">
+      <h2 class="section-title" id="what-title">営業リスト（法人名簿）とは</h2>
+      <p class="lead">営業リストとは、営業先となる企業の情報をまとめたデータのことです。法人名簿、法人企業リスト、営業先リストなどとも呼ばれます。</p>
+      <p class="lead">新規顧客を開拓するとき、最初に必要になるのは「どの企業に連絡するか」という営業先の母数です。営業リストどっとこむは、インターネット上で公開されている企業の情報を「クローラー」で収集し、CSVデータとして販売しています。購入したリストは、表計算ソフトなどにそのまま取り込んで管理できます。</p>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="container">
       <h2 class="section-title">営業リストどっとこむの特徴</h2>
       <p class="lead">「営業リストどっとこむ」では、他の法人名簿販売業者と一味違うリストを作成しています。</p>
@@ -75,6 +118,48 @@ const jsonLd = [
           <h3>即利用可能</h3>
           <p>お買い上げいただいたリストは、<strong>その場でダウンロードしてすぐに使い始めることが可能</strong>です。メールで到着を待つ必要はありません。</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper" aria-labelledby="types-title">
+    <div class="container">
+      <h2 class="section-title" id="types-title">リストの種類と価格の目安</h2>
+      <p class="lead">リストは「カテゴリー別」「地方別」「全件データ」の3種類です。目的に合わせて、必要な範囲だけを購入できます。</p>
+      <div class="table-wrap">
+        <table class="spec">
+          <thead><tr><th>種類</th><th>リスト数</th><th>件数の目安</th><th>価格の目安</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">カテゴリー別<small>Yahoo!ショッピングの商品カテゴリーごと</small></th><td data-label="リスト数">{cat.n}種類</td><td data-label="件数の目安">約{num(cat.minRec)}〜{num(cat.maxRec)}件</td><td data-label="価格の目安">{yen(cat.minPrice)}〜{yen(cat.maxPrice)}</td></tr>
+            <tr><th scope="row">地方別<small>八地方区分（北海道・東北、関東、中部、近畿、中国、四国、九州・沖縄）</small></th><td data-label="リスト数">{reg.n}種類</td><td data-label="件数の目安">約{num(reg.minRec)}〜{num(reg.maxRec)}件</td><td data-label="価格の目安">{yen(reg.minPrice)}〜{yen(reg.maxPrice)}</td></tr>
+            <tr><th scope="row">全件データ<small>Yahoo!ショッピング、au PAY マーケット、カラーミーショップ</small></th><td data-label="リスト数">{all.n}種類</td><td data-label="件数の目安">約{num(all.minRec)}〜{num(all.maxRec)}件</td><td data-label="価格の目安">{yen(all.minPrice)}〜{yen(all.maxPrice)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。最新の内容は<a href={SITE.shopUrl} rel="noopener" target="_blank">ショップの商品ページ</a>でご確認ください。</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="flow-title">
+    <div class="container">
+      <h2 class="section-title" id="flow-title">ご購入から利用までの流れ</h2>
+      <ol class="steps">
+        <li><h3>リストを選ぶ</h3><p>ショップでカテゴリー別・地方別・全件データから、営業したい範囲に合うリストを選びます。</p></li>
+        <li><h3>購入する</h3><p>ショップの購入手続きに進み、お買い上げください。</p></li>
+        <li><h3>その場でダウンロード</h3><p>お買い上げいただいたリストは、その場でダウンロードして、すぐに使い始めることができます。</p></li>
+        <li><h3>営業を始める</h3><p>CSVデータを表計算ソフトなどで開き、営業メールや問い合わせの送信を始めます。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band paper" aria-labelledby="choose-title">
+    <div class="container">
+      <h2 class="section-title" id="choose-title">営業リストの選び方</h2>
+      <p class="lead">営業リストは、大きければよいというものではありません。選ぶときは、次の3つを考えます。</p>
+      <div class="points">
+        <div class="point"><h3>誰に営業するか</h3><p>営業したい業種や商品の分野が決まっているなら<strong>カテゴリー別</strong>、訪問や地域密着の営業をしたいなら<strong>地方別</strong>が向いています。</p></div>
+        <div class="point"><h3>何件使い切れるか</h3><p>1日に営業できる件数から、3か月・1年で使い切れる件数を逆算します。<a href={postPath('how-many-records-to-buy')}>「営業リストは何件買うべき？」</a>で計算方法を解説しています。</p></div>
+        <div class="point"><h3>自分で作る手間と比べる</h3><p>自分で営業先を探すと、1件あたり2〜3分かかります。<a href={postPath('フリーランスの営業先リストの作り方')}>営業先リストの作り方</a>と比べて判断できます。</p></div>
       </div>
     </div>
   </section>
@@ -114,7 +199,16 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="band paper" aria-labelledby="latest-title">
+  <section class="band paper" aria-labelledby="faq-title">
+    <div class="container">
+      <h2 class="section-title" id="faq-title">よくある質問</h2>
+      <dl class="faq">
+        {faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="latest-title">
     <div class="container">
       <h2 class="section-title" id="latest-title">新着コラム</h2>
       <p class="lead">私達のリストをどのように活用していけるか、事例や計算をもとに記事にしています。毎日更新しています。</p>
@@ -122,6 +216,14 @@ const jsonLd = [
         {latest.map((p, i) => <PostCard post={p} />)}
       </ul>
       <p class="latest-more"><a class="btn btn-ghost" href="/category/column/">コラム一覧へ</a></p>
+      {tagPages.length > 0 && (
+        <div class="tag-more">
+          <h3 class="subhead">テーマからコラムを探す</h3>
+          <ul class="tag-list">
+            {tagPages.map(([t, ps]) => <li><a href={tagPath(t)}>{t}<span>{ps.length}</span></a></li>)}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>

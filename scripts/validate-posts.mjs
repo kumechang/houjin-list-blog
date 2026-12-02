@@ -68,7 +68,8 @@ for (const path of files) {
   const others = all.filter((p) => p.slug !== slug);
   if (others.some((p) => p.fm.title === fm.title)) E('他の記事と title が重複しています');
   if (others.some((p) => p.fm.description === fm.description)) E('他の記事と description が重複しています');
-  if (!Array.isArray(fm.tags) || fm.tags.length < 2 || fm.tags.length > 6) W('tags は2〜6個');
+  if (!Array.isArray(fm.tags) || fm.tags.length < 3 || fm.tags.length > 6) W('tags は3〜6個にしてください (docs/column-guidelines.md の「タグの付け方」を参照)');
+  else if (!fm.tags.some((t) => ['営業リスト', '法人名簿', '営業先リスト'].includes(t))) W('tags に「営業リスト」「法人名簿」「営業先リスト」のいずれかを入れてください (サイトの軸になる検索キーワード)');
 
   // --- 本文の構造 ---
   const text = plain(body);
