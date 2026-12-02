@@ -6,8 +6,7 @@ import PriceCalc from '../components/PriceCalc.astro';
 import { SITE, abs } from '../lib/site';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-const [featured, ...rest] = posts;
-const more = rest.slice(0, 3);
+const latest = posts.slice(0, 6); // 新着コラム: 最新順に6件
 
 const jsonLd = [
   {
@@ -115,15 +114,14 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="band paper">
+  <section class="band paper" aria-labelledby="latest-title">
     <div class="container">
-      <h2 class="section-title">コラム</h2>
-      <p class="lead">私達のリストをどのように活用していけるか、いくつかの事例をもとに記事にしています。</p>
-      {featured && <PostCard post={featured} feature />}
+      <h2 class="section-title" id="latest-title">新着コラム</h2>
+      <p class="lead">私達のリストをどのように活用していけるか、事例や計算をもとに記事にしています。毎日更新しています。</p>
       <ul class="card-grid">
-        {more.map((p) => <PostCard post={p} />)}
+        {latest.map((p, i) => <PostCard post={p} />)}
       </ul>
-      <p style="margin-top:2.5rem"><a class="btn btn-ghost" href="/category/column/">コラム一覧へ</a></p>
+      <p class="latest-more"><a class="btn btn-ghost" href="/category/column/">コラム一覧へ</a></p>
     </div>
   </section>
 </BaseLayout>

@@ -5,6 +5,8 @@ interface Props { post: CollectionEntry<'posts'>; eager?: boolean; feature?: boo
 const { post, eager = false, feature = false } = Astro.props;
 const d = post.data;
 const Wrapper = feature ? 'div' : 'li';
+// 公開から14日以内の記事に NEW を付ける (ビルド時点で判定。毎日の公開で再ビルドされる)
+const isNew = Date.now() - d.pubDate.getTime() < 14 * 24 * 60 * 60 * 1000;
 ---
 <Wrapper class={feature ? 'feature-post' : 'card'}>
   <a href={postPath(post.id)}>
@@ -12,7 +14,7 @@ const Wrapper = feature ? 'div' : 'li';
       ? <div class="card-thumb"><img src={d.heroImage} alt={d.heroAlt} width={d.heroWidth ?? 850} height={d.heroHeight ?? 550} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
       : <div class="card-thumb empty" aria-hidden="true">COLUMN</div>}
     <div class="card-body">
-      <div class="card-meta"><time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time></div>
+      <div class="card-meta">{isNew && <span class="badge">NEW</span>}<time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time></div>
       <h3 class="card-title">{d.title}</h3>
       <p class="card-desc">{d.description}</p>
     </div>
