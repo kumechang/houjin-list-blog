@@ -14,11 +14,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={`${SITE.name} ホーム`}>
-      <span class="brand-mark" aria-hidden="true">営</span>
-      <span class="brand-text">
-        <span class="brand-name">{SITE.name}</span>
-        <span class="brand-tag">{SITE.tagline}</span>
-      </span>
+      <img class="brand-logo" src="/images/brand/logo-header.png" alt={SITE.name} width="823" height="120" decoding="async" />
     </a>
     <nav aria-label="メインナビゲーション">
       <ul class="nav">

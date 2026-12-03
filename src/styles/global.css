@@ -48,6 +48,8 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 700; letter-spacing: .01em; 
 .brand:hover { color: #fff; }
 .brand-mark { width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 1.05rem; border-radius: 1px; transition: background .25s, color .25s; }
 .brand:hover .brand-mark { background: var(--gold); color: var(--ink); }
+.brand-logo { display: block; height: 44px; width: auto; max-width: 100%; }
+@media (min-width: 720px) { .brand-logo { height: 48px; } }
 .brand-text { display: flex; flex-direction: column; }
 .brand-name { font-weight: 700; font-size: 1.1rem; letter-spacing: .03em; }
 .brand-tag { font-size: .72rem; color: #aab4c4; letter-spacing: .08em; }
