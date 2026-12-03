@@ -9,7 +9,7 @@ export const SITE = {
   locale: 'ja_JP',
   ga4: 'G-HHYPHVZ4VS',
   googleSiteVerification: 'CZp7brgULZlPhwuOXgak1En_DP6OQXmZp_1C0KTQs4M',
-  defaultOgImage: '/wp-content/uploads/2022/08/13525_color-3.png',
+  defaultOgImage: '/images/brand/og-default.jpg',
 };
 
 export const abs = (path: string) => new URL(path, SITE.url).href;
