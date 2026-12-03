@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // ブランド画像を生成する (ブログのヘッダー用ロゴ / 既定のOGP画像)。
 //   node scripts/make-brand.mjs
-// 出力: public/images/brand/logo-header.png (濃色背景用・透過)、public/images/brand/og-default.jpg (1200x630)
-// ショップ用 (白背景用) のロゴは shop/logo.png。配色: ネイビー #0e1a2b / ゴールド #c8a464
+// 出力: public/images/brand/logo-header.png (濃色背景用・透過)、public/images/brand/og-default.jpg (1200x630)、
+//       shop/logo.png (BASEショップ用・白背景向け・透過)
+// ブランド名は環境変数 BRAND_NAME で変えられる (既定: 営業リストどっとこむ)。ショップ名は「法人名簿どっとこむ」。
+// 配色: ネイビー #0e1a2b / ゴールド #c8a464
 import { createRequire } from 'node:module';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -15,10 +17,12 @@ const out = join(root, 'public/images/brand');
 mkdirSync(out, { recursive: true });
 const f = (w) => pathToFileURL(join(root, `node_modules/@fontsource/noto-sans-jp/${w}.css`)).href;
 
-const lockup = (dark, scale = 1) => `
+const NAME = process.env.BRAND_NAME ?? '営業リストどっとこむ';
+const SHOP_NAME = process.env.SHOP_NAME ?? '法人名簿どっとこむ';
+const lockup = (dark, scale = 1, name = NAME) => `
 <div class="lock" style="--s:${scale}">
   <div class="mark">営</div>
-  <div><div class="name">営業リストどっとこむ</div><div class="sub">SALES LIST SHOP</div></div>
+  <div><div class="name">${name}</div><div class="sub">SALES LIST SHOP</div></div>
 </div>`;
 const css = `*{margin:0;box-sizing:border-box}
 body{font-family:'Noto Sans JP',sans-serif;display:inline-block}
@@ -26,12 +30,19 @@ body{font-family:'Noto Sans JP',sans-serif;display:inline-block}
 .mark{width:calc(120px*var(--s));height:calc(120px*var(--s));background:#0e1a2b;border:1px solid #c8a464;position:relative;display:grid;place-items:center;color:#c8a464;font-weight:700;font-size:calc(72px*var(--s))}
 .mark:before{content:"";position:absolute;inset:calc(7px*var(--s));border:calc(2px*var(--s)) solid #c8a464}
 .name{font-weight:700;letter-spacing:.06em;line-height:1.2;font-size:calc(62px*var(--s));color:#fff}
+.light .name{color:#0e1a2b}.light .sub{color:#86672a}
 .sub{font-weight:500;letter-spacing:.32em;color:#c8a464;font-size:calc(22px*var(--s));margin-top:calc(12px*var(--s))}`;
 const head = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${f(700)}"><link rel="stylesheet" href="${f(500)}"><style>${css}`;
 
 const b = await chromium.launch();
-// 1) ヘッダー用 (濃色背景の上に載せる。余白なし・透過)
+// 0) ショップ用 (白背景の上に載せる。2倍サイズ・透過)
 let p = await b.newPage({ deviceScaleFactor: 2, viewport: { width: 1400, height: 400 } });
+await p.setContent(head + `body{background:transparent;padding:40px 60px}</style><div class="light">${lockup(false, 1, SHOP_NAME)}</div>`);
+await p.waitForTimeout(600);
+await p.locator('.light').screenshot({ path: join(root, 'shop/logo.png'), omitBackground: true });
+
+// 1) ヘッダー用 (濃色背景の上に載せる。余白なし・透過)
+p = await b.newPage({ deviceScaleFactor: 2, viewport: { width: 1400, height: 400 } });
 await p.setContent(head + `body{background:transparent;padding:4px}</style>${lockup(true)}`);
 await p.waitForTimeout(600);
 await p.locator('.lock').screenshot({ path: join(out, 'logo-header.png'), omitBackground: true });
