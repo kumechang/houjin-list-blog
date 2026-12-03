@@ -1,6 +1,7 @@
 ---
 // ヒーローの主役: 件数を動かすと、1件あたりの単価から算出した料金の目安が動く。
-// 単価はサイト掲載の文言ベース: 自社「1件1円以下」/ 他社「1件5〜10円」
+// 単価: 自社は1件0.7円(件数×0.7円) / 他社は1件5〜10円(サイト掲載の文言ベース)
+const OURS = 0.7;
 const initial = 10000;
 const yen = (n: number) => `¥${n.toLocaleString('ja-JP')}`;
 ---
@@ -13,17 +14,17 @@ const yen = (n: number) => `¥${n.toLocaleString('ja-JP')}`;
   <input id="calc-range" type="range" min="1000" max="100000" step="1000" value={initial} data-range />
 
   <div class="calc-row ours">
-    <div class="calc-row-head"><span>営業リストどっとこむ（1件1円以下）</span><strong data-out="ours">最大 {yen(initial * 1)}</strong></div>
-    <div class="bar" aria-hidden="true"><i style="--w:.1"></i></div>
+    <div class="calc-row-head"><span>営業リストどっとこむ（1件0.7円）</span><strong data-out="ours">{yen(initial * OURS)}</strong></div>
+    <div class="bar" aria-hidden="true"><i style="--w:.07"></i></div>
   </div>
   <div class="calc-row">
     <div class="calc-row-head"><span>他社の目安（1件5〜10円）</span><strong data-out="others">{yen(initial * 5)}〜{yen(initial * 10)}</strong></div>
     <div class="bar" aria-hidden="true"><i style="--w:1"></i></div>
   </div>
   <div class="calc-row">
-    <div class="calc-row-head"><span>差額の目安</span><strong data-out="diff">{yen(initial * 4)}〜{yen(initial * 9)}</strong></div>
+    <div class="calc-row-head"><span>差額の目安</span><strong data-out="diff">{yen(initial * (5 - OURS))}〜{yen(initial * (10 - OURS))}</strong></div>
   </div>
-  <p class="calc-note">※1件あたりの単価から算出した目安です。実際の価格は各リストの商品ページでご確認ください。</p>
+  <p class="calc-note">※件数×0.7円で算出した目安です。リストによって単価が異なる場合があるため、実際の価格は各リストの商品ページでご確認ください。</p>
 </section>
 
 <script>
@@ -32,17 +33,18 @@ const yen = (n: number) => `¥${n.toLocaleString('ja-JP')}`;
     const range = root.querySelector<HTMLInputElement>('[data-range]')!;
     const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
     const yen = (n: number) => '¥' + Math.round(n).toLocaleString('ja-JP');
+    const OURS = 0.7;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // 値は [最小, 最大] の組。表示形式ごとに描画関数を持つ。
     const views: Record<string, (v: number[]) => string> = {
       count: ([n]) => `${Math.round(n).toLocaleString('ja-JP')}件`,
-      ours: ([n]) => `最大 ${yen(n)}`,
+      ours: ([n]) => yen(n),
       others: ([a, b]) => `${yen(a)}〜${yen(b)}`,
       diff: ([a, b]) => `${yen(a)}〜${yen(b)}`,
     };
     const targets = (n: number): Record<string, number[]> => ({
-      count: [n], ours: [n], others: [n * 5, n * 10], diff: [n * 4, n * 9],
+      count: [n], ours: [n * OURS], others: [n * 5, n * 10], diff: [n * (5 - OURS), n * (10 - OURS)],
     });
     let current = targets(Number(range.value));
     let raf = 0;
