@@ -1945,6 +1945,9 @@ body.shop #shopHeader h1 { margin: 34px 0 26px; font-size: 26px; font-weight: 70
 body.shop #shopHeader h1 a { color: var(--ink); }
 body.shop #shopHeader h1 a, body.shop #shopHeader h1 a * { color: var(--ink) !important; opacity: 1; }   /* ショップ名(文字ロゴ)が淡く見えないように */
 body.shop #shopHeader h1 a:hover { color: var(--gold-deep) !important; }
+/* BASEの管理画面でロゴ画像が未設定の場合 ({LogoTag} が文字のとき) は、アップロード済みのロゴ画像を背景として表示する。文字は読み上げ用に残す */
+body.shop #shopHeader h1 a#logo:not(:has(img)) { display: block; width: min(100%, 520px); aspect-ratio: 1886 / 400; margin: 0 auto; font-size: 0; line-height: 0; color: transparent !important; background: url("https://basefile.akamaized.net/listshop-base-ec/6b10b4ac7b785/logo.png") center / contain no-repeat; }
+body.shop #shopHeader h1 a#logo:not(:has(img)) * { font-size: 0; color: transparent !important; }
 body.shop #shopHeader h1 img { width: auto; max-width: min(100%, 520px); height: auto; }   /* 画像ロゴは横幅520pxまで (引き伸ばし防止) */
 
 /* ナビゲーション: 画面いっぱいのネイビー帯 */
