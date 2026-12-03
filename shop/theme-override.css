@@ -153,6 +153,34 @@ body.shop .inquirySection a { overflow-wrap: anywhere; }
 body.shop .inquirySection h1 { text-transform: none; color: var(--ink); font-size: 26px; font-weight: 700; line-height: 1.5; letter-spacing: .06em; margin-bottom: 24px; padding-left: 14px; border-left: 4px solid var(--gold); }
 body.shop .inquirySection p { color: var(--ink); font-size: 14px; line-height: 1.85; }
 
+/* ---------- ショップ紹介 (トップページの商品一覧の上に、小さめに表示。ブログの About と同じ内容) ---------- */
+body.shop .shopAbout { max-width: 960px; margin: 0 auto 28px; padding: 0 10px; }
+body.shop .shopAbout__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 28px; padding: 18px 20px 14px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); color: var(--ink); font-size: 13px; line-height: 1.85; text-align: left; }
+body.shop .shopAbout h2 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: .05em; text-transform: none; color: var(--ink); }
+body.shop .shopAbout p { margin: 0 0 .5em; font-size: 13px; line-height: 1.8; }
+body.shop .shopAbout__illust { display: none; margin: 0; }
+body.shop .shopAbout__values { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+body.shop .shopAbout__values li { margin: 0; padding: 10px 12px; background: var(--chalk); line-height: 1.7; }
+body.shop .shopAbout__values strong { display: block; margin-bottom: 2px; font-size: 13px; color: var(--gold-deep); letter-spacing: .06em; }
+body.shop .shopAbout__values span { font-size: 12px; color: var(--muted); }
+body.shop .shopAbout__more { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
+body.shop .shopAbout__more summary { cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #1b4b9b; }
+body.shop .shopAbout__more h3 { margin: 16px 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: none; color: var(--ink); }
+body.shop .shopAbout__more ul { margin: 0 0 .6em; padding-left: 1.4em; list-style: disc; }
+body.shop .shopAbout__more ul.shopAbout__values { padding-left: 0; list-style: none; }
+body.shop .shopAbout__more .shopAbout__values li { margin: 0; font-size: 13px; }
+body.shop .shopAbout__more li { margin-bottom: .3em; font-size: 12px; line-height: 1.8; }
+body.shop .shopAbout a { color: #1b4b9b; text-decoration: underline; text-underline-offset: 3px; }
+body.shop .shopAbout a:hover { color: var(--gold-deep); }
+@media (min-width: 769px) {
+  body.shop .shopAbout__inner { grid-template-columns: minmax(0, 1fr) 120px; padding: 20px 28px 14px; }
+  body.shop .shopAbout__lead { grid-column: 1; grid-row: 1; }
+  body.shop .shopAbout__illust { display: block; grid-column: 2; grid-row: 1; align-self: center; text-align: center; }
+  body.shop .shopAbout__illust img { max-width: 100%; height: auto; }
+  body.shop .shopAbout__more { grid-column: 1 / -1; }
+  body.shop .shopAbout__values { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+}
+
 /* ---------- フッター ---------- */
 body.shop #mainFooter { max-width: 960px; margin: 60px auto 0; padding: 28px 10px 70px; border-top: 1px solid var(--line); font-weight: 500; }
 body.shop #mainFooter .footerMenu ul li { color: var(--muted); font-size: 12px; }

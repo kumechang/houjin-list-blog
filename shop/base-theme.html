@@ -2074,6 +2074,34 @@ body.shop .inquirySection a { overflow-wrap: anywhere; }
 body.shop .inquirySection h1 { text-transform: none; color: var(--ink); font-size: 26px; font-weight: 700; line-height: 1.5; letter-spacing: .06em; margin-bottom: 24px; padding-left: 14px; border-left: 4px solid var(--gold); }
 body.shop .inquirySection p { color: var(--ink); font-size: 14px; line-height: 1.85; }
 
+/* ---------- ショップ紹介 (トップページの商品一覧の上に、小さめに表示。ブログの About と同じ内容) ---------- */
+body.shop .shopAbout { max-width: 960px; margin: 0 auto 28px; padding: 0 10px; }
+body.shop .shopAbout__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 28px; padding: 18px 20px 14px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); color: var(--ink); font-size: 13px; line-height: 1.85; text-align: left; }
+body.shop .shopAbout h2 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: .05em; text-transform: none; color: var(--ink); }
+body.shop .shopAbout p { margin: 0 0 .5em; font-size: 13px; line-height: 1.8; }
+body.shop .shopAbout__illust { display: none; margin: 0; }
+body.shop .shopAbout__values { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+body.shop .shopAbout__values li { margin: 0; padding: 10px 12px; background: var(--chalk); line-height: 1.7; }
+body.shop .shopAbout__values strong { display: block; margin-bottom: 2px; font-size: 13px; color: var(--gold-deep); letter-spacing: .06em; }
+body.shop .shopAbout__values span { font-size: 12px; color: var(--muted); }
+body.shop .shopAbout__more { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
+body.shop .shopAbout__more summary { cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #1b4b9b; }
+body.shop .shopAbout__more h3 { margin: 16px 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: none; color: var(--ink); }
+body.shop .shopAbout__more ul { margin: 0 0 .6em; padding-left: 1.4em; list-style: disc; }
+body.shop .shopAbout__more ul.shopAbout__values { padding-left: 0; list-style: none; }
+body.shop .shopAbout__more .shopAbout__values li { margin: 0; font-size: 13px; }
+body.shop .shopAbout__more li { margin-bottom: .3em; font-size: 12px; line-height: 1.8; }
+body.shop .shopAbout a { color: #1b4b9b; text-decoration: underline; text-underline-offset: 3px; }
+body.shop .shopAbout a:hover { color: var(--gold-deep); }
+@media (min-width: 769px) {
+  body.shop .shopAbout__inner { grid-template-columns: minmax(0, 1fr) 120px; padding: 20px 28px 14px; }
+  body.shop .shopAbout__lead { grid-column: 1; grid-row: 1; }
+  body.shop .shopAbout__illust { display: block; grid-column: 2; grid-row: 1; align-self: center; text-align: center; }
+  body.shop .shopAbout__illust img { max-width: 100%; height: auto; }
+  body.shop .shopAbout__more { grid-column: 1 / -1; }
+  body.shop .shopAbout__values { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+}
+
 /* ---------- フッター ---------- */
 body.shop #mainFooter { max-width: 960px; margin: 60px auto 0; padding: 28px 10px 70px; border-top: 1px solid var(--line); font-weight: 500; }
 body.shop #mainFooter .footerMenu ul li { color: var(--muted); font-size: 12px; }
@@ -2179,6 +2207,55 @@ body.shop #mainFooter .footerMenu a.footerNav:hover { color: var(--gold-deep) !i
                 </p>
             </div>
         {/block:NoIndexPageSearch}{/block:NoIndexPageCategory}{/block:AppsBlogArticleIsPinned}
+
+        {block:NoIndexPageCategory}{block:NoIndexPageSearch}
+        <!-- ===== ショップ紹介 (ブログの About と同じ内容。SEO用のテキスト) ===== -->
+        <section id="shopAbout" class="shopAbout" aria-labelledby="shopAboutTitle" itemscope itemtype="https://schema.org/Organization">
+            <meta itemprop="url" content="https://listshop.base.ec/">
+            <link itemprop="sameAs" href="https://houjin-list-shop.work/">
+            <div class="shopAbout__inner">
+                <div class="shopAbout__lead">
+                    <h2 id="shopAboutTitle" itemprop="name">法人名簿どっとこむについて</h2>
+                    <div itemprop="description">
+                        <p>フリーランス、小規模事業者の応援をしたい。その想いでリストの販売をはじめました。</p>
+                        <p>まだ駆け出しのフリーランス、行き詰まりを感じている小規模事業者の方々、必要なことは『営業』と『新たな顧客獲得』になります。</p>
+                        <p>そういったみなさんに、1円でも多くの売上げを立ててほしい、1日でも早く新たな取引先を見つけてほしい、そのために自分たちにできることは何かと考えたときに、法人名簿の販売だと思いました。</p>
+                        <p>営業先は我々が探します。1件でも多くの顧客にアタックして、新たな取引先と素敵な出会いがあるよう、心からお祈りしております。</p>
+                    </div>
+                </div>
+                <figure class="shopAbout__illust"><img src="https://houjin-list-shop.work/wp-content/uploads/2022/08/13460_color.png" alt="一段高い台の上でガッツポーズをする人のイラスト" width="361" height="348" loading="lazy" decoding="async"></figure>
+
+                <details class="shopAbout__more">
+                    <summary>大切にしていること・テクノロジー・営業のヒントを見る</summary>
+                    <h3>法人名簿どっとこむが大切にしていること</h3>
+                    <ul class="shopAbout__values">
+                        <li><strong>低価格</strong><span>1件あたり1円を切る価格設定にしています。駆け出しのフリーランスや小規模事業者の方でも、無理なく営業先を増やせることを大切にしています。</span></li>
+                        <li><strong>細分化</strong><span>全件を詰め込んだリストだけではなく、カテゴリー別・地方別に分けています。営業したい範囲だけを、必要な分だけ購入できます。</span></li>
+                        <li><strong>即利用可能</strong><span>お買い上げいただいたリストは、その場でダウンロードしてすぐに使い始めることができます。</span></li>
+                    </ul>
+                    <h3>私達のテクノロジー</h3>
+                    <p>私達は「クローラー」と呼ばれるツールを開発し、そのツールを使って法人の情報をインターネット上から収集しています。ここで集めた情報はすべてインターネット上で公開されているものなので、違法性はありません。</p>
+                    <ul>
+                        <li>Amazon AWS</li>
+                        <li>Python</li>
+                        <li>GitHub</li>
+                        <li>Cloudflare</li>
+                    </ul>
+                    <h3>取り扱っているリスト</h3>
+                    <p>Yahoo!ショッピングの商品カテゴリー別リスト、八地方区分の地方別リスト、Yahoo!ショッピング・au PAY マーケット・カラーミーショップの全件データを、CSVデータで販売しています。下の商品一覧から、営業したい業種や地域に合うリストをお選びください。</p>
+                    <h3>営業のヒント(コラム・ツール)</h3>
+                    <p>営業リストの活用方法や、フリーランスの営業の進め方は、姉妹サイトの<a href="https://houjin-list-shop.work/category/column/">コラム</a>で毎日紹介しています。</p>
+                    <ul>
+                        <li><a href="https://houjin-list-shop.work/freelance/">フリーランスの営業ガイド(職業別)</a></li>
+                        <li><a href="https://houjin-list-shop.work/lists/">営業リストの種類と選び方</a></li>
+                        <li><a href="https://houjin-list-shop.work/tools/records-calculator/">営業リスト 必要件数の計算ツール</a></li>
+                        <li><a href="https://houjin-list-shop.work/tools/email/">営業メールの文例・作成ツール</a></li>
+                        <li><a href="https://houjin-list-shop.work/about/">運営サイト「営業リストどっとこむ」について</a></li>
+                    </ul>
+                </details>
+            </div>
+        </section>
+        {/block:NoIndexPageSearch}{/block:NoIndexPageCategory}
 
         {block:IndexPageSearch}
             <h3 class="mainHeaderNavColor titleForSearchResult">{lang:ItemSearchResult}</h3>
