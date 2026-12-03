@@ -22,7 +22,9 @@ body.shop #mainHeader { display: flow-root; width: auto; max-width: none; margin
 body.shop #shopHeader { max-width: 960px; margin: 0 auto; padding: 0 10px; }
 body.shop #shopHeader h1 { margin: 34px 0 26px; font-size: 26px; font-weight: 700; letter-spacing: .06em; line-height: 1.4; color: var(--ink); }
 body.shop #shopHeader h1 a { color: var(--ink); }
-body.shop #shopHeader h1 img { max-width: 100%; height: auto; }
+body.shop #shopHeader h1 a, body.shop #shopHeader h1 a * { color: var(--ink) !important; opacity: 1; }   /* ショップ名(文字ロゴ)が淡く見えないように */
+body.shop #shopHeader h1 a:hover { color: var(--gold-deep) !important; }
+body.shop #shopHeader h1 img { width: auto; max-width: min(100%, 520px); height: auto; }   /* 画像ロゴは横幅520pxまで (引き伸ばし防止) */
 
 /* ナビゲーション: 画面いっぱいのネイビー帯 */
 body.shop #shopHeader nav {
