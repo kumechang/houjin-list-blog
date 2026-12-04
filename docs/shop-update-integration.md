@@ -70,6 +70,7 @@ AI を使わずに済むのは「お知らせ」と数字の更新までです�
 | `products[].records` | 件数(整数)。`約10,000件` なら `10000` |
 | `products[].yenPerRecord` | `price ÷ records` を**小数第2位で四捨五入**した数値 |
 | `products[].url` | `https://listshop.base.ec/items/<id>` |
+| `products[].dataDate` | (任意) そのリストのデータを取得した日。`YYYY-MM-DD`。あれば、リスト解説ページの「データの取得日」と構造化データ(`dateModified`)に使われる。AI に引用されやすくするため、**わかる場合は書くことを推奨** |
 
 - 並び順は、いまの `products.json` の並び(BASE の商品一覧の順)を保ってください。
 - 文字コードは UTF-8、改行は LF、インデントは2スペース、末尾に改行を1つ付けます。
