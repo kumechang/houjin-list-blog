@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import PostCard from '../../components/PostCard.astro';
-import { SITE, abs } from '../../lib/site';
+import { SITE, abs, ORG_ID } from '../../lib/site';
 import { JOBS, jobPath, type Job } from '../../data/jobs';
 import { bySlug, listPath, yen, num, snapshotLabel } from '../../lib/lists';
 
@@ -15,12 +15,14 @@ const posts = (await getCollection('posts')).filter((p) => job.columns.includes(
 const bests = job.best.map((b) => ({ ...b, item: bySlug(b.list)! })).filter((b) => b.item);
 const others = JOBS.filter((j) => j.slug !== job.slug);
 const url = abs(jobPath(job.slug));
+// 結論 (先頭の要点): おすすめリストと、最初の一歩
+const answer = `${job.name}の営業は、${bests.slice(0, 3).map((b) => `「${b.item.name}」`).join('・')}のリストから始めるのがおすすめです。たとえば「${bests[0].item.name}」は、${bests[0].reason}最初の一歩は、${job.steps[0].title}ことです。`;
 ---
 <BaseLayout
   title={job.title}
   description={job.description}
   jsonLd={[
-    { '@context': 'https://schema.org', '@type': 'Article', headline: job.title, description: job.description, inLanguage: 'ja', mainEntityOfPage: url, author: { '@type': 'Person', name: SITE.author }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: abs('/favicon.svg') } } },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: job.title, description: job.description, inLanguage: 'ja', mainEntityOfPage: url, author: { '@type': 'Person', name: SITE.author, url: abs('/about/'), worksFor: { '@id': ORG_ID } }, publisher: { '@id': ORG_ID } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: job.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
@@ -36,6 +38,7 @@ const url = abs(jobPath(job.slug));
       <h1>{job.title}</h1>
       <p class="lead" style="margin-top:.8rem">{job.lead}</p>
     </div>
+    <p class="answer"><strong>結論</strong>{answer}</p>
 
     <div class="prose">
       <h2>{job.name}が営業先にしやすい企業</h2>

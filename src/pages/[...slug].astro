@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Toc from '../components/Toc.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE, abs, formatDate, postPath } from '../lib/site';
+import { SITE, abs, formatDate, postPath, ORG_ID } from '../lib/site';
 import { getTagPages, tagPath } from '../lib/tags';
 
 export async function getStaticPaths() {
@@ -36,8 +36,9 @@ const jsonLd = [
     dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
     inLanguage: 'ja',
     keywords: d.tags.length ? d.tags.join(',') : undefined,
-    author: { '@type': 'Person', name: SITE.author },
-    publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: abs('/favicon.svg') } },
+    author: { '@type': 'Person', name: SITE.author, url: abs('/about/'), worksFor: { '@id': ORG_ID } },
+    publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, logo: { '@type': 'ImageObject', url: abs('/images/brand/logo-square.png'), width: 512, height: 512 } },
+    isAccessibleForFree: true,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   },
   {
@@ -79,6 +80,7 @@ const jsonLd = [
         </ul>
       )}
     </header>
+    <p class="answer"><strong>この記事の要点</strong>{d.description}</p>
     {d.heroImage && (
       <figure class="hero-img">
         <img src={d.heroImage} alt={d.heroAlt} width={d.heroWidth ?? 850} height={d.heroHeight ?? 550} fetchpriority="high" decoding="async" />
