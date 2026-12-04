@@ -9,6 +9,8 @@ export interface ListItem extends ListMeta {
   price: number;
   records: number;
   yenPerRecord: number;
+  /** データの取得日 (products.json に dataDate があるときだけ) YYYY-MM-DD */
+  dataDate?: string;
   url: string;
   title: string;
 }
@@ -18,6 +20,7 @@ export const listPath = (slug: string) => `/lists/${slug}/`;
 
 export const yen = (n: number) => `¥${n.toLocaleString('ja-JP')}`;
 export const num = (n: number) => n.toLocaleString('ja-JP');
+export const snapshotDate = products.snapshot as string;
 export const snapshotLabel = (() => {
   const [y, m] = products.snapshot.split('-');
   return `${y}年${Number(m)}月`;
@@ -31,7 +34,7 @@ export const LISTS: ListItem[] = products.products.map((p) => {
     kind === 'category' ? `${meta.name}の営業リスト（法人名簿）` :
     kind === 'region' ? `${meta.name}の営業リスト（法人名簿）` :
     `${meta.name}の法人名簿データ`;
-  return { ...meta, id: p.id, kind, label: p.label, mall: p.mall, price: p.price, records: p.records, yenPerRecord: p.yenPerRecord, url: p.url, title };
+  return { ...meta, id: p.id, kind, label: p.label, mall: p.mall, price: p.price, records: p.records, yenPerRecord: p.yenPerRecord, dataDate: (p as { dataDate?: string }).dataDate, url: p.url, title };
 });
 
 export const bySlug = (slug: string) => LISTS.find((l) => l.slug === slug);

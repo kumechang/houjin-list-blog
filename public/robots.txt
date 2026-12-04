@@ -1,4 +1,27 @@
 User-agent: *
 Allow: /
 
+# 生成AI・AI検索のクローラーも歓迎しています (引用元として表示される機会が増えるため)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# AI向けのサイト案内: https://houjin-list-shop.work/llms.txt
 Sitemap: https://houjin-list-shop.work/sitemap-index.xml

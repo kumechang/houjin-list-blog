@@ -350,3 +350,12 @@ main { display: block; }
 
 .cta .cta-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; margin: 1.4rem 0 0; font-size: .9rem; font-weight: 500; }
 .cta .cta-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gold); }
+
+/* ---------- 要点ボックス (AI・検索結果に抜き出されやすい結論の要約) ---------- */
+.answer { margin: 0 0 1.4rem; padding: .9rem 1.1rem; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); font-size: .95rem; line-height: 1.85; }
+.answer strong { display: block; margin-bottom: .15rem; font-size: .78rem; letter-spacing: .1em; color: var(--gold-deep, #86672a); }
+.spec-defs { margin: 0 0 1.4rem; }
+.spec-defs > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .3rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.spec-defs dt { font-weight: 700; font-size: .9rem; }
+.spec-defs dd { margin: 0; }
+@media (max-width: 640px) { .spec-defs > div { grid-template-columns: 1fr; } }
