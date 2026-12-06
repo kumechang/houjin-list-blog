@@ -1998,6 +1998,26 @@ body.shop #shopHeader nav #category-menu .category-list ul li a:hover { color: v
   body.shop #shopHeader nav #category-menu .category-list ul.appsItemCategoryTag_lowerchild { display: block; position: static; min-width: 0; padding: 0 0 0 14px; box-shadow: none; border: 0; }
 }
 
+/* ---------- 商品の絞り込み (JavaScript で表示。使えない環境では全商品がそのまま見える) ---------- */
+body.shop .shopFilter { max-width: 960px; margin: 0 auto 18px; padding: 0 10px; text-align: left; }
+body.shop .shopFilter[hidden] { display: none; }
+body.shop .shopFilter__title { margin: 0 0 10px; font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+body.shop .shopFilter__chips, body.shop .shopFilter__sub { display: flex; flex-wrap: wrap; gap: 8px; }
+body.shop .shopFilter__sub { margin-top: 8px; padding-left: 4px; }
+body.shop .shopFilter__sub[hidden] { display: none; }
+body.shop .shopFilter button { margin: 0; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 0; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; -webkit-appearance: none; appearance: none; }
+body.shop .shopFilter button span { margin-left: 6px; font-size: 11px; font-weight: 500; opacity: .65; font-variant-numeric: tabular-nums; }
+body.shop .shopFilter button:hover { background: var(--chalk); }
+body.shop .shopFilter button[aria-pressed="true"] { color: #fff; background: var(--ink); box-shadow: inset 0 -3px 0 var(--gold); }
+body.shop .shopFilter__sub button { padding: 6px 12px; font-size: 12px; font-weight: 500; border-color: var(--line); }
+body.shop .shopFilter__sub button[aria-pressed="true"] { border-color: var(--ink); }
+body.shop .shopFilter__note { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+body.shop#shopTopPage .item.is-hidden { display: none !important; }
+body.shop .shopFilter__more { display: block; margin: 26px auto 0; padding: 12px 36px; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 0; cursor: pointer; transition: background .2s, color .2s; -webkit-appearance: none; appearance: none; }
+body.shop .shopFilter__more[hidden] { display: none; }
+body.shop .shopFilter__more:hover { color: #fff; background: var(--ink); }
+@media (max-width: 480px) { body.shop .shopFilter button { padding: 8px 11px; font-size: 12px; } }
+
 /* ---------- 商品一覧 ---------- */
 body.shop#shopTopPage .itemList {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
@@ -2257,6 +2277,16 @@ body.shop #mainFooter .footerMenu a.footerNav:hover { color: var(--gold-deep) !i
         </section>
         {/block:NoIndexPageSearch}{/block:NoIndexPageCategory}
 
+        {block:NoIndexPageCategory}{block:NoIndexPageSearch}
+        <!-- ===== 商品の絞り込み (JavaScriptが使えない場合は、すべての商品がそのまま表示されます) ===== -->
+        <section id="shopFilter" class="shopFilter" aria-label="商品の絞り込み" hidden>
+            <p class="shopFilter__title">どんな営業先を探していますか?</p>
+            <div class="shopFilter__chips" role="group" aria-label="商品の種類" id="shopFilterChips"></div>
+            <div class="shopFilter__sub" role="group" aria-label="地方" id="shopFilterSub" hidden></div>
+            <p class="shopFilter__note" id="shopFilterNote"></p>
+        </section>
+        {/block:NoIndexPageSearch}{/block:NoIndexPageCategory}
+
         {block:IndexPageSearch}
             <h3 class="mainHeaderNavColor titleForSearchResult">{lang:ItemSearchResult}</h3>
         {/block:IndexPageSearch}
@@ -2358,6 +2388,99 @@ body.shop #mainFooter .footerMenu a.footerNav:hover { color: var(--gold-deep) !i
                 }
             }
         });
+    </script>
+    <script>
+    /* 商品の絞り込み: 商品名の言葉で「全件・特集 / 地方別 / 業種別 / 地方×業種」に振り分ける (BASEのタグは使わない) */
+    document.addEventListener('DOMContentLoaded', function () {
+        var box = document.getElementById('shopFilter'), list = document.getElementById('mainContent');
+        if (!box || !list) return;
+        var chips = document.getElementById('shopFilterChips'), subBox = document.getElementById('shopFilterSub'), note = document.getElementById('shopFilterNote');
+        var LIMIT = 16;
+        var VIEWS = [
+            { id: 'rec',    label: 'おすすめ',   note: '初めての方は、まず全件データか、営業したい地方のリストから選ぶのがおすすめです。', has: function (g) { return g === 'all' || g === 'region'; } },
+            { id: 'all',    label: '全件・特集', note: 'モールごとの全件データと、条件で絞ったデータです。広く営業したい方向けです。', has: function (g) { return g === 'all'; } },
+            { id: 'region', label: '地方別',     note: '八地方区分のリストです。営業したい地方が決まっている方向けです。', has: function (g) { return g === 'region'; } },
+            { id: 'cat',    label: '業種別',     note: 'Yahoo!ショッピングのカテゴリー(業種)ごとのリストです。営業したい業種で選べます。', has: function (g) { return g === 'cat'; } },
+            { id: 'cross',  label: '地方×業種',  note: '地方と業種を掛け合わせたリストです。範囲を絞って、少ない件数から始めたい方向けです。', has: function (g) { return g === 'cross'; } },
+            { id: 'every',  label: 'すべて',     note: 'すべての商品を表示しています。', has: function () { return true; } }
+        ];
+        var view = 'rec', sub = '', expanded = false, queued = false;
+
+        function groupOf(t) {
+            if (/全件|複数モール|人気ストア|自社サイトあり/.test(t)) return 'all';
+            if (t.indexOf('×') > -1) return 'cross';
+            if (/地方/.test(t)) return 'region';
+            if (/^Yahoo!ショッピング/.test(t)) return 'cat';
+            return 'other';
+        }
+        function regionOf(t) { var m = t.match(/Yahoo!ショッピング[\s　]*([^×\s　]+)×/); return m ? m[1] : ''; }
+        function items() { return Array.prototype.slice.call(list.querySelectorAll('.item')); }
+        function info(el) {
+            if (!el._g) {
+                var h = el.querySelector('.itemTitle h2'), t = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+                el._g = groupOf(t); el._r = el._g === 'cross' ? regionOf(t) : '';
+            }
+            return el;
+        }
+        function find(id) { for (var i = 0; i < VIEWS.length; i++) if (VIEWS[i].id === id) return VIEWS[i]; return VIEWS[0]; }
+
+        function render() {
+            queued = false;
+            var all = items().map(info), v = find(view), counts = {}, shown = 0, matched = 0, regions = {};
+            VIEWS.forEach(function (x) { counts[x.id] = all.filter(function (el) { return x.has(el._g); }).length; });
+            all.forEach(function (el) { if (el._r) regions[el._r] = (regions[el._r] || 0) + 1; });
+            all.forEach(function (el) {
+                var ok = v.has(el._g) && (!sub || view !== 'cross' || el._r === sub);
+                if (ok) { matched++; ok = expanded || matched <= LIMIT; }
+                el.classList.toggle('is-hidden', !ok);
+                if (ok) shown++;
+            });
+            chips.innerHTML = '';
+            VIEWS.forEach(function (x) {
+                var b = document.createElement('button');
+                b.type = 'button'; b.setAttribute('aria-pressed', x.id === view ? 'true' : 'false');
+                b.innerHTML = x.label + '<span>' + counts[x.id] + '</span>';
+                b.addEventListener('click', function () { view = x.id; sub = ''; expanded = false; render(); });
+                chips.appendChild(b);
+            });
+            subBox.innerHTML = '';
+            var names = Object.keys(regions);
+            if (view === 'cross' && names.length > 1) {
+                [''].concat(names).forEach(function (r) {
+                    var b = document.createElement('button');
+                    b.type = 'button'; b.setAttribute('aria-pressed', r === sub ? 'true' : 'false');
+                    b.textContent = r || 'すべての地方';
+                    b.addEventListener('click', function () { sub = r; expanded = false; render(); });
+                    subBox.appendChild(b);
+                });
+                subBox.hidden = false;
+            } else { subBox.hidden = true; }
+            note.textContent = v.note;
+            var more = document.getElementById('shopFilterMore');
+            if (matched > shown) {
+                if (!more) {
+                    more = document.createElement('button'); more.type = 'button'; more.id = 'shopFilterMore'; more.className = 'shopFilter__more';
+                    more.addEventListener('click', function () { expanded = true; render(); });
+                    list.parentNode.insertBefore(more, list.nextSibling);
+                }
+                more.textContent = 'もっと見る(残り' + (matched - shown) + '点)'; more.hidden = false;
+            } else if (more) { more.hidden = true; }
+        }
+        function schedule() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(render); } }
+
+        var hash = (location.hash || '').replace('#', ''), pick = VIEWS.filter(function (x) { return x.id === hash; })[0];
+        if (pick) view = pick.id;
+        box.hidden = false;
+        render();
+        new MutationObserver(schedule).observe(list, { childList: true });   /* 続きの商品が読み込まれたときも振り分ける */
+
+        /* 絞り込みのために、残りの商品もまとめて読み込む (BASEの読み込み処理をそのまま呼ぶ) */
+        var n = 0, timer = setInterval(function () {
+            var next = Number((document.getElementById('next_page') || {}).textContent), max = Number((document.getElementById('max_page') || {}).textContent);
+            if (!window.jQuery || !isFinite(next) || !isFinite(max) || next > max || ++n > 30) { clearInterval(timer); return; }
+            window.jQuery(window).trigger('bottom');
+        }, 400);
+    });
     </script>
 {/block:IndexPage}
 {block:ItemPage}
