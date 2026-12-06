@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import { SITE, abs } from '../lib/site';
+import { SITE, SHOP, abs } from '../lib/site';
 import { getTagPages, tagPath } from '../lib/tags';
 const tagPages = (await getTagPages()).slice(0, 8);
 const description = 'フリーランス、小規模事業者の応援をしたい。その想いでリストの販売をはじめました。';
@@ -64,6 +64,17 @@ const description = 'フリーランス、小規模事業者の応援をした�
           {tagPages.map(([t, ps]) => <li><a href={tagPath(t)}>{t}<span>{ps.length}</span></a></li>)}
         </ul>
       )}
+
+      <h2>運営者情報</h2>
+      <dl class="spec-defs">
+        <div><dt>サイト名</dt><dd>{SITE.name}（営業リストの活用方法を紹介するコラム・ツールのサイト）</dd></div>
+        <div><dt>販売ショップ</dt><dd><a href={SHOP.url} rel="noopener" target="_blank">{SHOP.name}</a>（BASE）</dd></div>
+        <div><dt>運営・執筆</dt><dd>{SITE.author}</dd></div>
+        <div><dt>扱う商品</dt><dd>法人名簿（営業リスト）のCSVデータ。Yahoo!ショッピングのカテゴリー別、八地方区分の地方別、Yahoo!ショッピング・au PAY マーケット・カラーミーショップの全件データ</dd></div>
+        <div><dt>データの収集方法</dt><dd>クローラーで、インターネット上に公開されている法人情報を収集しています。</dd></div>
+        <div><dt>価格</dt><dd>1件あたり1円を切る価格設定です。各リストの件数と価格は<a href="/lists/">営業リスト一覧</a>で確認できます。</dd></div>
+        <div><dt>お問い合わせ</dt><dd><a href={SHOP.contactUrl} rel="noopener" target="_blank">ショップのお問い合わせフォーム</a></dd></div>
+      </dl>
 
       <h2>オンラインショップを見てみる</h2>
       <p>クローラーで集め、使いやすく整形したリストを販売しています。ぜひ1度ショップにご来店ください。</p>

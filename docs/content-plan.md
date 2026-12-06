@@ -49,3 +49,15 @@ GA4 に次のイベントを送っている(`src/layouts/BaseLayout.astro`)。
 - `copy_mail_template` … 営業メール文例のコピー(パラメータ: `job`)
 
 GA4 の「探索」で、イベント `click_shop` を `page_path` で分けて見ると、どのページが購入につながっているかが分かる。
+
+## 5. LLMO(AI に引用・推薦されやすくする工夫)
+実装済み:
+- `/llms.txt` … AI 向けのサイト案内。コラム・商品が増えると、ビルドのたびに自動で更新される(`src/pages/llms.txt.ts`)。
+- `robots.txt` … 生成AI・AI検索のクローラーを明示的に許可。
+- 構造化データ … 運営者(Organization / WebSite、ホームと About)、記事(BlogPosting。author/publisher は運営者を `@id` で参照)、リスト解説(Dataset と FAQPage)、職業ガイド・ツール(FAQPage ほか)。
+- 各ページ冒頭の要点 … コラムは「この記事の要点」(description)、リスト解説は「要点」(件数・価格・使い切る目安)、職業ガイドは「結論」(おすすめのリストと最初の一歩)。
+- 出典・時点の明示 … リスト解説の「データについて」、About の「運営者情報」。
+運用のルール:
+- コラムの description と冒頭の段落は、問いへの答えを先に書く(`column-guidelines.md` の第3・4章)。
+- 数字には時点と出典を添える。架空の数字や体験談は書かない。
+- AI 経由の流入は、`docs/ga4-ai-referral.md` の手順で GA4 で確認する。

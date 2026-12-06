@@ -62,4 +62,10 @@ body{width:1200px;height:630px;background:#0e1a2b;position:relative;overflow:hid
 <div class="wrap">${lockup(true, 1.1)}<div class="rule"></div><div class="tag">法人名簿を1件1円以下で。フリーランスの営業リスト</div></div>`);
 await p.waitForTimeout(600);
 await p.screenshot({ path: join(out, 'og-default.jpg'), type: 'jpeg', quality: 90 });
+
+// 3) 正方形ロゴ (構造化データの Organization.logo 用。512x512 の PNG)
+p = await b.newPage({ viewport: { width: 256, height: 256 }, deviceScaleFactor: 2 });
+await p.setContent(head + `body{margin:0;width:256px;height:256px;background:#0e1a2b;display:grid;place-items:center}.mark{width:200px;height:200px;font-size:120px;border:0}.mark:before{inset:10px;border-width:3px}</style><div class="mark" style="--s:1">営</div>`);
+await p.waitForTimeout(600);
+await p.screenshot({ path: join(out, 'logo-square.png') });
 await b.close();

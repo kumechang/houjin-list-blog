@@ -39,23 +39,8 @@ const faq = [
   { q: 'どのような人が利用していますか？', a: 'フリーランスのWebデザイナーやライター、カメラマン、農家、地域の小売業、輸入業の方など、多くの皆様にご活用いただいています。' },
 ];
 
+// 運営者(Organization)と WebSite は BaseLayout が共通で出力する (src/lib/site.ts の orgJsonLd)
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE.name,
-    url: abs('/'),
-    inLanguage: 'ja',
-    description: SITE.description,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE.name,
-    url: abs('/'),
-    logo: abs('/favicon.svg'),
-    sameAs: [SITE.shopUrl],
-  },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import { SITE, abs } from '../../lib/site';
-import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel, type ListItem } from '../../lib/lists';
+import { SITE, abs, ORG_ID } from '../../lib/site';
+import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel, snapshotDate, type ListItem } from '../../lib/lists';
 import { JOBS, jobPath } from '../../data/jobs';
 
 export function getStaticPaths() {
@@ -27,6 +27,8 @@ const jobReason = (jobSlug: string) => JOBS.find((j) => j.slug === jobSlug)?.bes
 const kindText = KIND_LABEL[l.kind];
 const description = `${l.title}。約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${l.angle}`.slice(0, 150);
 
+const answer = `${l.title}は、約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${kindText}のリストで、購入後はその場でダウンロードして、すぐに営業に使えます。1日50件のペースで営業すると、${monthsLabel}で使い切る計算です。`;
+
 const faq = [
   { q: `${l.name}のリストは何件入っていますか？`, a: `約${num(l.records)}件です（${snapshotLabel}時点の商品ページの表示）。価格は${yen(l.price)}で、1件あたり約${l.yenPerRecord.toFixed(2)}円です。` },
   { q: '購入後すぐに使えますか？', a: 'はい。お買い上げいただいたリストは、その場でダウンロードして、すぐに使い始められます。形式はCSVデータです。' },
@@ -44,6 +46,22 @@ const faq = [
       url: abs(listPath(l.slug)),
       description,
       isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: l.title,
+      description: `${l.title}。約${num(l.records)}件、${yen(l.price)}、CSVデータ。${l.angle}`,
+      url: abs(listPath(l.slug)),
+      sameAs: l.url,
+      inLanguage: 'ja',
+      dateModified: l.dataDate ?? snapshotDate,
+      creator: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      isAccessibleForFree: false,
+      keywords: ['営業リスト', '法人名簿', l.name, kindText],
+      measurementTechnique: 'クローラーによる、インターネット上で公開されている法人情報の収集',
+      spatialCoverage: l.prefectures ? `日本(${l.prefectures})` : '日本',
     },
     {
       '@context': 'https://schema.org',
@@ -68,6 +86,8 @@ const faq = [
       <h1>{l.title}</h1>
       <p class="lead" style="margin-top:.8rem">{l.angle}</p>
     </div>
+
+    <p class="answer"><strong>要点</strong>{answer}</p>
 
     <dl class="facts">
       <div><dt>件数（目安）</dt><dd>約{num(l.records)}件</dd></div>
@@ -119,6 +139,16 @@ const faq = [
           </div>
         </>
       )}
+
+      <h2>データについて</h2>
+      <dl class="spec-defs">
+        <div><dt>データの種類</dt><dd>{l.mall === 'Yahoo!ショッピング' || l.mall === 'au PAY マーケット' || l.mall === 'カラーミーショップ' ? `${l.mall}に出店している企業の法人情報` : '法人情報'}（{kindText}）</dd></div>
+        <div><dt>収集方法</dt><dd>クローラーで、インターネット上に公開されている情報を収集しています。</dd></div>
+        <div><dt>形式</dt><dd>CSVデータ（購入後、その場でダウンロード）</dd></div>
+        {l.dataDate && <div><dt>データの取得日</dt><dd><time datetime={l.dataDate}>{l.dataDate.replace(/-/g, '.')}</time></dd></div>}
+        <div><dt>件数・価格の確認日</dt><dd>{snapshotLabel}（商品ページの表示）。最新の内容は<a href={l.url} rel="noopener" target="_blank">商品ページ</a>でご確認ください。</dd></div>
+        <div><dt>運営</dt><dd><a href="/about/">{SITE.name}</a>（ショップ名: 法人名簿どっとこむ）</dd></div>
+      </dl>
 
       <h2>よくある質問</h2>
       <dl class="faq">
