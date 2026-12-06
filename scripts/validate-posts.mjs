@@ -10,6 +10,7 @@ import { join, basename } from 'node:path';
 const POSTS_DIR = 'src/content/posts';
 const ROOT = '.';
 const products = JSON.parse(readFileSync('src/data/products.json', 'utf8')).products;
+const SNAPSHOT = JSON.parse(readFileSync('src/data/products.json', 'utf8')).snapshot;
 const byId = new Map(products.map((p) => [p.id, p]));
 
 const NEW_RULES_FROM = '2026-12-01';
@@ -46,6 +47,10 @@ for (const path of files) {
   const slug = basename(path).replace(/\.md$/, '');
   const { fm, body, bad } = parse(path);
   const E = (m) => report('E', path, m), W = (m) => report('W', path, m);
+  // 商品の価格・件数はリストが増えるたびに変わる。商品データの更新日(snapshot)より前に公開した記事は、
+  // 公開時点の数字が正しいので、価格・件数の食い違いは警告にとどめる (新しい記事はエラー)。
+  const oldPost = (fm.pubDate ?? '').slice(0, 10) < SNAPSHOT && (fm.pubDate ?? '') !== '';
+  const EP = (m) => (oldPost ? W(m + ' (公開後に商品データが更新された可能性。本文の「○月時点」を確認)') : E(m));
   if (bad) { E('フロントマター(--- で囲まれた先頭部分)がありません'); continue; }
 
   // --- フロントマター ---
@@ -93,13 +98,13 @@ for (const path of files) {
   for (const m of prodLinks) {
     const p = byId.get(m[2]);
     if (!p) { E(`商品ID ${m[2]} は src/data/products.json にありません (実在する商品のみリンクできます)`); continue; }
-    const yen = m[1].match(/¥([\d,]+)/); if (yen && Number(yen[1].replace(/,/g, '')) !== p.price) E(`リンク文言の価格 ¥${yen[1]} が商品データ (¥${p.price.toLocaleString()}) と違います: ${p.label}`);
-    const cnt = m[1].match(/約([\d,]+)件/); if (cnt && Number(cnt[1].replace(/,/g, '')) !== p.records) E(`リンク文言の件数 約${cnt[1]}件 が商品データ (約${p.records.toLocaleString()}件) と違います: ${p.label}`);
+    const yen = m[1].match(/¥([\d,]+)/); if (yen && Number(yen[1].replace(/,/g, '')) !== p.price) EP(`リンク文言の価格 ¥${yen[1]} が商品データ (¥${p.price.toLocaleString()}) と違います: ${p.label}`);
+    const cnt = m[1].match(/約([\d,]+)件/); if (cnt && Number(cnt[1].replace(/,/g, '')) !== p.records) EP(`リンク文言の件数 約${cnt[1]}件 が商品データ (約${p.records.toLocaleString()}件) と違います: ${p.label}`);
   }
   // 本文中の「商品名+¥価格」「約N件」表記も商品データで検算する
   for (const m of body.matchAll(/([^\s|、。（）()「」]{2,24}?)(?:カテゴリ)?[（(]約([\d,]+)件[・、 ]*¥([\d,]+)[）)]/g)) {
     const [, , c, y] = m; const hit = products.find((p) => p.records === Number(c.replace(/,/g, '')) && p.price === Number(y.replace(/,/g, '')));
-    if (!hit) E(`「約${c}件・¥${y}」に一致する商品がありません (商品データと照合してください)`);
+    if (!hit) EP(`「約${c}件・¥${y}」に一致する商品がありません (商品データと照合してください)`);
   }
   if (!/listshop\.base\.ec\/?\)/.test(body) && !prodLinks.length) W('ショップトップへのリンクもあるとよい');
 
