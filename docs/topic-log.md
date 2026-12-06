@@ -11,3 +11,4 @@
 | 2026-12-04 | sns-operator-no-reply-causes | F つまずき分析(SNS運用代行) | 営業メール 返信が来ない 原因 | ペット用品・生き物 / ファッション |
 | 2026-12-05 | writer-count-rejections | G 読み物(ライター) | 営業 断られる 数える ライター | 本・雑誌・コミック / 嗜好品 |
 | 2026-12-06 | translator-sample-translation-outreach | B 職種別シナリオ(翻訳者) | 翻訳者 営業 試訳 ECサイト | ゲーム・おもちゃ / スマホ・タブレット・パソコン / アウトドア・釣り・旅行用品 |
+| 2026-12-07 | year-end-outreach-calendar | E 季節・カレンダー | 年末 営業メール いつまで | DVD・映像ソフト / 嗜好品 / 四国地方 |
