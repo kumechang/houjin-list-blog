@@ -52,3 +52,28 @@ export const LIST_META: Record<string, ListMeta> = {
   '66662719': { slug: 'shikoku', name: '四国地方', angle: '四国地方に所在地がある企業のリストです。地方別リストの中で最も件数が小さく、最初の試しとして使いやすいリストです。', ideas: ['最小規模で営業を試す', '地域密着の営業', '反応を見て、ほかの地方に広げる進め方'], jobs: ['web-designer', 'writer', 'photographer'], prefectures: '香川県、徳島県、愛媛県、高知県' },
   '66662701': { slug: 'kyushu-okinawa', name: '九州・沖縄地方', angle: '九州と沖縄に所在地がある企業のリストです。福岡県から沖縄県までを1つにまとめています。', ideas: ['地域の特産品を扱う企業への提案', '海外向けの販売を検討する企業への翻訳の提案', '地域密着の営業'], jobs: ['photographer', 'translator', 'web-designer'], prefectures: '福岡県、佐賀県、長崎県、大分県、熊本県、宮崎県、鹿児島県、沖縄県' },
 };
+
+// ---- 条件で絞ったリスト (商品の絞り込み条件は products.json の name/label と、ショップの商品説明に合わせる) ----
+LIST_META['168106389'] = { slug: 'multi-mall', name: '複数モール出店企業', angle: 'Yahoo!ショッピング、カラーミーショップ、au PAY マーケットのうち、2つ以上のモールに出店している企業のリストです。会社名と都道府県が一致するものを同じ会社とみなし、1社を1行にまとめています。出店先のモールと、各モールの店舗URL・ストア名が分かります。', ideas: ['複数のモールを運営する企業に向けた、商品ページや画像の統一感を整える提案', 'モールごとに異なる商品説明の見直し', '複数の店舗の運用を助ける、ページ制作やSNS運用の提案'], jobs: ['web-designer', 'photographer', 'sns-operator'] };
+LIST_META['168106399'] = { slug: 'popular-stores', name: 'Yahoo!ショッピング人気ストア', angle: 'Yahoo!ショッピングの出店企業のうち、評価件数が300件以上、かつ評価平均が4.0以上のストアのリストです。評価件数の多い順に並べていて、評価平均・評価件数も入っています。お客様からの評価が集まっている店舗が中心です。', ideas: ['評価の高い店舗に向けた、さらに伸ばすためのページやバナーの提案', 'お客様の声を活かした商品ページ・特集の制作', '運用の負担を減らす、撮影やSNS運用の提案'], jobs: ['web-designer', 'photographer', 'sns-operator'] };
+LIST_META['168106408'] = { slug: 'own-site', name: 'Yahoo!ショッピング自社サイトあり', angle: 'Yahoo!ショッピングに出店していて、自社サイト（関連サイト）も持っている企業のリストです。ストア情報に関連サイトが載っている店舗を集めていて、関連サイトの名前とURL、評価平均・評価件数も入っています。', ideas: ['自社サイトの見直しやリニューアルの提案', '自社サイトとモールで統一した商品写真の制作', '自社サイトの文章やSNSでの発信の提案'], jobs: ['web-designer', 'writer', 'sns-operator'] };
+
+// ---- 地方×カテゴリー (地方別リストとカテゴリー別リストの組み合わせ。2,000店以上ある組み合わせだけを商品化) ----
+const REGION_CAT: Record<string, { name: string; slug: string; prefectures: string; id: string }> = {
+  関東: { name: '関東地方', slug: 'kanto', prefectures: '茨城県、栃木県、群馬県、埼玉県、千葉県、東京都、神奈川県', id: '66662659' },
+  近畿: { name: '近畿地方', slug: 'kinki', prefectures: '三重県、滋賀県、奈良県、和歌山県、京都府、大阪府、兵庫県', id: '66662672' },
+  中部: { name: '中部地方', slug: 'chubu', prefectures: '新潟県、富山県、石川県、福井県、山梨県、長野県、岐阜県、静岡県、愛知県', id: '66662748' },
+};
+/** 地方×カテゴリー商品のメタ情報を、地方・カテゴリーの既存メタから組み立てる (label は「関東×食品カテゴリ」の形) */
+export function regionCatMeta(regionKey: string, cat: ListMeta): ListMeta | undefined {
+  const r = REGION_CAT[regionKey];
+  if (!r) return undefined;
+  return {
+    slug: `${r.slug}-${cat.slug}`,
+    name: `${regionKey}×${cat.name}`,
+    angle: `${r.name}に所在地があり、Yahoo!ショッピングの${cat.name}カテゴリーに出店している企業のリストです。地方別リストとカテゴリー別リストを組み合わせた、地域と業種の両方を絞り込んだリストです。`,
+    ideas: [`${r.name}の${cat.name}の企業へ、対面も含めて営業したい場合`, ...cat.ideas.slice(0, 2)],
+    jobs: cat.jobs,
+    prefectures: r.prefectures,
+  };
+}

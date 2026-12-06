@@ -33,7 +33,7 @@ export async function GET() {
     ...JOBS.map((j) => line(j.title, jobPath(j.slug), j.description)),
     '',
     '## 営業リストの解説(商品別)',
-    ...(['category', 'region', 'all'] as const).flatMap((k) => [
+    ...(['category', 'region', 'all', 'segment', 'regioncat'] as const).flatMap((k) => [
       `### ${KIND_LABEL[k]}`,
       ...LISTS.filter((l) => l.kind === k).map((l) => line(l.title, listPath(l.slug), `約${num(l.records)}件・${yen(l.price)}(1件あたり約${l.yenPerRecord.toFixed(2)}円)`)),
     ]),
