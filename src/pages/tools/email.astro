@@ -4,7 +4,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { abs } from '../../lib/site';
 import { JOBS, jobPath } from '../../data/jobs';
 const title = '営業メールの文例・作成ツール｜職業別（Webデザイナー・カメラマンなど）';
-const description = 'フリーランスの営業メールの文例を、職業別に用意しました。自分の名前や相手のショップの情報を入れるだけで文面を作成でき、コピーしてそのまま使えます。件名の例と、書くときのコツも紹介します。';
+const description = 'フリーランスの営業メールの文例を、職業別に用意しました。自分の名前や相手のショップの情報を入れるだけで文面を作成でき、コピーしてそのまま使えます。件名の例と、書くときのコツも紹介します。よくある質問にもお答えしています。';
 const data = JOBS.map((j) => ({ slug: j.slug, name: j.name, subject: j.mail.subject, body: j.mail.body }));
 const faq = [
   { q: '営業メールは、どのくらいの長さがよいですか？', a: '相手がすぐに読めるよう、自己紹介、相手のショップに触れた一言、提案の要点、制作例のリンクの4つに絞って、短くまとめます。' },

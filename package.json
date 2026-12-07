@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node scripts/validate-posts.mjs",
+    "check-seo": "node scripts/check-seo.mjs",
     "shop-drift": "node scripts/check-shop-drift.mjs"
   },
   "dependencies": {

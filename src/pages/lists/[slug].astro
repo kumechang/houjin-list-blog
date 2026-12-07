@@ -25,7 +25,7 @@ const jobs = l.jobs.map((s) => JOBS.find((j) => j.slug === s)!).filter(Boolean);
 const jobReason = (jobSlug: string) => JOBS.find((j) => j.slug === jobSlug)?.best.find((b) => b.list === l.slug)?.reason;
 
 const kindText = KIND_LABEL[l.kind];
-const description = `${l.title}。約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${l.angle}`.slice(0, 150);
+const description = `${l.title}。約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${l.angle}購入後はその場でダウンロードして、すぐに営業に使えます。`.slice(0, 160);
 
 const answer = `${l.title}は、約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${kindText}のリストで、購入後はその場でダウンロードして、すぐに営業に使えます。1日50件のペースで営業すると、${monthsLabel}で使い切る計算です。`;
 

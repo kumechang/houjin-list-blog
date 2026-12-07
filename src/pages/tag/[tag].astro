@@ -11,11 +11,11 @@ export async function getStaticPaths() {
 }
 const { tag, posts } = Astro.props;
 const intro = TAG_INTRO[tag] ?? `「${tag}」に関するコラムをまとめています。営業リスト・法人名簿を営業に活かすための記事を、新しい順に紹介します。`;
-const description = `${intro}（${posts.length}件）`;
+const description = `${intro}営業先の探し方、リストの選び方、営業メールの工夫など、実務に使える内容を新しい順に掲載しています。（${posts.length}件）`;
 const others = (await getTagPages()).filter(([t]) => t !== tag).slice(0, 12);
 ---
 <BaseLayout
-  title={`「${tag}」のコラム一覧`}
+  title={`「${tag}」のコラム一覧｜営業リストの選び方・使い方・営業のコツ`}
   description={description}
   jsonLd={[
     {

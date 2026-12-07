@@ -55,11 +55,11 @@ for (const path of files) {
 
   // --- フロントマター ---
   for (const k of ['title', 'description', 'pubDate']) if (!fm[k]) E(`${k} がありません`);
-  if (fm.title && [...fm.title].length > 45) W(`title が長い (${[...fm.title].length}字)。検索結果で切れるので40字前後に`);
-  if (fm.title && [...fm.title].length < 15) W(`title が短い (${[...fm.title].length}字)`);
+  if (fm.title && [...fm.title].length > 55) W(`title が長い (${[...fm.title].length}字)。検索結果で切れるので、サイト名を除いて30〜50字に`);
+  if (fm.title && [...fm.title].length < 28) W(`title が短い (${[...fm.title].length}字)。Bing は短いタイトルを指摘する。サイト名が後ろに付くので、30〜50字に`);
   if (fm.description) {
     const n = [...fm.description].length;
-    if (n < 60 || n > 150) E(`description は60〜150字 (現在${n}字。目安は90〜120字)`);
+    if (n < 100 || n > 150) E(`description は100〜150字 (現在${n}字。目安は110〜140字。Bing は短い説明を指摘する)`);
   }
   if (!fm.heroImage) E('heroImage がありません。`node scripts/make-hero.mjs <スラッグ>` でアイキャッチを生成してください');
   else if (!/^https?:/.test(fm.heroImage) && !existsSync(join(ROOT, 'public', fm.heroImage))) E(`heroImage のファイルが見つかりません: public${fm.heroImage}`);

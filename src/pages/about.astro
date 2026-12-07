@@ -4,10 +4,10 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import { SITE, SHOP, abs } from '../lib/site';
 import { getTagPages, tagPath } from '../lib/tags';
 const tagPages = (await getTagPages()).slice(0, 8);
-const description = 'フリーランス、小規模事業者の応援をしたい。その想いでリストの販売をはじめました。';
+const description = 'フリーランス、小規模事業者の応援をしたい。その想いで、営業リスト（法人名簿）の販売をはじめました。運営者の紹介、データの集め方（インターネット上に公開されている企業情報）、お問い合わせ先をご案内します。大切にしていること、取り扱っているリストの種類もご覧いただけます。';
 ---
 <BaseLayout
-  title="営業リストどっとこむについて（About）"
+  title="営業リストどっとこむについて（About）｜運営者・データの集め方・お問い合わせ"
   description={description}
   image="/wp-content/uploads/2022/08/13460_color.png"
   jsonLd={[

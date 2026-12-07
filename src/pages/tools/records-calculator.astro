@@ -4,8 +4,8 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, abs } from '../../lib/site';
 import { LISTS, listPath, snapshotLabel } from '../../lib/lists';
 const data = LISTS.map((l) => ({ name: l.name, kind: l.kind, slug: l.slug, path: listPath(l.slug), records: l.records, price: l.price, perRecord: l.yenPerRecord, url: l.url }));
-const title = '営業リストは何件必要？必要件数の逆算ツール';
-const description = '1日の営業件数・月の営業日数・使い切りたい期間を入れるだけで、必要な営業リストの件数と、合うリストの候補を計算します。買いすぎ・足りなすぎを防げます。';
+const title = '営業リストは何件必要？必要件数の逆算ツール｜営業ペースから買う件数を計算';
+const description = '1日の営業件数・月の営業日数・使い切りたい期間を入れるだけで、必要な営業リストの件数と、合うリストの候補を計算します。買いすぎ・足りなすぎを防げます。結果から、使い切るまでの月数と、1件あたりの単価も確認できます。';
 ---
 <BaseLayout
   title={title}

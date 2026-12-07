@@ -8,10 +8,10 @@ import { getTagPages, tagPath } from '../../../lib/tags';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const tagPages = await getTagPages();
-const description = '営業リスト・法人名簿の活用方法や、フリーランス・小規模事業者向けの営業先リストの作り方など、営業リストどっとこむのコラム一覧です。';
+const description = '営業リスト・法人名簿の活用方法や、フリーランス・小規模事業者向けの営業先リストの作り方など、営業リストどっとこむのコラム一覧です。営業メールの書き方、リストの選び方、件数の考え方まで、新しい順に紹介します。テーマから探せるリンクも用意しています。';
 ---
 <BaseLayout
-  title="コラム一覧"
+  title="コラム一覧｜営業リスト・法人名簿の活用方法と営業のコツ"
   description={description}
   jsonLd={[
     {
