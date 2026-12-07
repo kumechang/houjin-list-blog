@@ -1,5 +1,5 @@
 {
- "snapshot": "2026-12-02",
+ "snapshot": "2026-12-07",
  "source": "BASE管理画面の商品一覧",
  "shopUrl": "https://listshop.base.ec/",
  "products": [
@@ -9,9 +9,9 @@
    "label": "嗜好品カテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 1600,
-   "records": 2400,
-   "yenPerRecord": 0.67,
+   "price": 2100,
+   "records": 3100,
+   "yenPerRecord": 0.68,
    "url": "https://listshop.base.ec/items/167683616"
   },
   {
@@ -20,8 +20,8 @@
    "label": "ファッションカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 5800,
-   "records": 8400,
+   "price": 8800,
+   "records": 12700,
    "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/64570365"
   },
@@ -31,9 +31,9 @@
    "label": "楽器、手芸、コレクションカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 3700,
-   "records": 5400,
-   "yenPerRecord": 0.69,
+   "price": 4600,
+   "records": 6600,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570356"
   },
   {
@@ -42,8 +42,8 @@
    "label": "ベビー、キッズ、マタニティカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 5700,
-   "records": 8200,
+   "price": 6300,
+   "records": 9000,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570350"
   },
@@ -53,8 +53,8 @@
    "label": "家電カテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 4400,
-   "records": 6300,
+   "price": 5100,
+   "records": 7300,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570342"
   },
@@ -64,9 +64,9 @@
    "label": "レンタル、各種サービスカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 1500,
-   "records": 2200,
-   "yenPerRecord": 0.68,
+   "price": 1600,
+   "records": 2300,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570310"
   },
   {
@@ -75,9 +75,9 @@
    "label": "DIY、工具カテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 5600,
-   "records": 8000,
-   "yenPerRecord": 0.7,
+   "price": 6500,
+   "records": 9400,
+   "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/64570284"
   },
   {
@@ -87,8 +87,8 @@
    "kind": "category",
    "mall": "Yahoo!ショッピング",
    "price": 8800,
-   "records": 12600,
-   "yenPerRecord": 0.7,
+   "records": 12700,
+   "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/64570276"
   },
   {
@@ -97,8 +97,8 @@
    "label": "車、バイク、自転車カテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 4200,
-   "records": 6100,
+   "price": 4900,
+   "records": 7100,
    "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/64570267"
   },
@@ -108,9 +108,9 @@
    "label": "ペット用品、生き物カテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 3300,
-   "records": 4800,
-   "yenPerRecord": 0.69,
+   "price": 3900,
+   "records": 5700,
+   "yenPerRecord": 0.68,
    "url": "https://listshop.base.ec/items/64570257"
   },
   {
@@ -119,8 +119,8 @@
    "label": "キッチン、日用品、文具カテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 7200,
-   "records": 10300,
+   "price": 8600,
+   "records": 12300,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570241"
   },
@@ -130,9 +130,9 @@
    "label": "テレビ、オーディオ、カメラカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 2500,
-   "records": 3700,
-   "yenPerRecord": 0.68,
+   "price": 3200,
+   "records": 4600,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570230"
   },
   {
@@ -141,8 +141,8 @@
    "label": "家具、インテリアカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 5600,
-   "records": 8100,
+   "price": 6500,
+   "records": 9400,
    "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/64570213"
   },
@@ -152,9 +152,9 @@
    "label": "コスメ、美容、ヘアケアカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 4600,
-   "records": 6700,
-   "yenPerRecord": 0.69,
+   "price": 6300,
+   "records": 9000,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570204"
   },
   {
@@ -163,8 +163,8 @@
    "label": "アウトドア、釣り、旅行用品カテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 5100,
-   "records": 7300,
+   "price": 6500,
+   "records": 9300,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570193"
   },
@@ -174,8 +174,8 @@
    "label": "食品カテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 7000,
-   "records": 10000,
+   "price": 8000,
+   "records": 11500,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570170"
   },
@@ -186,8 +186,8 @@
    "kind": "category",
    "mall": "Yahoo!ショッピング",
    "price": 700,
-   "records": 1000,
-   "yenPerRecord": 0.7,
+   "records": 1100,
+   "yenPerRecord": 0.64,
    "url": "https://listshop.base.ec/items/64570162"
   },
   {
@@ -196,9 +196,9 @@
    "label": "本、雑誌、コミックカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 1800,
-   "records": 2700,
-   "yenPerRecord": 0.67,
+   "price": 2100,
+   "records": 3000,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570152"
   },
   {
@@ -207,9 +207,9 @@
    "label": "ゲーム、おもちゃカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 3200,
-   "records": 4700,
-   "yenPerRecord": 0.68,
+   "price": 3900,
+   "records": 5600,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64570137"
   },
   {
@@ -218,8 +218,8 @@
    "label": "スポーツカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 5200,
-   "records": 7500,
+   "price": 5900,
+   "records": 8500,
    "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/64570122"
   },
@@ -229,9 +229,9 @@
    "label": "花、ガーデニングカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 2400,
-   "records": 3500,
-   "yenPerRecord": 0.69,
+   "price": 2800,
+   "records": 4100,
+   "yenPerRecord": 0.68,
    "url": "https://listshop.base.ec/items/64570102"
   },
   {
@@ -240,9 +240,9 @@
    "label": "スマホ、タブレット、パソコンカテゴリ",
    "kind": "category",
    "mall": "Yahoo!ショッピング",
-   "price": 4000,
-   "records": 5800,
-   "yenPerRecord": 0.69,
+   "price": 5300,
+   "records": 7600,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/64569814"
   },
   {
@@ -252,8 +252,8 @@
    "kind": "category",
    "mall": "Yahoo!ショッピング",
    "price": 400,
-   "records": 600,
-   "yenPerRecord": 0.67,
+   "records": 700,
+   "yenPerRecord": 0.57,
    "url": "https://listshop.base.ec/items/64569757"
   },
   {
@@ -262,9 +262,9 @@
    "label": "Yahoo!ショッピング全件",
    "kind": "all",
    "mall": "Yahoo!ショッピング",
-   "price": 25000,
-   "records": 69000,
-   "yenPerRecord": 0.36,
+   "price": 17000,
+   "records": 38400,
+   "yenPerRecord": 0.44,
    "url": "https://listshop.base.ec/items/64555571"
   },
   {
@@ -284,9 +284,9 @@
    "label": "中部地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 8000,
-   "records": 10000,
-   "yenPerRecord": 0.8,
+   "price": 6700,
+   "records": 9600,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662748"
   },
   {
@@ -295,8 +295,8 @@
    "label": "中国地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 2000,
-   "records": 3000,
+   "price": 1800,
+   "records": 2700,
    "yenPerRecord": 0.67,
    "url": "https://listshop.base.ec/items/66662731"
   },
@@ -306,9 +306,9 @@
    "label": "四国地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 800,
-   "records": 1600,
-   "yenPerRecord": 0.5,
+   "price": 1100,
+   "records": 1700,
+   "yenPerRecord": 0.65,
    "url": "https://listshop.base.ec/items/66662719"
   },
   {
@@ -317,8 +317,8 @@
    "label": "九州・沖縄地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 4500,
-   "records": 6500,
+   "price": 3800,
+   "records": 5500,
    "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/66662701"
   },
@@ -328,9 +328,9 @@
    "label": "近畿地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 11000,
-   "records": 14000,
-   "yenPerRecord": 0.79,
+   "price": 9900,
+   "records": 14200,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662672"
   },
   {
@@ -339,9 +339,9 @@
    "label": "関東地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 25000,
-   "records": 30000,
-   "yenPerRecord": 0.83,
+   "price": 14700,
+   "records": 21100,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662659"
   },
   {
@@ -350,9 +350,9 @@
    "label": "北海道・東北地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 4000,
-   "records": 4400,
-   "yenPerRecord": 0.91,
+   "price": 2800,
+   "records": 4100,
+   "yenPerRecord": 0.68,
    "url": "https://listshop.base.ec/items/66657658"
   },
   {
@@ -361,9 +361,9 @@
    "label": "カラーミーショップ全件",
    "kind": "all",
    "mall": "カラーミーショップ",
-   "price": 9500,
-   "records": 11300,
-   "yenPerRecord": 0.84,
+   "price": 11000,
+   "records": 16500,
+   "yenPerRecord": 0.67,
    "url": "https://listshop.base.ec/items/65002994"
   },
   {
