@@ -33,7 +33,7 @@ const others = (await getTagPages()).filter(([t]) => t !== tag).slice(0, 12);
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
         { '@type': 'ListItem', position: 2, name: 'コラム', item: abs('/category/column/') },
         { '@type': 'ListItem', position: 3, name: tag, item: abs(tagPath(tag)) },
       ],
@@ -41,7 +41,7 @@ const others = (await getTagPages()).filter(([t]) => t !== tag).slice(0, 12);
   ]}
 >
   <div class="container">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'コラム', href: '/category/column/' }, { name: tag }]} />
+    <Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: 'コラム', href: '/category/column/' }, { name: tag }]} />
     <div class="page-head">
       <h1>「{tag}」のコラム</h1>
       <p class="lead" style="margin-top:.8rem">{intro}</p>

@@ -32,13 +32,13 @@ const faq = [
       mainEntity: { '@type': 'ItemList', itemListElement: JOBS.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(jobPath(j.slug)), name: j.title })) } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
       { '@type': 'ListItem', position: 2, name: 'フリーランスの営業ガイド', item: abs('/freelance/') },
     ] },
   ]}
 >
   <div class="wide">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'フリーランスの営業ガイド' }]} />
+    <Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: 'フリーランスの営業ガイド' }]} />
     <div class="page-head">
       <p class="eyebrow">FOR FREELANCE</p>
       <h1>フリーランスの営業ガイド</h1>

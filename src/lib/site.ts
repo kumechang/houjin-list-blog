@@ -48,6 +48,15 @@ export const orgJsonLd = () => [
   },
   {
     '@context': 'https://schema.org',
+    '@type': 'OnlineStore',
+    '@id': `${SITE.url}/#shop`,
+    name: SHOP.name,
+    url: SHOP.url,
+    description: '法人名簿(営業リスト)のCSVデータを販売するBASEのオンラインショップ',
+    parentOrganization: { '@id': ORG_ID },
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
     name: SITE.name,

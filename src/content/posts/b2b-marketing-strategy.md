@@ -2,13 +2,14 @@
 title: "マーケティング戦略で売上を最大化！ECサイトを運営している企業リストの活用法"
 description: "ECサイトを運営している企業の営業リストを使い、新規顧客の獲得と売上拡大につなげるマーケティング戦略を解説。戦略の立て方、デジタル・コンテンツ施策、B2BとB2Cの違いまで、リスト活用の考え方を整理します。全件データの件数と価格も紹介します。"
 pubDate: "2023-04-21T11:44:59+09:00"
+updatedDate: "2026-12-07T10:00:00+09:00"
 category: "コラム"
 tags: ["営業リスト", "法人名簿", "ECサイト運営企業", "B2Bマーケティング", "マーケティング戦略", "新規開拓営業"]
 heroImage: "/wp-content/uploads/2023/04/pexels-leeloo-thefirst-7163948-850x550.jpeg"
 heroAlt: "スクラブルタイルで「HEALTH INSURANCE」と並べた手帳のカレンダー"
 heroWidth: 850
 heroHeight: 550
-ogImage: "/wp-content/uploads/2023/04/pexels-leeloo-thefirst-7163948-684x1024.jpeg"
+ogImage: "/images/posts/b2b-marketing-strategy.jpg"
 ---
 
 > **この記事のポイント**

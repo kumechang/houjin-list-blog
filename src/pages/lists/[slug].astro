@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, abs, ORG_ID } from '../../lib/site';
-import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel, snapshotDate, type ListItem } from '../../lib/lists';
+import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel, snapshotDate, columnsOf, type ListItem } from '../../lib/lists';
 import { JOBS, jobPath } from '../../data/jobs';
 
 export function getStaticPaths() {
@@ -25,12 +25,17 @@ const jobs = l.jobs.map((s) => JOBS.find((j) => j.slug === s)!).filter(Boolean);
 const jobReason = (jobSlug: string) => JOBS.find((j) => j.slug === jobSlug)?.best.find((b) => b.list === l.slug)?.reason;
 
 const kindText = KIND_LABEL[l.kind];
-const description = `${l.title}。約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${l.angle}購入後はその場でダウンロードして、すぐに営業に使えます。`.slice(0, 160);
+// 説明文は文の途中で切らない: 150字以内で、最後の「。」までにする
+let descFull = `${l.title}。約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${l.angle}`;
+if (descFull.length < 110) descFull += '購入後はその場でダウンロードして、すぐに営業に使えます。';
+const description = descFull.length <= 150 ? descFull : descFull.slice(0, descFull.lastIndexOf('。', 149) + 1);
+const cols = columnsOf(l);
 
 const answer = `${l.title}は、約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${kindText}のリストで、購入後はその場でダウンロードして、すぐに営業に使えます。1日50件のペースで営業すると、${monthsLabel}で使い切る計算です。`;
 
 const faq = [
   { q: `${l.name}のリストは何件入っていますか？`, a: `約${num(l.records)}件です（${snapshotLabel}時点の商品ページの表示）。価格は${yen(l.price)}で、1件あたり約${l.yenPerRecord.toFixed(2)}円です。` },
+  { q: `${l.name}のリストには、どんな項目が入っていますか？`, a: `CSVには、${cols.join('、')}の項目が入っています（${snapshotLabel}時点の商品ページの記載）。`, },
   { q: '購入後すぐに使えますか？', a: 'はい。お買い上げいただいたリストは、その場でダウンロードして、すぐに使い始められます。形式はCSVデータです。' },
   { q: `${l.name}のリストは、何か月分の営業に使えますか？`, a: `1日50件・月20営業日（月1,000件）のペースで営業すると、${monthsLabel}で使い切る計算です。ペースに合わせた件数の選び方は、必要件数の逆算ツールで計算できます。` },
 ];
@@ -53,7 +58,6 @@ const faq = [
       name: l.title,
       description: `${l.title}。約${num(l.records)}件、${yen(l.price)}、CSVデータ。${l.angle}`,
       url: abs(listPath(l.slug)),
-      sameAs: l.url,
       inLanguage: 'ja',
       dateModified: l.dataDate ?? snapshotDate,
       creator: { '@id': ORG_ID },
@@ -65,6 +69,15 @@ const faq = [
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: l.title,
+      sku: l.id,
+      description: `${l.title}。約${num(l.records)}件のCSVデータ。${cols.join('、')}を収録。`,
+      brand: { '@id': ORG_ID },
+      offers: { '@type': 'Offer', price: l.price, priceCurrency: 'JPY', url: l.url, availability: 'https://schema.org/InStock', seller: { '@id': ORG_ID } },
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
@@ -72,7 +85,7 @@ const faq = [
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
         { '@type': 'ListItem', position: 2, name: '営業リスト一覧', item: abs('/lists/') },
         { '@type': 'ListItem', position: 3, name: l.name, item: abs(listPath(l.slug)) },
       ],
@@ -80,7 +93,7 @@ const faq = [
   ]}
 >
   <div class="wide">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: '営業リスト一覧', href: '/lists/' }, { name: l.name }]} />
+    <Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: '営業リスト一覧', href: '/lists/' }, { name: l.name }]} />
     <div class="page-head">
       <p class="eyebrow">{kindText}</p>
       <h1>{l.title}</h1>
@@ -145,6 +158,7 @@ const faq = [
         <div><dt>データの種類</dt><dd>{l.mall === 'Yahoo!ショッピング' || l.mall === 'au PAY マーケット' || l.mall === 'カラーミーショップ' ? `${l.mall}に出店している企業の法人情報` : '法人情報'}（{kindText}）</dd></div>
         <div><dt>収集方法</dt><dd>クローラーで、インターネット上に公開されている情報を収集しています。</dd></div>
         <div><dt>形式</dt><dd>CSVデータ（購入後、その場でダウンロード）</dd></div>
+        <div><dt>収録項目</dt><dd>{cols.join('、')}</dd></div>
         {l.dataDate && <div><dt>データの取得日</dt><dd><time datetime={l.dataDate}>{l.dataDate.replace(/-/g, '.')}</time></dd></div>}
         <div><dt>件数・価格の確認日</dt><dd>{snapshotLabel}（商品ページの表示）。最新の内容は<a href={l.url} rel="noopener" target="_blank">商品ページ</a>でご確認ください。</dd></div>
         <div><dt>運営</dt><dd><a href="/about/">{SITE.name}</a>（ショップ名: 法人名簿どっとこむ）</dd></div>

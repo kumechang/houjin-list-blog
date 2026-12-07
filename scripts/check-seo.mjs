@@ -17,5 +17,8 @@ for (const f of walk('dist')) {
   const path = '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, '');
   if ([...t].length < MIN_TITLE) { bad++; console.log(`短いタイトル(${[...t].length}字) ${path}  ${t}`); }
   if ([...d].length < MIN_DESC) { bad++; console.log(`短い説明(${[...d].length}字) ${path}  ${d}`); }
+  if ([...d].length > 150) { bad++; console.log(`長い説明(${[...d].length}字) ${path}  ${d}`); }
+  if (d && !/[。！？）」]$/.test(d)) { bad++; console.log(`説明が文の途中で終わっている ${path}  …${d.slice(-20)}`); }
+  if ([...t].length > 70) { bad++; console.log(`長いタイトル(${[...t].length}字) ${path}  ${t}`); }
 }
 console.log(`${n}ページを確認: 要改善 ${bad}件 (タイトル${MIN_TITLE}字・説明${MIN_DESC}字を目安)`);

@@ -9,7 +9,7 @@ heroImage: "/wp-content/uploads/2023/04/pexels-fauxels-3183154-850x550.jpeg"
 heroAlt: "ノートパソコンの画面を見ながら打ち合わせをするビジネスパーソン"
 heroWidth: 850
 heroHeight: 550
-ogImage: "/wp-content/uploads/2023/04/pexels-fauxels-3183154-1024x683.jpeg"
+ogImage: "/images/posts/how-to-use-corporate-lists-for-customer-acquisition.jpg"
 ---
 
 > **この記事のポイント**

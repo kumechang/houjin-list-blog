@@ -45,5 +45,21 @@ export const LISTS: ListItem[] = products.products.map((p) => {
   return { ...meta, id: p.id, kind, label: p.label, mall: p.mall, price: p.price, records: p.records, yenPerRecord: p.yenPerRecord, dataDate: (p as { dataDate?: string }).dataDate, url: p.url, title };
 });
 
+const BASE_COLS = ['URL', '会社名（商号）', '郵便番号', '住所', '代表者', 'ストア名', 'ストア名（フリガナ）', '運営責任者', 'お問い合わせ電話番号', 'お問い合わせメールアドレス'];
+const COLS_BY_ID: Record<string, string[]> = {
+  '167583674': ['会社名（商号）', '住所', 'ストア名', '運営責任者', 'お問い合わせ電話番号', 'お問い合わせメールアドレス'], // au PAY マーケット全件
+  '65002994': ['URL', '会社名（商号）', '郵便番号', '住所', 'ストア名', '運営責任者', 'お問い合わせ電話番号', 'お問い合わせメールアドレス'], // カラーミーショップ全件
+  '168106389': ['会社名（商号）', '都道府県', '出店モール', '出店モール数', '郵便番号', '住所', '代表者', '運営責任者', 'お問い合わせ電話番号', 'お問い合わせメールアドレス', 'Yahoo!ショッピング 店舗URL', 'Yahoo!ショッピング ストア名', 'カラーミーショップ 店舗URL', 'カラーミーショップ ストア名', 'au PAY マーケット 店舗URL', 'au PAY マーケット ストア名'], // 複数モール出店企業
+  '168106399': [...BASE_COLS, 'カテゴリー', '評価平均', '評価件数', '関連サイト名', '関連サイトURL'], // 人気ストア
+  '168106408': [...BASE_COLS, 'カテゴリー', '評価平均', '評価件数', '関連サイト名', '関連サイトURL'], // 自社サイトあり
+};
+/** CSVに入っている項目。ショップの各商品ページの「データに含まれている項目」(2026-12-07 確認)と同じ */
+export const columnsOf = (l: { id: string; kind: ListItem['kind'] }): string[] => {
+  if (COLS_BY_ID[l.id]) return COLS_BY_ID[l.id];
+  if (l.kind === 'region') return ['取得元', '都道府県', ...BASE_COLS, 'カテゴリー'];
+  if (l.kind === 'regioncat') return [...BASE_COLS, 'カテゴリー'];
+  return [...BASE_COLS, 'サブカテゴリー']; // カテゴリー別・Yahoo!ショッピング全件
+};
+
 export const bySlug = (slug: string) => LISTS.find((l) => l.slug === slug);
 export const ofKind = (k: ListItem['kind']) => LISTS.filter((l) => l.kind === k);

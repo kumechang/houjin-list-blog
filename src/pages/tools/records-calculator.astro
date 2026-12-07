@@ -13,14 +13,14 @@ const description = '1日の営業件数・月の営業日数・使い切りた�
   jsonLd={[
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: '必要件数の逆算ツール', url: abs('/tools/records-calculator/'), description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
       { '@type': 'ListItem', position: 2, name: 'ツール', item: abs('/tools/') },
       { '@type': 'ListItem', position: 3, name: '必要件数の逆算ツール', item: abs('/tools/records-calculator/') },
     ] },
   ]}
 >
   <div class="wide">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '必要件数の逆算ツール' }]} />
+    <Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '必要件数の逆算ツール' }]} />
     <div class="page-head">
       <p class="eyebrow">TOOL</p>
       <h1>営業リストは何件必要？<br>必要件数の逆算ツール</h1>
