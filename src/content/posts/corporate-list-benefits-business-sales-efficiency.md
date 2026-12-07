@@ -76,10 +76,10 @@ ogImage: "/images/posts/corporate-list-benefits-business-sales-efficiency.jpg"
 
 | 目的 | リスト | 件数（目安）・価格 |
 | --- | --- | --- |
-| 食品を扱う企業に営業したい | [食品カテゴリー](https://listshop.base.ec/items/64570170) | 約10,000件・¥7,000 |
-| ファッション分野に営業したい | [ファッションカテゴリー](https://listshop.base.ec/items/64570365) | 約8,400件・¥5,800 |
-| 関東エリアに絞りたい | [関東地方](https://listshop.base.ec/items/66662659) | 約30,000件・¥25,000 |
-| まず小さく試したい | [四国地方](https://listshop.base.ec/items/66662719) | 約1,600件・¥800 |
+| 食品を扱う企業に営業したい | [食品カテゴリー](https://listshop.base.ec/items/64570170) | 約11,500件・¥8,000 |
+| ファッション分野に営業したい | [ファッションカテゴリー](https://listshop.base.ec/items/64570365) | 約12,700件・¥8,800 |
+| 関東エリアに絞りたい | [関東地方](https://listshop.base.ec/items/66662659) | 約21,100件・¥14,700 |
+| まず小さく試したい | [四国地方](https://listshop.base.ec/items/66662719) | 約1,700件・¥1,100 |
 
 （価格・件数は2026年12月時点の商品ページの表示です。最新の内容は各商品ページでご確認ください。）
 

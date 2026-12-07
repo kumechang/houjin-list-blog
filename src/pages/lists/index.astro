@@ -4,8 +4,8 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, abs } from '../../lib/site';
 import { LISTS, KIND_LABEL, ofKind, listPath, yen, num, snapshotLabel } from '../../lib/lists';
 
-const groups = (['category', 'region', 'all'] as const).map((k) => ({ kind: k, label: KIND_LABEL[k], items: ofKind(k) }));
-const description = `営業リスト（法人名簿）の一覧。Yahoo!ショッピングのカテゴリー別${ofKind('category').length}種類、八地方区分の地方別${ofKind('region').length}種類、モールごとの全件データ${ofKind('all').length}種類を、件数・価格・1件あたりの単価とあわせて紹介します。`;
+const groups = (['category', 'region', 'all', 'segment', 'regioncat'] as const).map((k) => ({ kind: k, label: KIND_LABEL[k], items: ofKind(k) }));
+const description = `営業リスト（法人名簿）の一覧。Yahoo!ショッピングのカテゴリー別${ofKind('category').length}種類、八地方区分の地方別${ofKind('region').length}種類、モールごとの全件データ${ofKind('all').length}種類、条件別のリスト${ofKind('segment').length}種類、地方×カテゴリー${ofKind('regioncat').length}種類を、件数・価格・1件あたりの単価とあわせて紹介します。`;
 const min = Math.min(...LISTS.map((l) => l.yenPerRecord));
 const yenMin = Math.min(...LISTS.map((l) => l.price)), yenMax = Math.max(...LISTS.map((l) => l.price));
 const answer = `営業リストは全${LISTS.length}種類で、価格は${yen(yenMin)}〜${yen(yenMax)}、件数は約${num(Math.min(...LISTS.map((l) => l.records)))}〜${num(Math.max(...LISTS.map((l) => l.records)))}件です（${snapshotLabel}時点）。営業する範囲が決まっているならカテゴリー別か地方別、広く当たりたいなら全件データを選びます。`;
@@ -46,6 +46,8 @@ const answer = `営業リストは全${LISTS.length}種類で、価格は${yen(y
         <li><strong>営業したい分野が決まっている</strong>: カテゴリー別のリストから選びます。</li>
         <li><strong>営業したい地域が決まっている</strong>: 地方別のリストから選びます。</li>
         <li><strong>できるだけ幅広く営業したい</strong>: 全件データから選びます。</li>
+        <li><strong>売れている店舗や、自社サイトのある企業に絞りたい</strong>: 条件で絞ったリスト（複数モール出店企業・人気ストア・自社サイトあり）から選びます。</li>
+        <li><strong>地域と業種の両方を絞りたい</strong>: 地方×カテゴリーのリストから選びます。</li>
       </ul>
       <p>何件買えばよいか迷ったら、<a href="/tools/records-calculator/">必要件数の逆算ツール</a>で、営業のペースから必要な件数を計算できます。職業別のおすすめは、<a href="/freelance/">フリーランスの営業ガイド</a>をご覧ください。</p>
     </div>
@@ -59,7 +61,7 @@ const answer = `営業リストは全${LISTS.length}種類で、価格は${yen(y
             <tbody>
               {g.items.map((l) => (
                 <tr>
-                  <th scope="row"><a href={listPath(l.slug)}>{l.name}</a>{l.kind === 'all' && <small>{l.mall}</small>}</th>
+                  <th scope="row"><a href={listPath(l.slug)}>{l.name}</a>{(l.kind === 'all' || l.kind === 'segment') && <small>{l.mall}</small>}</th>
                   <td data-label="件数（目安）">約{num(l.records)}件</td>
                   <td data-label="価格">{yen(l.price)}</td>
                   <td data-label="1件あたり">約{l.yenPerRecord.toFixed(2)}円</td>
