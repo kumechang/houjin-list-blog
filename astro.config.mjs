@@ -22,6 +22,7 @@ for (const f of readdirSync('./src/content/posts').filter((f) => f.endsWith('.md
     alt: get(fm, 'heroAlt'),
   });
 }
+const snapshotIso = new Date(`${JSON.parse(readFileSync('src/data/products.json', 'utf8')).snapshot}T00:00:00+09:00`).toISOString(); // 商品データの確認日
 const newestIso = new Date(newest).toISOString();
 
 export default defineConfig({
@@ -60,12 +61,15 @@ export default defineConfig({
           item.changefreq = 'weekly';
           item.priority = 0.9;
         } else if (path.startsWith('/freelance/')) {
+          item.lastmod = snapshotIso;
           item.changefreq = 'monthly';
           item.priority = 0.8;
         } else if (path.startsWith('/lists/')) {
+          item.lastmod = snapshotIso;
           item.changefreq = 'monthly';
           item.priority = 0.7;
         } else if (path.startsWith('/tools/')) {
+          item.lastmod = snapshotIso;
           item.changefreq = 'monthly';
           item.priority = path === '/tools/' ? 0.6 : 0.7;
         } else if (path.startsWith('/tag/')) {

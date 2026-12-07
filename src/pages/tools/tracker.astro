@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, abs } from '../../lib/site';
 const title = '営業先リスト管理シート（無料配布）｜営業日・結果を記録するテンプレート';
-const description = '営業先の企業、営業した日、返信の有無、結果、次のアクションを記録できる営業先リストの管理シート（CSV）を無料で配布します。表計算ソフトで開いてすぐに使えます。管理のコツも紹介します。';
+const description = '営業先の企業、営業した日、返信の有無、結果、次のアクションを記録できる営業先リストの管理シート（CSV）を無料で配布します。表計算ソフトで開いてすぐに使えます。管理のコツも紹介します。よくある質問にもお答えしています。';
 const cols = [
   ['企業名', '営業先の会社名・ショップ名'],
   ['ECサイトのURL', '相手のショップのURL。見直すときに便利です'],
@@ -30,14 +30,14 @@ const faq = [
     { '@context': 'https://schema.org', '@type': 'WebPage', name: '営業先リスト管理シート', url: abs('/tools/tracker/'), description, isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
       { '@type': 'ListItem', position: 2, name: 'ツール', item: abs('/tools/') },
       { '@type': 'ListItem', position: 3, name: '営業先リスト管理シート', item: abs('/tools/tracker/') },
     ] },
   ]}
 >
   <div class="wide">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '営業先リスト管理シート' }]} />
+    <Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '営業先リスト管理シート' }]} />
     <div class="page-head">
       <p class="eyebrow">DOWNLOAD</p>
       <h1>営業先リスト管理シート</h1>

@@ -26,14 +26,14 @@ const answer = `営業リストは全${LISTS.length}種類で、価格は${yen(y
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
         { '@type': 'ListItem', position: 2, name: '営業リスト一覧', item: abs('/lists/') },
       ],
     },
   ]}
 >
   <div class="wide">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: '営業リスト一覧' }]} />
+    <Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: '営業リスト一覧' }]} />
     <div class="page-head">
       <h1>営業リスト（法人名簿）一覧</h1>
       <p class="lead" style="margin-top:.8rem">{description}</p>
@@ -72,7 +72,7 @@ const answer = `営業リストは全${LISTS.length}種類で、価格は${yen(y
         </div>
       </section>
     ))}
-    <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。最新の内容は<a href={SITE.shopUrl} rel="noopener" target="_blank">ショップの商品ページ</a>でご確認ください。最も安いリストは1件あたり約{min.toFixed(2)}円です。</p>
+    <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。最新の内容は<a href={SITE.shopUrl} rel="noopener" target="_blank">ショップの商品ページ</a>でご確認ください。1件あたりの単価は、約{min.toFixed(2)}〜{Math.max(...LISTS.map((l) => l.yenPerRecord)).toFixed(2)}円です。</p>
     <p style="margin:2rem 0 4rem"><a class="btn" href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップへ</a></p>
   </div>
 </BaseLayout>

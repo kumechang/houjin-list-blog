@@ -1,15 +1,15 @@
 ---
-title: "Webデザイナーにおすすめの営業リスト3選"
-description: "フリーランスのWebデザイナーが最初に狙いたいLP案件と、季節ごとに新商品が出るファッション・食品・スポーツの3業種の営業リストを紹介。営業を始める時期の目安も解説します。"
+title: "Webデザイナーにおすすめの営業リスト3選｜LP案件を狙える業種と営業する時期"
+description: "フリーランスのWebデザイナーが最初に狙いたいLP案件と、季節ごとに新商品が出るファッション・食品・スポーツの3業種の営業リストを紹介。営業を始める時期の目安と、各リストの件数・価格もあわせて解説します。"
 pubDate: "2022-08-05T16:58:33+09:00"
-updatedDate: "2022-08-24T22:33:18+09:00"
+updatedDate: "2026-12-07T10:00:00+09:00"
 category: "コラム"
 tags: ["営業リスト", "営業先リスト", "Webデザイナー", "フリーランス", "新規開拓営業"]
 heroImage: "/wp-content/uploads/2022/08/ipadmanFTHG1275-850x550.jpeg"
 heroAlt: "Webデザイナー"
 heroWidth: 850
 heroHeight: 550
-ogImage: "/wp-content/uploads/2022/08/ipadmanFTHG1275-1024x683.jpeg"
+ogImage: "/images/posts/web-designer-recommended-lists.jpg"
 ---
 
 > **この記事のポイント**

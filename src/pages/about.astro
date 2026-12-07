@@ -4,12 +4,11 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import { SITE, SHOP, abs } from '../lib/site';
 import { getTagPages, tagPath } from '../lib/tags';
 const tagPages = (await getTagPages()).slice(0, 8);
-const description = 'フリーランス、小規模事業者の応援をしたい。その想いでリストの販売をはじめました。';
+const description = 'フリーランス、小規模事業者の応援をしたい。その想いで、営業リスト（法人名簿）の販売をはじめました。運営者の紹介、データの集め方（インターネット上に公開されている企業情報）、お問い合わせ先をご案内します。大切にしていること、取り扱っているリストの種類もご覧いただけます。';
 ---
 <BaseLayout
-  title="営業リストどっとこむについて（About）"
+  title="営業リストどっとこむについて（About）｜運営者・データの集め方・お問い合わせ"
   description={description}
-  image="/wp-content/uploads/2022/08/13460_color.png"
   jsonLd={[
     {
       '@context': 'https://schema.org',
@@ -22,16 +21,17 @@ const description = 'フリーランス、小規模事業者の応援をした�
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
         { '@type': 'ListItem', position: 2, name: 'About', item: abs('/about/') },
       ],
     },
   ]}
 >
   <div class="read">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'About' }]} />
+    <Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: 'About' }]} />
     <div class="page-head"><h1>営業リストどっとこむについて</h1></div>
     <div class="prose" style="padding-bottom:1rem">
+      <p>営業リストどっとこむは、法人名簿(営業リスト)のCSVデータを販売するBASEのショップ「法人名簿どっとこむ」の運営サイトです。</p>
       <p>フリーランス、小規模事業者の応援をしたい。その想いでリストの販売をはじめました。</p>
       <p>まだ駆け出しのフリーランス、行き詰まりを感じている小規模事業者の方々、必要なことは『営業』と『新たな顧客獲得』になります。</p>
       <p>そういったみなさんに、1円でも多くの売上げを立ててほしい、1日でも早く新たな取引先を見つけてほしい、そのために自分たちにできることは何かと考えたときに、法人名簿の販売だと思いました。</p>

@@ -10,7 +10,7 @@ ChatGPT・Perplexity・Claude・Gemini などの AI から、サイトに来た�
 5. フィルタ: 「セッションの参照元」が「正規表現に一致」で、次を入力する。
 
 ```
-chatgpt|openai|perplexity|claude|gemini|copilot|bing\.com/chat|you\.com|phind|kagi
+chatgpt|openai|perplexity|claude|gemini|copilot|bing\.com/chat|you\.com|phind|kagi|edgeservices
 ```
 
 6. 行に「セッションの参照元」、値に上の指標を入れる。

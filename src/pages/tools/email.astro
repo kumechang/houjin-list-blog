@@ -4,7 +4,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { abs } from '../../lib/site';
 import { JOBS, jobPath } from '../../data/jobs';
 const title = '営業メールの文例・作成ツール｜職業別（Webデザイナー・カメラマンなど）';
-const description = 'フリーランスの営業メールの文例を、職業別に用意しました。自分の名前や相手のショップの情報を入れるだけで文面を作成でき、コピーしてそのまま使えます。件名の例と、書くときのコツも紹介します。';
+const description = 'フリーランスの営業メールの文例を、職業別に用意しました。自分の名前や相手のショップの情報を入れるだけで文面を作成でき、コピーしてそのまま使えます。件名の例と、書くときのコツも紹介します。よくある質問にもお答えしています。';
 const data = JOBS.map((j) => ({ slug: j.slug, name: j.name, subject: j.mail.subject, body: j.mail.body }));
 const faq = [
   { q: '営業メールは、どのくらいの長さがよいですか？', a: '相手がすぐに読めるよう、自己紹介、相手のショップに触れた一言、提案の要点、制作例のリンクの4つに絞って、短くまとめます。' },
@@ -19,14 +19,14 @@ const faq = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: '営業メール文例・作成ツール', url: abs('/tools/email/'), description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
       { '@type': 'ListItem', position: 2, name: 'ツール', item: abs('/tools/') },
       { '@type': 'ListItem', position: 3, name: '営業メール文例・作成ツール', item: abs('/tools/email/') },
     ] },
   ]}
 >
   <div class="wide">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '営業メール文例・作成ツール' }]} />
+    <Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: 'ツール', href: '/tools/' }, { name: '営業メール文例・作成ツール' }]} />
     <div class="page-head">
       <p class="eyebrow">TOOL</p>
       <h1>営業メールの文例・作成ツール</h1>

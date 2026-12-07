@@ -1,6 +1,6 @@
 ---
-title: "顧客獲得に役立つ！法人企業リストの活用方法"
-description: "法人企業リスト（営業リスト）を使った顧客獲得の方法を解説。ターゲットマーケティング、顧客ニーズの把握、セールスリードの取得という3つの利点と、リストの分析・施策の企画・定期更新の3ステップを紹介します。"
+title: "顧客獲得に役立つ！法人企業リストの活用方法｜3つの利点と3ステップ"
+description: "法人企業リスト（営業リスト）を使った顧客獲得の方法を解説。ターゲットマーケティング、顧客ニーズの把握、セールスリードの取得という3つの利点と、リストの分析・施策の企画・定期更新の3ステップを紹介します。進め方の例もまとめました。"
 pubDate: "2023-04-17T16:43:00+09:00"
 updatedDate: "2023-04-17T16:55:51+09:00"
 category: "コラム"
@@ -9,7 +9,7 @@ heroImage: "/wp-content/uploads/2023/04/pexels-fauxels-3183154-850x550.jpeg"
 heroAlt: "ノートパソコンの画面を見ながら打ち合わせをするビジネスパーソン"
 heroWidth: 850
 heroHeight: 550
-ogImage: "/wp-content/uploads/2023/04/pexels-fauxels-3183154-1024x683.jpeg"
+ogImage: "/images/posts/how-to-use-corporate-lists-for-customer-acquisition.jpg"
 ---
 
 > **この記事のポイント**

@@ -1,7 +1,7 @@
 // AI(LLM)向けのサイト案内 (llms.txt)。コラムや商品が増えても、ビルドのたびに自動で更新される。
 import { getCollection } from 'astro:content';
 import { SITE, SHOP, abs, postPath } from '../lib/site';
-import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel } from '../lib/lists';
+import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel, snapshotDate } from '../lib/lists';
 import { JOBS, jobPath } from '../data/jobs';
 
 export async function GET() {
@@ -19,6 +19,7 @@ export async function GET() {
     '- 商品: 法人名簿のCSVデータ。購入後すぐにダウンロードして使えます。',
     '- データの収集方法: クローラーで、インターネット上に公開されている法人情報を収集しています。',
     `- 商品数と価格: 全${LISTS.length}種類、${yen(Math.min(...LISTS.map((l) => l.price)))}〜${yen(Math.max(...LISTS.map((l) => l.price)))}(${snapshotLabel}時点。最新はショップの商品ページが正)`,
+    `- 商品データの確認日: ${snapshotDate}`,
     `- お問い合わせ: ${SHOP.contactUrl}`,
     '',
     '## 主要ページ',
