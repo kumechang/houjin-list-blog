@@ -13,3 +13,4 @@
 | 2026-12-06 | translator-sample-translation-outreach | B 職種別シナリオ(翻訳者) | 翻訳者 営業 試訳 ECサイト | ゲーム・おもちゃ / スマホ・タブレット・パソコン / アウトドア・釣り・旅行用品 |
 | 2026-12-07 | year-end-outreach-calendar | E 季節・カレンダー | 年末 営業メール いつまで | DVD・映像ソフト / 嗜好品 / 四国地方 |
 | 2026-12-08 | region-category-27-combinations | A データ読み解き | 営業リスト 地方 カテゴリー 絞り込み 件数 | 関東×食品 / 近畿×コスメ、美容、ヘアケア / 関東×ペット用品、生き物 / 関東地方 |
+| 2026-12-09 | multi-mall-seller-outreach-email-templates | D 文面・テンプレ(Webデザイナー/撮影/ライター) | 複数モール 出店 営業メール 文例 | 複数モール出店企業 / Yahoo!ショッピング自社サイトあり |
