@@ -14,3 +14,4 @@
 | 2026-12-07 | year-end-outreach-calendar | E 季節・カレンダー | 年末 営業メール いつまで | DVD・映像ソフト / 嗜好品 / 四国地方 |
 | 2026-12-08 | region-category-27-combinations | A データ読み解き | 営業リスト 地方 カテゴリー 絞り込み 件数 | 関東×食品 / 近畿×コスメ、美容、ヘアケア / 関東×ペット用品、生き物 / 関東地方 |
 | 2026-12-09 | multi-mall-seller-outreach-email-templates | D 文面・テンプレ(Webデザイナー/撮影/ライター) | 複数モール 出店 営業メール 文例 | 複数モール出店企業 / Yahoo!ショッピング自社サイトあり |
+| 2026-12-10 | orders-to-send-count-backcalc | C シミュレーション(受注から逆算) | 営業メール 何通 受注 逆算 | 九州・沖縄地方 / 四国地方 / DVD・映像ソフト |
