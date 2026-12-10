@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, abs, postPath } from '../../lib/site';
-import { getTagPages, tagPath, TAG_INTRO } from '../../lib/tags';
+import { getTagPages, tagPath, TAG_INTRO, MIN_POSTS_FOR_INDEX } from '../../lib/tags';
 
 export async function getStaticPaths() {
   const pages = await getTagPages();
@@ -15,6 +15,7 @@ const description = `${intro}営業先の探し方、リストの選び方、営
 const others = (await getTagPages()).filter(([t]) => t !== tag).slice(0, 12);
 ---
 <BaseLayout
+  noindex={posts.length < MIN_POSTS_FOR_INDEX}
   title={`「${tag}」のコラム一覧｜営業リストの選び方・使い方・営業のコツ`}
   description={description}
   jsonLd={[

@@ -4,6 +4,9 @@ import type { CollectionEntry } from 'astro:content';
 /** タグ別一覧ページを作る最小記事数 (1件だけのページは内容が薄いので作らない) */
 export const MIN_POSTS_FOR_TAG_PAGE = 2;
 
+/** 検索結果に出すタグページの最小記事数 (これ未満は noindex にして sitemap からも外す) */
+export const MIN_POSTS_FOR_INDEX = 3;
+
 export const tagPath = (tag: string) => `/tag/${tag}/`;
 
 /** タグごとの説明文 (タグ一覧ページの導入文。検索意図に合う言葉を入れる) */

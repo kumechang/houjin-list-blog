@@ -22,6 +22,15 @@ for (const f of readdirSync('./src/content/posts').filter((f) => f.endsWith('.md
     alt: get(fm, 'heroAlt'),
   });
 }
+// タグごとの記事数 (3件未満のタグページは noindex なので sitemap からも外す)
+const MIN_POSTS_FOR_INDEX = 3;
+const tagCount = new Map();
+for (const f of readdirSync('./src/content/posts').filter((f) => f.endsWith('.md'))) {
+  const fm = readFileSync(`./src/content/posts/${f}`, 'utf8').split(/^---\s*$/m)[1] ?? '';
+  const m = fm.match(/^tags:\s*\[(.*)\]\s*$/m);
+  const tags = m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [...fm.matchAll(/^\s+-\s*"?([^"\n]+?)"?\s*$/gm)].map((x) => x[1]);
+  for (const t of new Set(tags)) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+}
 const snapshotIso = new Date(`${JSON.parse(readFileSync('src/data/products.json', 'utf8')).snapshot}T00:00:00+09:00`).toISOString(); // 商品データの確認日
 const newestIso = new Date(newest).toISOString();
 
@@ -32,6 +41,10 @@ export default defineConfig({
   compressHTML: true,
   integrations: [
     sitemap({
+      filter(page) {
+        const m = decodeURI(new URL(page).pathname).match(/^\/tag\/(.+)\/$/);
+        return !m || (tagCount.get(m[1]) ?? 0) >= MIN_POSTS_FOR_INDEX;
+      },
       serialize(item) {
         const key = decodeURI(item.url);
         const post = info.get(key) ?? info.get(item.url);
