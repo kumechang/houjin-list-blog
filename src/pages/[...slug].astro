@@ -17,10 +17,12 @@ const { post } = Astro.props as { post: CollectionEntry<'posts'> };
 const { Content, headings } = await render(post);
 const d = post.data;
 
-const others = (await getCollection('posts'))
-  .filter((p) => p.id !== post.id)
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-  .slice(0, 3);
+// 関連記事: 同じタグを多く共有する記事を優先し、足りない分は新しい記事で埋める (旧記事への内部リンクも増える)
+const shared = (p: { data: { tags: string[] } }) => p.data.tags.filter((t) => post.data.tags.includes(t)).length;
+const pool = (await getCollection('posts')).filter((p) => p.id !== post.id);
+const byDate = [...pool].sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const related = [...pool].filter((p) => shared(p) > 0).sort((a, b) => shared(b) - shared(a) || b.data.pubDate.getTime() - a.data.pubDate.getTime()).slice(0, 3);
+const others = [...related, ...byDate.filter((p) => !related.includes(p))].slice(0, 3);
 
 const linkable = new Set((await getTagPages()).map(([t]) => t));
 const url = abs(postPath(post.id));
@@ -110,7 +112,7 @@ const jsonLd = [
 
   {others.length > 0 && (
     <section class="container related">
-      <h2 class="section-title">その他のコラム</h2>
+      <h2 class="section-title">あわせて読みたいコラム</h2>
       <ul class="card-grid">{others.map((p) => <PostCard post={p} />)}</ul>
     </section>
   )}

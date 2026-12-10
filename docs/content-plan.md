@@ -13,8 +13,8 @@
 
 ### 常設ページ(作成済み)
 - `/freelance/` … フリーランスの営業ガイド(ハブ)。職業別ガイド・ツール・関連コラムへ集約。
-- `/freelance/<職業>/` … 職業別ガイド(`src/data/jobs.ts`)。Webデザイナー / カメラマン / ライター / 動画編集者 / SNS運用代行 / 翻訳者。
-- `/lists/` と `/lists/<スラッグ>/` … 営業リスト一覧と、33種類の解説ページ(`src/data/listmeta.ts` + `products.json`)。購入に近い検索を受ける。
+- `/freelance/<職業>/` … 職業別ガイド(`src/data/jobs.ts`)。Webデザイナー / カメラマン / ライター / 動画編集者 / SNS運用代行 / 翻訳者 / イラストレーター / Web広告運用者 / EC運営代行 / SEO・ブログ運用者(10職業)。
+- `/lists/` と `/lists/<スラッグ>/` … 営業リスト一覧と、63種類の解説ページ(`src/data/listmeta.ts` + `products.json`)。購入に近い検索を受ける。
 - `/tools/records-calculator/` … 必要件数の逆算ツール。
 - `/tools/email/` … 営業メール文例・作成ツール(職業別の文例は `jobs.ts`)。
 - `/tools/tracker/` … 営業先リスト管理シート(`public/downloads/sales-tracker.csv`)。
