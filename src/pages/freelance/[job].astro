@@ -5,7 +5,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import PostCard from '../../components/PostCard.astro';
 import { SITE, abs, ORG_ID } from '../../lib/site';
 import { JOBS, jobPath, type Job } from '../../data/jobs';
-import { bySlug, listPath, yen, num, snapshotLabel, snapshotDate } from '../../lib/lists';
+import { LISTS, bySlug, listPath, yen, num, snapshotLabel, snapshotDate } from '../../lib/lists';
 
 export function getStaticPaths() {
   return JOBS.map((job) => ({ params: { job: job.slug }, props: { job } }));
@@ -15,6 +15,18 @@ const posts = (await getCollection('posts')).filter((p) => job.columns.includes(
 const bests = job.best.map((b) => ({ ...b, item: bySlug(b.list)! })).filter((b) => b.item);
 const others = JOBS.filter((j) => j.slug !== job.slug);
 const url = abs(jobPath(job.slug));
+
+// おすすめリストのカテゴリーを地方で絞り込んだリスト (小さく始めたい人向け)
+const catLabels = new Set(bests.map((b) => b.item.label));
+const narrowed = LISTS.filter((x) => x.kind === 'regioncat' && catLabels.has(x.label.split('×')[1]))
+  .sort((a, b) => a.records - b.records)
+  .slice(0, 6);
+// 仮定: 1日20件×月20営業日=月400件のペース (フリーランスが営業と制作を両立できる現実的な量として置いた仮定)
+const perDay = 20;
+const perMonth = perDay * 20;
+const first = bests[0].item;
+const firstMonths = Math.round((first.records / perMonth) * 10) / 10;
+const narrowMonths = narrowed[0] ? Math.max(1, Math.round((narrowed[0].records / perMonth) * 10) / 10) : 0;
 // 結論 (先頭の要点): おすすめリストと、最初の一歩
 const answer = `${job.name}の営業は、${bests.slice(0, 3).map((b) => `「${b.item.name}」`).join('・')}のリストから始めるのがおすすめです。たとえば「${bests[0].item.name}」は、${bests[0].reason}最初の一歩は、${job.steps[0].title}ことです。`;
 ---
@@ -64,6 +76,18 @@ const answer = `${job.name}の営業は、${bests.slice(0, 3).map((b) => `「${b
         </table>
       </div>
       <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。そのほかのリストは<a href="/lists/">営業リスト一覧</a>をご覧ください。</p>
+
+      {narrowed.length > 0 && (
+        <>
+          <h2>最初は地方で絞って、小さく始める</h2>
+          <p>全国のリストは件数が多く、最初の1件を取る前に使い切れない量になりがちです。1日{perDay}件ずつ送ると月{num(perMonth)}件ですから、「{first.name}」（約{num(first.records)}件）をすべて送り切るには、約{firstMonths}か月かかる計算です（ペースは仮定の数字です）。</p>
+          <p>まず地方で絞り込んだ次のリストから始めると、件数が少なく、送り切ったあとの反応を見て次の営業に活かせます。</p>
+          <ul>
+            {narrowed.map((x) => <li><a href={listPath(x.slug)}>{x.name}</a>（約{num(x.records)}件・{yen(x.price)}）：1日{perDay}件で、約{Math.max(1, Math.round((x.records / perMonth) * 10) / 10)}か月分</li>)}
+          </ul>
+          <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。</p>
+        </>
+      )}
 
       <h2>営業の進め方</h2>
       <ol class="flow">

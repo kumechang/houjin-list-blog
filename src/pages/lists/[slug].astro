@@ -4,6 +4,8 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, abs, ORG_ID } from '../../lib/site';
 import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel, snapshotDate, columnsOf, type ListItem } from '../../lib/lists';
 import { JOBS, jobPath } from '../../data/jobs';
+import { getCollection } from 'astro:content';
+import { postPath } from '../../lib/site';
 
 export function getStaticPaths() {
   return LISTS.map((l) => ({ params: { slug: l.slug }, props: { item: l } }));
@@ -15,6 +17,32 @@ const l = item;
 const sameKind = LISTS.filter((x) => x.kind === l.kind).sort((a, b) => a.records - b.records);
 const idx = sameKind.findIndex((x) => x.id === l.id);
 const near = sameKind.filter((_, i) => i !== idx && Math.abs(i - idx) <= 2);
+
+// 関連リスト: 地方×カテゴリーなら「その地方」「そのカテゴリー」、カテゴリー・地方別なら組み合わせリスト
+const regionKeyOf = (x: ListItem) => x.label.split('×')[0];
+let relatedLists: { item: ListItem; why: string }[] = [];
+if (l.kind === 'regioncat') {
+  const [rk, ck] = l.label.split('×');
+  const region = LISTS.find((x) => x.kind === 'region' && x.label.startsWith(rk));
+  const cat = LISTS.find((x) => x.kind === 'category' && x.label === ck);
+  if (region) relatedLists.push({ item: region, why: `${region.name}全体の企業から探す` });
+  if (cat) relatedLists.push({ item: cat, why: `全国の${cat.name}の企業から探す` });
+  LISTS.filter((x) => x.kind === 'regioncat' && x.id !== l.id && regionKeyOf(x) === rk).slice(0, 4).forEach((x) => relatedLists.push({ item: x, why: `同じ${rk}で、別のカテゴリーを探す` }));
+  LISTS.filter((x) => x.kind === 'regioncat' && x.id !== l.id && x.label.split('×')[1] === ck).slice(0, 4).forEach((x) => relatedLists.push({ item: x, why: `同じ${cat?.name ?? 'カテゴリー'}で、別の地方を探す` }));
+} else if (l.kind === 'category') {
+  LISTS.filter((x) => x.kind === 'regioncat' && x.label.split('×')[1] === l.label).forEach((x) => relatedLists.push({ item: x, why: `${l.name}を、${regionKeyOf(x)}に絞り込む` }));
+} else if (l.kind === 'region') {
+  LISTS.filter((x) => x.kind === 'regioncat' && l.label.startsWith(regionKeyOf(x))).forEach((x) => relatedLists.push({ item: x, why: `${l.name}を、${x.label.split('×')[1].replace(/カテゴリ$/, '')}に絞り込む` }));
+} else {
+  LISTS.filter((x) => x.kind === l.kind && x.id !== l.id).slice(0, 4).forEach((x) => relatedLists.push({ item: x, why: `同じ種類のリスト` }));
+}
+relatedLists = relatedLists.slice(0, 10);
+
+// このリストを取り上げているコラム (本文でこのリストのページにリンクしている記事)
+const mentionedIn = (await getCollection('posts'))
+  .filter((p) => p.body?.includes(`/lists/${l.slug}/`))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 4);
 
 // 1日50件・月20営業日で使い切るまでの目安
 const perMonth = 50 * 20;
@@ -130,6 +158,16 @@ const faq = [
         {jobs.map((j) => <li><a href={jobPath(j.slug)}>{j.name}の営業ガイド</a>{jobReason(j.slug) ? `：${jobReason(j.slug)}` : ''}</li>)}
       </ul>
 
+      {relatedLists.length > 0 && (
+        <>
+          <h2>あわせて検討したい関連リスト</h2>
+          <p>エリアや業種を変えると、営業先の絞り込み方が変わります。次のリストも見比べてみてください。</p>
+          <ul>
+            {relatedLists.map((r) => <li><a href={listPath(r.item.slug)}>{r.item.name}</a>（約{num(r.item.records)}件・{yen(r.item.price)}）：{r.why}</li>)}
+          </ul>
+        </>
+      )}
+
       <h2>使い切れる件数か、考える</h2>
       <p>営業リストは、使い切れなければ得になりません。1日50件ずつ営業メールを送り、月20営業日で営業すると、月に1,000件です。このペースだと、約{num(l.records)}件のリストは{monthsLabel}で使い切る計算になります。</p>
       <p>自分のペースに合わせて計算したい場合は、<a href="/tools/records-calculator/">必要件数の逆算ツール</a>をお使いください。</p>
@@ -152,6 +190,15 @@ const faq = [
               </tbody>
             </table>
           </div>
+        </>
+      )}
+
+      {mentionedIn.length > 0 && (
+        <>
+          <h2>このリストを取り上げているコラム</h2>
+          <ul>
+            {mentionedIn.map((p) => <li><a href={postPath(p.id)}>{p.data.title}</a></li>)}
+          </ul>
         </>
       )}
 
