@@ -42,6 +42,8 @@ const faq = [
 ---
 <BaseLayout
   title={`${l.title}｜約${num(l.records)}件・${yen(l.price)}`}
+  image={`/images/lists/${l.slug}.jpg`}
+  imageAlt={`${l.name}の営業リスト（約${num(l.records)}件・${yen(l.price)}）`}
   description={description}
   jsonLd={[
     {

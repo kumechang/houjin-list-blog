@@ -20,9 +20,11 @@ const answer = `${job.name}の営業は、${bests.slice(0, 3).map((b) => `「${b
 ---
 <BaseLayout
   title={job.title}
+  image={`/images/freelance/${job.slug}.jpg`}
+  imageAlt={`${job.name}の営業ガイド（営業リストどっとこむ）`}
   description={job.description}
   jsonLd={[
-    { '@context': 'https://schema.org', '@type': 'Article', headline: job.title, dateModified: snapshotDate, image: abs(SITE.defaultOgImage), description: job.description, inLanguage: 'ja', mainEntityOfPage: url, author: { '@type': 'Person', name: SITE.author, url: abs('/about/'), worksFor: { '@id': ORG_ID } }, publisher: { '@id': ORG_ID } },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: job.title, dateModified: snapshotDate, image: abs(`/images/freelance/${job.slug}.jpg`), description: job.description, inLanguage: 'ja', mainEntityOfPage: url, author: { '@type': 'Person', name: SITE.author, url: abs('/about/'), worksFor: { '@id': ORG_ID } }, publisher: { '@id': ORG_ID } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: job.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },

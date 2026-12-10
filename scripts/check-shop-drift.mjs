@@ -54,5 +54,6 @@ if (process.argv.includes('--write') && changed.length) {
   data.snapshot = jst;
   writeFileSync(FILE, JSON.stringify(data, null, 1) + '\n');
   console.log(`\n既存${changed.length}商品を更新し、snapshot を ${jst} にしました。`);
+  console.log('共有用の画像も作り直してください: node --experimental-strip-types scripts/make-og-images.mjs');
 }
 process.exit(1);
