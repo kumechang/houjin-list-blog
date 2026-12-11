@@ -16,3 +16,4 @@
 | 2026-12-09 | multi-mall-seller-outreach-email-templates | D 文面・テンプレ(Webデザイナー/撮影/ライター) | 複数モール 出店 営業メール 文例 | 複数モール出店企業 / Yahoo!ショッピング自社サイトあり |
 | 2026-12-10 | orders-to-send-count-backcalc | C シミュレーション(受注から逆算) | 営業メール 何通 受注 逆算 | 九州・沖縄地方 / 四国地方 / DVD・映像ソフト |
 | 2026-12-11 | narrow-list-too-small-failure | F つまずき分析(カメラマン) | 営業リスト 絞りすぎ 件数 足りない | 関東×ペット用品、生き物 / ペット用品、生き物 / 関東地方 |
+| 2026-12-12 | ad-operator-popular-stores-diagnosis | B 職種別シナリオ(Web広告運用者) | Web広告運用者 営業 人気ストア 診断 | Yahoo!ショッピング人気ストア / 関東×食品 |
