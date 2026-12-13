@@ -18,3 +18,4 @@
 | 2026-12-11 | narrow-list-too-small-failure | F つまずき分析(カメラマン) | 営業リスト 絞りすぎ 件数 足りない | 関東×ペット用品、生き物 / ペット用品、生き物 / 関東地方 |
 | 2026-12-12 | ad-operator-popular-stores-diagnosis | B 職種別シナリオ(Web広告運用者) | Web広告運用者 営業 人気ストア 診断 | Yahoo!ショッピング人気ストア / 関東×食品 |
 | 2026-12-13 | list-price-vs-writing-time | G 読み物(リスト代と書く時間の比較) | 営業リスト 値段 1通 時間 コスト | Yahoo!ショッピング全件 / 嗜好品 / 四国地方 / 自社サイトあり |
+| 2026-12-14 | winter-break-outreach-prep-schedule | E 季節・カレンダー(冬休みの下ごしらえ逆算) | 営業 冬休み 準備 1月 下準備 日割り | 四国地方 / 複数モール出店企業 / au PAY マーケット全件 |
