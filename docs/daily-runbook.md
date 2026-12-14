@@ -64,6 +64,17 @@ git push -u origin HEAD
 
 3. `main` 向けのPRを作成し、検証が通っていればそのままスカッシュマージする(`gh api repos/kumechang/houjin-list-blog/pulls` → `.../pulls/<n>/merge`、`merge_method=squash`)。
 4. `main` へのマージで Cloudflare が自動デプロイする。
+5. **IndexNow で検索エンジンに通知する**(マージ後。デプロイの完了は、スクリプトが自動で待つ。最長8分)。
+
+```bash
+git checkout main && git pull origin main    # マージ後の main にする(直前のコミット = 今日の記事)
+npm run indexnow                              # 今日の記事・トップ・コラム一覧のURLを Bing などに送る
+```
+
+- 送るURLは、直前のコミット(`HEAD~1..HEAD`)で追加・更新した記事と、トップ、`/category/column/` です。何を送るかだけ確認したいときは `npm run indexnow -- --dry-run`。
+- 記事以外(ページ・商品データなど)を大きく変えたとき、またはその日に複数のPRを公開したときは `npm run indexnow -- --all`(sitemap の全URL)か `--since <コミット>` を使う。
+- キーは `public/<キー>.txt`(ファイル名と中身が同じ)を自動で探す。キーファイルは消さない。
+- 失敗しても公開は取り消さない(スクリプトは警告を出して正常終了する)。報告に「IndexNow: 送信済み / 失敗(理由)」と書く。
 
 ## 6. 基準を満たせないとき (毎日必ず公開する)
 
@@ -82,4 +93,4 @@ git push -u origin HEAD
 
 ## 7. 報告
 
-最後に、次を短く報告する: 記事タイトル / URL(`https://houjin-list-shop.work/<スラッグ>/`) / 狙ったキーワード / 型 / リンクした商品 / 検証結果。
+最後に、次を短く報告する: 記事タイトル / URL(`https://houjin-list-shop.work/<スラッグ>/`) / 狙ったキーワード / 型 / リンクした商品 / 検証結果 / IndexNow の送信結果。
