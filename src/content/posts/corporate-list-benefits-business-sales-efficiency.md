@@ -2,7 +2,7 @@
 title: "営業効率化に役立つ！法人企業リストの活用方法｜新規顧客の獲得と商談前の準備"
 description: "法人企業リスト（営業リスト）を使って営業を効率化する方法を解説。新規顧客の獲得、マーケティング精度の向上、商談前の情報収集の3つの観点から、営業の時間を減らす使い方をまとめます。目的別に選べるリストの例も紹介します。"
 pubDate: "2023-04-19T17:14:15+09:00"
-updatedDate: "2026-12-22T07:30:00+09:00"
+updatedDate: "2026-12-22T07:40:00+09:00"
 category: "コラム"
 tags: ["営業リスト", "法人名簿", "営業効率化", "新規開拓営業", "法人営業"]
 heroImage: "/images/posts/corporate-list-benefits-business-sales-efficiency.jpg"
@@ -51,7 +51,7 @@ ogImage: "/images/posts/corporate-list-benefits-business-sales-efficiency.jpg"
 2. 地方またはカテゴリーのリストを選ぶ
 3. 件数が大きすぎるときは、地方とカテゴリーを組み合わせた商品を探す
 
-絞りすぎると件数が足りなくなる点には注意が必要です。組み合わせの商品は[地方×カテゴリーの営業リストは27種類だけ](/region-category-27-combinations/)にまとめています。
+絞りすぎると件数が足りなくなる点には注意が必要です。組み合わせの商品は[地方×カテゴリーの営業リスト36種類の比較](/region-category-27-combinations/)にまとめています。
 
 ### 2. 一括で管理する
 

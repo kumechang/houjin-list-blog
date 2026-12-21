@@ -2,7 +2,7 @@
 title: "顧客獲得に役立つ！法人企業リストの活用方法｜3つの利点と3ステップ"
 description: "法人企業リスト（営業リスト）を使った顧客獲得の方法を解説。ターゲットマーケティング、顧客ニーズの把握、セールスリードの取得という3つの利点と、リストの分析・施策の企画・定期更新の3ステップを紹介します。進め方の例もまとめました。"
 pubDate: "2023-04-17T16:43:00+09:00"
-updatedDate: "2026-12-22T07:30:00+09:00"
+updatedDate: "2026-12-22T07:40:00+09:00"
 category: "コラム"
 tags: ["営業リスト", "法人名簿", "顧客獲得", "新規開拓営業", "法人営業"]
 heroImage: "/wp-content/uploads/2023/04/pexels-fauxels-3183154-850x550.jpeg"
@@ -86,7 +86,7 @@ ogImage: "/images/posts/how-to-use-corporate-lists-for-customer-acquisition.jpg"
 | 特定の地域の企業 | 地方別（[関東地方](https://listshop.base.ec/items/66662659)、[近畿地方](https://listshop.base.ec/items/66662672)、[中部地方](https://listshop.base.ec/items/66662748)など） |
 | できるだけ多くの企業 | 全件データ（[Yahoo!ショッピング](https://listshop.base.ec/items/64555571)など） |
 
-地域も分野も絞りたい場合は、地方とカテゴリーを組み合わせた商品もあります。たとえば[関東×食品カテゴリの法人名簿(約3,600件・¥2,500)](https://listshop.base.ec/items/168106464)です。一覧は[地方×カテゴリーの営業リスト27種類の比較](/region-category-27-combinations/)にまとめました。
+地域も分野も絞りたい場合は、地方とカテゴリーを組み合わせた商品もあります。たとえば[関東×食品カテゴリの法人名簿(約3,600件・¥2,500)](https://listshop.base.ec/items/168106464)です。一覧は[地方×カテゴリーの営業リスト36種類の比較](/region-category-27-combinations/)にまとめました。
 
 企業の条件で選ぶ方法もあります。Yahoo!ショッピング、カラーミーショップ、au PAY マーケットのうち2つ以上に出店している企業をまとめた[複数モール出店企業の法人名簿(約4,200件・¥2,900)](https://listshop.base.ec/items/168106389)は、複数の店舗を運営する企業にページ制作や運用の提案をしたい場合の入口になります(2026年12月22日時点)。
 

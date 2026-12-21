@@ -367,6 +367,18 @@
    "url": "https://listshop.base.ec/items/65002994"
   },
   {
+   "id": "168223888",
+   "name": "Shopify法人名簿全件データ(CSVデータ/約8,900件)",
+   "price": 4000,
+   "records": 8900,
+   "yenPerRecord": 0.45,
+   "url": "https://listshop.base.ec/items/168223888",
+   "label": "Shopify全件",
+   "kind": "all",
+   "mall": "Shopify",
+   "dataDate": "2026-12-07"
+  },
+  {
    "id": "168106389",
    "name": "複数モール出店企業 法人名簿データ(CSVデータ/約4,200件)",
    "price": 2900,
@@ -376,7 +388,7 @@
    "label": "複数モール出店企業",
    "kind": "segment",
    "mall": "複数モール",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106399",
@@ -388,7 +400,7 @@
    "label": "Yahoo!ショッピング人気ストア",
    "kind": "segment",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106408",
@@ -400,7 +412,7 @@
    "label": "Yahoo!ショッピング自社サイトあり",
    "kind": "segment",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106571",
@@ -412,7 +424,7 @@
    "label": "関東×ペット用品、生き物カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-17"
   },
   {
    "id": "168106559",
@@ -424,7 +436,7 @@
    "label": "関東×ゲーム、おもちゃカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-17"
   },
   {
    "id": "168106549",
@@ -436,7 +448,7 @@
    "label": "関東×楽器、手芸、コレクションカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-17"
   },
   {
    "id": "168106539",
@@ -448,7 +460,7 @@
    "label": "関東×車、バイク、自転車カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-17"
   },
   {
    "id": "168106531",
@@ -460,7 +472,7 @@
    "label": "関東×家電カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106523",
@@ -472,7 +484,7 @@
    "label": "関東×ベビー、キッズ、マタニティカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106504",
@@ -484,7 +496,7 @@
    "label": "関東×スポーツカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
   },
   {
    "id": "168106513",
@@ -496,7 +508,7 @@
    "label": "関東×スマホ、タブレット、パソコンカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106485",
@@ -508,7 +520,7 @@
    "label": "関東×DIY、工具カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106494",
@@ -520,7 +532,7 @@
    "label": "関東×家具、インテリアカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106476",
@@ -532,7 +544,7 @@
    "label": "関東×アウトドア、釣り、旅行用品カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
   },
   {
    "id": "168106464",
@@ -544,7 +556,7 @@
    "label": "関東×食品カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-18"
   },
   {
    "id": "168106455",
@@ -556,7 +568,7 @@
    "label": "関東×コスメ、美容、ヘアケアカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106446",
@@ -568,7 +580,7 @@
    "label": "関東×キッチン、日用品、文具カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
   },
   {
    "id": "168106435",
@@ -580,7 +592,7 @@
    "label": "関東×ファッションカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
   },
   {
    "id": "168106423",
@@ -592,7 +604,19 @@
    "label": "関東×ダイエット、健康カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
+  },
+  {
+   "id": "168286043",
+   "name": "Yahoo!ショッピング 関東×テレビ、オーディオ、カメラカテゴリ法人名簿データ(CSVデータ/約2,700件)",
+   "price": 1800,
+   "records": 2700,
+   "yenPerRecord": 0.67,
+   "url": "https://listshop.base.ec/items/168286043",
+   "label": "関東×テレビ、オーディオ、カメラカテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106655",
@@ -604,7 +628,7 @@
    "label": "近畿×コスメ、美容、ヘアケアカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106647",
@@ -616,7 +640,7 @@
    "label": "近畿×スポーツカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
   },
   {
    "id": "168106631",
@@ -628,7 +652,7 @@
    "label": "近畿×DIY、工具カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106625",
@@ -640,7 +664,7 @@
    "label": "近畿×アウトドア、釣り、旅行用品カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
   },
   {
    "id": "168106638",
@@ -652,7 +676,7 @@
    "label": "近畿×ベビー、キッズ、マタニティカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106619",
@@ -664,7 +688,7 @@
    "label": "近畿×家具、インテリアカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106612",
@@ -676,7 +700,7 @@
    "label": "近畿×食品カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-18"
   },
   {
    "id": "168106604",
@@ -688,7 +712,7 @@
    "label": "近畿×ダイエット、健康カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106594",
@@ -700,7 +724,7 @@
    "label": "近畿×キッチン、日用品、文具カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
   },
   {
    "id": "168106585",
@@ -712,7 +736,55 @@
    "label": "近畿×ファッションカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
+  },
+  {
+   "id": "169875549",
+   "name": "Yahoo!ショッピング 近畿×車、バイク、自転車カテゴリ法人名簿データ(CSVデータ/約2,500件)",
+   "price": 1700,
+   "records": 2500,
+   "yenPerRecord": 0.68,
+   "url": "https://listshop.base.ec/items/169875549",
+   "label": "近畿×車、バイク、自転車カテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-17"
+  },
+  {
+   "id": "168931361",
+   "name": "Yahoo!ショッピング 近畿×楽器、手芸、コレクションカテゴリ法人名簿データ(CSVデータ/約2,300件)",
+   "price": 1600,
+   "records": 2300,
+   "yenPerRecord": 0.7,
+   "url": "https://listshop.base.ec/items/168931361",
+   "label": "近畿×楽器、手芸、コレクションカテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-17"
+  },
+  {
+   "id": "168347115",
+   "name": "Yahoo!ショッピング 近畿×家電カテゴリ法人名簿データ(CSVデータ/約2,300件)",
+   "price": 1600,
+   "records": 2300,
+   "yenPerRecord": 0.7,
+   "url": "https://listshop.base.ec/items/168347115",
+   "label": "近畿×家電カテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-21"
+  },
+  {
+   "id": "168286214",
+   "name": "Yahoo!ショッピング 近畿×スマホ、タブレット、パソコンカテゴリ法人名簿データ(CSVデータ/約2,400件)",
+   "price": 1600,
+   "records": 2400,
+   "yenPerRecord": 0.67,
+   "url": "https://listshop.base.ec/items/168286214",
+   "label": "近畿×スマホ、タブレット、パソコンカテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-21"
   },
   {
    "id": "168106577",
@@ -724,7 +796,55 @@
    "label": "中部×キッチン、日用品、文具カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-19"
+  },
+  {
+   "id": "169940729",
+   "name": "Yahoo!ショッピング 中部×食品カテゴリ法人名簿データ(CSVデータ/約2,000件)",
+   "price": 1400,
+   "records": 2000,
+   "yenPerRecord": 0.7,
+   "url": "https://listshop.base.ec/items/169940729",
+   "label": "中部×食品カテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-18"
+  },
+  {
+   "id": "169875117",
+   "name": "Yahoo!ショッピング 中部×ファッションカテゴリ法人名簿データ(CSVデータ/約2,200件)",
+   "price": 1500,
+   "records": 2200,
+   "yenPerRecord": 0.68,
+   "url": "https://listshop.base.ec/items/169875117",
+   "label": "中部×ファッションカテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-19"
+  },
+  {
+   "id": "168850947",
+   "name": "Yahoo!ショッピング 中部×DIY、工具カテゴリ法人名簿データ(CSVデータ/約2,000件)",
+   "price": 1400,
+   "records": 2000,
+   "yenPerRecord": 0.7,
+   "url": "https://listshop.base.ec/items/168850947",
+   "label": "中部×DIY、工具カテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-21"
+  },
+  {
+   "id": "168237896",
+   "name": "Yahoo!ショッピング 中部×ダイエット、健康カテゴリ法人名簿データ(CSVデータ/約2,200件)",
+   "price": 1500,
+   "records": 2200,
+   "yenPerRecord": 0.68,
+   "url": "https://listshop.base.ec/items/168237896",
+   "label": "中部×ダイエット、健康カテゴリ",
+   "kind": "regioncat",
+   "mall": "Yahoo!ショッピング",
+   "dataDate": "2026-12-21"
   }
  ]
 }

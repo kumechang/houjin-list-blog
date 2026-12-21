@@ -32,7 +32,7 @@ const cat = stat('category'), reg = stat('region'), all = stat('all'), seg = sta
 const faq = [
   { q: '営業リスト（法人名簿）とは何ですか？', a: '営業先となる企業の情報をまとめたデータです。営業リストどっとこむでは、インターネット上に公開されている企業の情報を収集し、CSVデータとして販売しています。' },
   { q: '1件あたりの価格はいくらですか？', a: '1件あたり1円以下の価格設定です。他社サイトでは1件あたり5円〜10円の価格設定が見られますが、営業リストどっとこむでは1件あたり1円を切る価格で提供しています。' },
-  { q: 'どのような種類のリストがありますか？', a: `Yahoo!ショッピングのカテゴリー別（${cat.n}種類）、地方別（${reg.n}種類）、ECモールごとの全件データ（${all.n}種類）、複数モール出店企業・人気ストア・自社サイトありといった条件で絞ったリスト（${seg.n}種類）、地方×カテゴリーの組み合わせ（${rc.n}種類）があります。用途に合わせて、必要な分だけ購入できます。` },
+  { q: 'どのような種類のリストがありますか？', a: `Yahoo!ショッピングのカテゴリー別（${cat.n}種類）、地方別（${reg.n}種類）、ECモール・ネットショップ作成サービスごとの全件データ（${all.n}種類）、複数モール出店企業・人気ストア・自社サイトありといった条件で絞ったリスト（${seg.n}種類）、地方×カテゴリーの組み合わせ（${rc.n}種類）があります。用途に合わせて、必要な分だけ購入できます。` },
   { q: '購入後すぐに使えますか？', a: 'はい。お買い上げいただいたリストは、その場でダウンロードしてすぐに使い始めることができます。メールで到着を待つ必要はありません。' },
   { q: 'どのくらいの件数を買えばよいですか？', a: '1日に営業できる件数から逆算して選ぶのがおすすめです。計算方法はコラム「営業リストは何件買うべき？」で解説しています。' },
   { q: 'リストの利用は違法ではないのですか？', a: '営業リストどっとこむのリストは、すべてインターネットに公開されている情報を利用しています。世界中の誰でも見ることができる情報のため、違法性はありません。' },
@@ -118,7 +118,7 @@ const jsonLd = [
           <tbody>
             <tr><th scope="row">カテゴリー別<small>Yahoo!ショッピングの商品カテゴリーごと</small></th><td data-label="リスト数">{cat.n}種類</td><td data-label="件数の目安">約{num(cat.minRec)}〜{num(cat.maxRec)}件</td><td data-label="価格の目安">{yen(cat.minPrice)}〜{yen(cat.maxPrice)}</td></tr>
             <tr><th scope="row">地方別<small>八地方区分（北海道・東北、関東、中部、近畿、中国、四国、九州・沖縄）</small></th><td data-label="リスト数">{reg.n}種類</td><td data-label="件数の目安">約{num(reg.minRec)}〜{num(reg.maxRec)}件</td><td data-label="価格の目安">{yen(reg.minPrice)}〜{yen(reg.maxPrice)}</td></tr>
-            <tr><th scope="row">全件データ<small>Yahoo!ショッピング、au PAY マーケット、カラーミーショップ</small></th><td data-label="リスト数">{all.n}種類</td><td data-label="件数の目安">約{num(all.minRec)}〜{num(all.maxRec)}件</td><td data-label="価格の目安">{yen(all.minPrice)}〜{yen(all.maxPrice)}</td></tr>
+            <tr><th scope="row">全件データ<small>Yahoo!ショッピング、au PAY マーケット、カラーミーショップ、Shopify</small></th><td data-label="リスト数">{all.n}種類</td><td data-label="件数の目安">約{num(all.minRec)}〜{num(all.maxRec)}件</td><td data-label="価格の目安">{yen(all.minPrice)}〜{yen(all.maxPrice)}</td></tr>
           </tbody>
         </table>
       </div>
