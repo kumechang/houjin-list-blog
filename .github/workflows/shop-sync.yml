@@ -1,0 +1,50 @@
+name: Shop sync
+# ショップの件数・価格・新商品を、サイトの商品データ・解説ページ・共有画像に自動で反映する (シークレット不要)
+on:
+  schedule:
+    - cron: '13 3,9,15,21 * * *' # 日本時間 12:13 / 18:13 / 0:13 / 6:13 (6:13 は毎日コラムの前)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shop-sync.yml', 'scripts/shop-sync.mjs', 'scripts/lib/shop.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: shop-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: sync
+        run: node scripts/shop-sync.mjs
+      - name: 共有画像を作り直す (件数・価格が変わった商品だけ)
+        if: steps.sync.outputs.images != ''
+        env:
+          IDS: ${{ steps.sync.outputs.images }}
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node --experimental-strip-types scripts/make-og-images.mjs --ids="$IDS"
+      - name: 検証して main に反映する
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm run validate -- --all
+          npm run build
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/products.json public/images/lists
+          git commit -m "商品データを自動更新"
+          git push || (git pull --rebase && git push)
+      - name: 自動で反映できないものがあれば失敗にして知らせる
+        if: steps.sync.outputs.problems != ''
+        run: |
+          echo '::error::自動で反映できない商品があります。「node scripts/shop-sync.mjs」のログを確認してください。'
+          exit 1

@@ -11,6 +11,7 @@
     "validate": "node scripts/validate-posts.mjs",
     "check-seo": "node scripts/check-seo.mjs",
     "shop-drift": "node scripts/check-shop-drift.mjs",
+    "shop-sync": "node scripts/shop-sync.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
