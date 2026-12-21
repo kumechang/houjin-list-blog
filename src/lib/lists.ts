@@ -42,6 +42,12 @@ export const LISTS: ListItem[] = products.products.map((p) => {
     kind === 'region' || kind === 'regioncat' ? `${meta.name}の営業リスト（法人名簿）` :
     kind === 'segment' ? `${meta.name}の営業リスト（法人名簿）` :
     `${meta.name}の法人名簿データ`;
+  // 項目の入力率が商品ページに書かれているリストは、解説に必ず添える (数字は shop-sync が更新する)
+  const rates = (p as { fillRates?: { company: number; address: number; phone: number; email: number } }).fillRates;
+  if (rates) {
+    const text = `入力率は会社名${rates.company}%・住所${rates.address}%・電話番号${rates.phone}%・メールアドレス${rates.email}%です`;
+    meta = { ...meta, angle: `${meta.angle}${text}。`, columnsNote: `ただし、すべての項目が埋まっているわけではありません。${text}（${snapshotLabel}時点の商品ページの記載）。` };
+  }
   return { ...meta, id: p.id, kind, label: p.label, mall: p.mall, price: p.price, records: p.records, yenPerRecord: p.yenPerRecord, dataDate: (p as { dataDate?: string }).dataDate, url: p.url, title };
 });
 

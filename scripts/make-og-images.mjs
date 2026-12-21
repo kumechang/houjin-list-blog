@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 営業リスト解説ページ(/lists/<slug>/)と職業ガイド(/freelance/<slug>/)の共有用画像 (OGP, 1200x630) を生成する。
-//   node --experimental-strip-types scripts/make-og-images.mjs
+//   node --experimental-strip-types scripts/make-og-images.mjs              全部
+//   node --experimental-strip-types scripts/make-og-images.mjs --ids=1,2    指定した商品の画像だけ
 // 出力: public/images/lists/<slug>.jpg, public/images/freelance/<slug>.jpg
 // 商品が増えたり価格が変わったら、このスクリプトを実行して画像を作り直し、一緒にコミットする。
 import { readFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
@@ -22,8 +23,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const KIND = { category: 'カテゴリー別', region: '地方別', all: '全件データ', segment: '条件別', regioncat: '地方×カテゴリー' };
 const yen = (n) => `¥${n.toLocaleString('ja-JP')}`;
 
+const only = process.argv.find((a) => a.startsWith('--ids='))?.slice(6).split(',');
+
 const items = [];
-for (const p of products) {
+for (const p of only ? products.filter((x) => only.includes(x.id)) : products) {
   let meta = LIST_META[p.id];
   if (!meta && p.kind === 'regioncat') {
     const [region, catLabel] = p.label.split('×');
@@ -33,7 +36,7 @@ for (const p of products) {
   if (!meta) throw new Error(`listmeta がありません: ${p.label}`);
   items.push({ dir: 'lists', slug: meta.slug, eyebrow: KIND[p.kind], title: meta.name, big: `約${p.records.toLocaleString('ja-JP')}件`, sub: `${yen(p.price)}（1件あたり約${p.yenPerRecord.toFixed(2)}円）`, foot: '営業リスト（法人名簿）｜CSVデータ' });
 }
-for (const j of JOBS) items.push({ dir: 'freelance', slug: j.slug, eyebrow: 'フリーランスの営業ガイド', title: `${j.name}の営業ガイド`, big: '営業先の探し方と営業メールのコツ', sub: '', foot: '職業別ガイド・メール文例つき' });
+if (!only) for (const j of JOBS) items.push({ dir: 'freelance', slug: j.slug, eyebrow: 'フリーランスの営業ガイド', title: `${j.name}の営業ガイド`, big: '営業先の探し方と営業メールのコツ', sub: '', foot: '職業別ガイド・メール文例つき' });
 
 const html = (it) => {
   const tsize = it.title.length > 22 ? 48 : it.title.length > 16 ? 54 : it.title.length > 12 ? 68 : 84;

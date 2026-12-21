@@ -11,6 +11,8 @@ const POSTS_DIR = 'src/content/posts';
 const ROOT = '.';
 const products = JSON.parse(readFileSync('src/data/products.json', 'utf8')).products;
 const SNAPSHOT = JSON.parse(readFileSync('src/data/products.json', 'utf8')).snapshot;
+// 商品データを最後に更新した日時。定期更新は1日に何度も走るので、日付ではなく時刻で比べる。
+const UPDATED_AT = new Date(JSON.parse(readFileSync('src/data/products.json', 'utf8')).updatedAt ?? `${SNAPSHOT}T00:00:00+09:00`);
 const byId = new Map(products.map((p) => [p.id, p]));
 
 const NEW_RULES_FROM = '2026-12-01';
@@ -47,9 +49,9 @@ for (const path of files) {
   const slug = basename(path).replace(/\.md$/, '');
   const { fm, body, bad } = parse(path);
   const E = (m) => report('E', path, m), W = (m) => report('W', path, m);
-  // 商品の価格・件数はリストが増えるたびに変わる。商品データの更新日(snapshot)より前に公開した記事は、
+  // 商品の価格・件数はリストが増えるたびに変わる。商品データの更新より前に公開した記事は、
   // 公開時点の数字が正しいので、価格・件数の食い違いは警告にとどめる (新しい記事はエラー)。
-  const oldPost = (fm.pubDate ?? '').slice(0, 10) < SNAPSHOT && (fm.pubDate ?? '') !== '';
+  const oldPost = !!fm.pubDate && new Date(fm.pubDate) < UPDATED_AT;
   const EP = (m) => (oldPost ? W(m + ' (公開後に商品データが更新された可能性。本文の「○月時点」を確認)') : E(m));
   if (bad) { E('フロントマター(--- で囲まれた先頭部分)がありません'); continue; }
 

@@ -376,7 +376,13 @@
    "label": "Shopify全件",
    "kind": "all",
    "mall": "Shopify",
-   "dataDate": "2026-12-07"
+   "dataDate": "2026-12-07",
+   "fillRates": {
+    "company": 30,
+    "address": 29,
+    "phone": 38,
+    "email": 93
+   }
   },
   {
    "id": "168106389",
