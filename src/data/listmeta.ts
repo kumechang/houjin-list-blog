@@ -12,6 +12,8 @@ export interface ListMeta {
   jobs: string[];
   /** 都道府県 (地方別リストのみ) */
   prefectures?: string;
+  /** 収録項目に添える注意書き (入力されていない項目が多いリストなど) */
+  columnsNote?: string;
 }
 
 export const LIST_META: Record<string, ListMeta> = {
@@ -44,6 +46,7 @@ export const LIST_META: Record<string, ListMeta> = {
   '167583674': { slug: 'aupay-all', name: 'au PAY マーケット全件', angle: 'au PAY マーケットに出店している企業の全件データです。Yahoo!ショッピングとは別のモールの企業に営業したい場合に使えます。', ideas: ['Yahoo!ショッピングとは別のモールの企業への営業', '件数を抑えて試したい場合の全件データ', '業種を問わない提案'], jobs: ['web-designer', 'photographer', 'writer'] },
   '65002994': { slug: 'colorme-all', name: 'カラーミーショップ全件', angle: 'カラーミーショップで運営されている自社ECサイトの全件データです。モールではなく、独自のショップを運営している企業に営業したい場合に向いています。', ideas: ['自社ECサイトの運営企業への営業', 'モールとは異なる、独立したショップへの提案', '商品ページや運営の改善提案'], jobs: ['web-designer', 'writer', 'sns-operator'] },
   // ---- 地方別 ----
+  '168223888': { slug: 'shopify-all', name: 'Shopify全件', angle: 'Shopifyで運営されているストアのリストです。会社名・住所を公開していないストアが多く、入力率は会社名30%・住所29%・電話番号38%・メールアドレス93%です。', ideas: ['モールではなく、独自のショップを運営しているストアへの提案', 'メールでの連絡を中心にした営業', '商品ページや運営の改善提案'], jobs: ['web-designer', 'writer', 'sns-operator'], columnsNote: 'ただし、すべての項目が埋まっているわけではありません。全8,900件中の入力率は、会社名（商号）30%、住所29%、お問い合わせ電話番号38%、お問い合わせメールアドレス93%です（2026年12月の商品ページの記載）。' },
   '66657658': { slug: 'hokkaido-tohoku', name: '北海道・東北地方', angle: '北海道と東北地方に所在地がある企業のリストです。農業や漁業が盛んな地域で、食品関連の出店が多い傾向があります。', ideas: ['食品関連の企業への撮影・LP制作の提案', '産地や作り手の想いを伝える文章の作成', '地域密着の営業'], jobs: ['photographer', 'writer', 'web-designer'], prefectures: '北海道、青森県、岩手県、秋田県、宮城県、山形県、福島県' },
   '66662659': { slug: 'kanto', name: '関東地方', angle: '関東地方に所在地がある企業のリストです。件数が最も多く、東京都を含むため、幅広い業種の企業が含まれます。', ideas: ['対面の商談を前提にした営業', '業種を絞った営業と、地方別の組み合わせ', '件数が多いため、期間をかけて少しずつ営業する進め方'], jobs: ['web-designer', 'photographer', 'sns-operator'], prefectures: '茨城県、栃木県、群馬県、埼玉県、千葉県、東京都、神奈川県' },
   '66662748': { slug: 'chubu', name: '中部地方', angle: '中部地方に所在地がある企業のリストです。新潟から愛知まで広い範囲にまたがります。', ideas: ['地域の特産品を扱う企業への提案', '対面での商談を前提にした営業', '地域ごとの特徴に合わせた文面の工夫'], jobs: ['web-designer', 'photographer', 'writer'], prefectures: '新潟県、富山県、石川県、福井県、山梨県、長野県、岐阜県、静岡県、愛知県' },
