@@ -4,6 +4,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, abs, ORG_ID } from '../../lib/site';
 import { LISTS, KIND_LABEL, listPath, yen, num, snapshotLabel, snapshotDate, columnsOf, type ListItem } from '../../lib/lists';
 import { JOBS, jobPath } from '../../data/jobs';
+import { GBIZ_ITEMS, GBIZ_SNAPSHOT_LABEL, GBIZ_SOURCE, GBIZ_MATCHED_COMPANIES, YAHOO_ROWS, YAHOO_ROWS_WITH_NUMBER, hasGbiz } from '../../data/gbiz';
 import { getCollection } from 'astro:content';
 import { postPath } from '../../lib/site';
 
@@ -58,12 +59,14 @@ let descFull = `${l.title}。約${num(l.records)}件・${yen(l.price)}（1件あ
 if (descFull.length < 110) descFull += '購入後はその場でダウンロードして、すぐに営業に使えます。';
 const description = descFull.length <= 150 ? descFull : descFull.slice(0, descFull.lastIndexOf('。', 149) + 1);
 const cols = columnsOf(l);
+const withGbiz = hasGbiz(l);
 
 const answer = `${l.title}は、約${num(l.records)}件・${yen(l.price)}（1件あたり約${l.yenPerRecord.toFixed(2)}円）のCSVデータです。${kindText}のリストで、購入後はその場でダウンロードして、すぐに営業に使えます。1日50件のペースで営業すると、${monthsLabel}で使い切る計算です。`;
 
 const faq = [
   { q: `${l.name}のリストは何件入っていますか？`, a: `約${num(l.records)}件です（${snapshotLabel}時点の商品ページの表示）。価格は${yen(l.price)}で、1件あたり約${l.yenPerRecord.toFixed(2)}円です。` },
   { q: `${l.name}のリストには、どんな項目が入っていますか？`, a: `CSVには、${cols.join('、')}の項目が入っています（${snapshotLabel}時点の商品ページの記載）。${l.columnsNote ?? ''}`, },
+  ...(withGbiz ? [{ q: `${l.name}のリストで、法人番号や従業員数は分かりますか？`, a: `会社名と都道府県が一致した法人には、経済産業省のgBizINFOの情報（法人番号・従業員数・設立年月日・補助金・特許・商標・認定など）が付きます。一致しない店舗は空欄です。Yahoo!ショッピングの全件データでは、法人番号が付いているのは約${Math.round(YAHOO_ROWS_WITH_NUMBER * 100 / YAHOO_ROWS)}%の行です（${GBIZ_SNAPSHOT_LABEL}の集計）。入力率は項目ごとに大きく違うので、このページの表で確かめてください。` }] : []),
   { q: '購入後すぐに使えますか？', a: 'はい。お買い上げいただいたリストは、その場でダウンロードして、すぐに使い始められます。形式はCSVデータです。' },
   { q: `${l.name}のリストは、何か月分の営業に使えますか？`, a: `1日50件・月20営業日（月1,000件）のペースで営業すると、${monthsLabel}で使い切る計算です。ペースに合わせた件数の選び方は、必要件数の逆算ツールで計算できます。` },
 ];
@@ -212,6 +215,25 @@ const faq = [
         <div><dt>件数・価格の確認日</dt><dd>{snapshotLabel}（商品ページの表示）。最新の内容は<a href={l.url} rel="noopener" target="_blank">商品ページ</a>でご確認ください。</dd></div>
         <div><dt>運営</dt><dd><a href="/about/">{SITE.name}</a>（ショップ名: 法人名簿どっとこむ）</dd></div>
       </dl>
+
+      {withGbiz && (
+        <>
+          <h2>法人情報（gBizINFO）と処分歴の項目</h2>
+          <p>このリストのCSVには、会社名と都道府県が一致した法人に、経済産業省の<a href={GBIZ_SOURCE.url} rel="noopener" target="_blank">gBizINFO</a>の情報が付きます。法人番号が付くと、国税庁の法人番号公表サイトなどで、会社の実在や所在地を確かめられます。一致しない店舗は、これらの項目が空欄です。</p>
+          <p>入力率は項目ごとに大きく違います。下の表は、法人が見つかった{GBIZ_MATCHED_COMPANIES.toLocaleString('ja-JP')}社のうち、その項目が入っている会社の割合です（{GBIZ_SNAPSHOT_LABEL}の集計）。Yahoo!ショッピングの全件データでは、法人番号が付いているのは{YAHOO_ROWS.toLocaleString('ja-JP')}行のうち{YAHOO_ROWS_WITH_NUMBER.toLocaleString('ja-JP')}行（約{Math.round(YAHOO_ROWS_WITH_NUMBER * 100 / YAHOO_ROWS)}%）です。このリストでの入力率は、商品によって変わります。Yahoo!ショッピングの商品では、<a href={l.url} rel="noopener" target="_blank">商品ページ</a>の説明にも載せています。</p>
+          <div class="table-wrap">
+            <table class="spec">
+              <thead><tr><th>項目</th><th>入る内容</th><th>入っている会社の割合</th><th>出どころ</th></tr></thead>
+              <tbody>
+                {GBIZ_ITEMS.map((g) => (
+                  <tr><th scope="row">{g.col}</th><td data-label="入る内容">{g.what}</td><td data-label="入っている会社の割合">{g.rate < 1 ? '1%未満' : `約${Math.round(g.rate)}%`}</td><td data-label="出どころ">{g.from}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="note">出典: <a href={GBIZ_SOURCE.url} rel="noopener" target="_blank">{GBIZ_SOURCE.name}</a>の情報を、当サイトが編集・加工して作成しています。「処分歴」は、消費者庁などが公表した行政処分の事業者名と会社名が一致したものです。名称での照合のため、同名の別会社を含む場合があります。</p>
+        </>
+      )}
 
       <h2>よくある質問</h2>
       <dl class="faq">
