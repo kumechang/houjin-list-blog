@@ -2,13 +2,35 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, abs } from '../../lib/site';
-import { LISTS, KIND_LABEL, ofKind, listPath, yen, num, snapshotLabel } from '../../lib/lists';
+import { LISTS, KIND_LABEL, ofKind, listPath, yen, num, snapshotLabel, bySlug } from '../../lib/lists';
 
 const groups = (['category', 'region', 'all', 'segment', 'regioncat'] as const).map((k) => ({ kind: k, label: KIND_LABEL[k], items: ofKind(k) }));
 const description = `営業リスト（法人名簿）の一覧。Yahoo!ショッピングのカテゴリー別${ofKind('category').length}種類、八地方区分の地方別${ofKind('region').length}種類、モール・ネットショップ作成サービスごとの全件データ${ofKind('all').length}種類、条件別のリスト${ofKind('segment').length}種類、地方×カテゴリー${ofKind('regioncat').length}種類を、件数・価格・1件あたりの単価とあわせて紹介します。`;
 const min = Math.min(...LISTS.map((l) => l.yenPerRecord));
 const yenMin = Math.min(...LISTS.map((l) => l.price)), yenMax = Math.max(...LISTS.map((l) => l.price));
 const answer = `営業リストは全${LISTS.length}種類で、価格は${yen(yenMin)}〜${yen(yenMax)}、件数は約${num(Math.min(...LISTS.map((l) => l.records)))}〜${num(Math.max(...LISTS.map((l) => l.records)))}件です（${snapshotLabel}時点）。営業する範囲が決まっているならカテゴリー別か地方別、広く当たりたいなら全件データを選びます。`;
+
+// よくある質問: 件数・価格は商品データ(LISTS)から差し込む
+const L = (slug: string) => bySlug(slug)!;
+const cd = L('cd-music-tickets'), dvd = L('dvd-video'), shikoku = L('shikoku'), kantoFood = LISTS.find((x) => x.kind === 'regioncat' && x.label === '関東×食品カテゴリ')!;
+const yahooAll = L('yahoo-all'), multi = L('multi-mall'), own = L('own-site'), popular = L('popular-stores'), shopify = L('shopify-all'), flowers = L('flowers-gardening');
+const cats = ofKind('category');
+const catMinRec = Math.min(...cats.map((x) => x.records)), catMaxRec = Math.max(...cats.map((x) => x.records));
+const catMinPrice = Math.min(...cats.map((x) => x.price)), catMaxPrice = Math.max(...cats.map((x) => x.price));
+const under1500 = LISTS.filter((x) => x.price <= 1500).sort((a, b) => a.price - b.price);
+const monthsOf = (n: number) => Math.round((n / 1000) * 10) / 10;
+const regioncatRegions = [...new Set(ofKind('regioncat').map((x) => x.label.split('×')[0]))].join('・');
+const faq = [
+  { q: '営業リストを初めて買います。まず試すなら、いちばん安いリストはどれですか？', a: `いちばん安いのは「${cd.label}」の法人名簿で、約${num(cd.records)}件・${yen(cd.price)}（1件あたり約${cd.yenPerRecord.toFixed(2)}円）です（${snapshotLabel}時点）。まず少ない費用で、営業メールへの反応を確かめたい人に向いています。次に安いのは「${dvd.label}」の約${num(dvd.records)}件・${yen(dvd.price)}です。1日50件・月20営業日（月1,000件）のペースなら、約${num(cd.records)}件は1か月未満で使い切る計算です。` },
+  { q: '予算1,500円以内で買える営業リストには、どんな種類がありますか？', a: `${snapshotLabel}時点で、${yen(1500)}以内のリストは${under1500.length}種類あります。地域か業種をはっきり絞って、小さく始めたい人向けです。内訳は、${under1500.map((x) => `「${x.label}」（約${num(x.records)}件・${yen(x.price)}）`).join('、')}です。` },
+  { q: '関東の食品を扱うネットショップだけに営業したいです。どのリストを買えばいいですか？', a: `「${kantoFood.label}」（約${num(kantoFood.records)}件・${yen(kantoFood.price)}）です。Yahoo!ショッピングに出店している関東の食品系の企業に絞ったリストで、地域と業種の両方を決めている人に向いています。地方×カテゴリーのリストがあるのは${regioncatRegions}だけです。ほかの地方は、地方別のリスト（たとえば${shikoku.label}は約${num(shikoku.records)}件・${yen(shikoku.price)}）から選びます。` },
+  { q: 'Yahoo!ショッピングの全件データと、カテゴリー別のリストは、どちらを買えばいいですか？', a: `営業したい業種が決まっているならカテゴリー別、決まっていないなら全件データを選びます。Yahoo!ショッピング全件は約${num(yahooAll.records)}件・${yen(yahooAll.price)}（1件あたり約${yahooAll.yenPerRecord.toFixed(2)}円）で、カテゴリー別は約${num(catMinRec)}〜${num(catMaxRec)}件・${yen(catMinPrice)}〜${yen(catMaxPrice)}です。全件データは、業種を決めずに数を当たり、反応のよい業種を見つけたい人向けです。1日50件のペースだと、全件データを使い切るまでに約${Math.round(yahooAll.records / 1000)}か月かかる計算なので、期間をかけて使う前提で選びます。` },
+  { q: '複数のネットショップモールで運営している会社だけに営業したいです。そういうリストはありますか？', a: `あります。「${multi.label}」（約${num(multi.records)}件・${yen(multi.price)}）です。Yahoo!ショッピング・カラーミーショップ・au PAY マーケットのうち2つ以上に出店している企業を、会社名と都道府県が一致するものを同じ会社とみなして、1社1行にまとめています。モールごとの運営の手間を減らす提案（EC運営代行、商品ページや画像のそろえ方の整理など）をしたい人に向いています。` },
+  { q: '自社サイトも持っているネットショップに営業したいです。どのリストを選べばいいですか？', a: `「${own.name}」（約${num(own.records)}件・${yen(own.price)}）です。Yahoo!ショッピングに出店していて、関連サイト（自社サイト）も持っている企業のリストで、関連サイトの名前とURL、評価平均・評価件数が入っています。自社サイトの見直し、記事やブログの制作、文章やSNSの提案をしたい人に向いています。` },
+  { q: '評価の高いお店だけに営業したいです。そういうリストはありますか？', a: `「${popular.name}」（約${num(popular.records)}件・${yen(popular.price)}）です。評価件数が300件以上で、評価平均が4.0以上のストアだけを、評価件数の多い順に並べています。お客様の評価がすでに集まっている店に、さらに伸ばすための提案（ページ、バナー、撮影、広告運用など）をしたい人に向いています。` },
+  { q: '営業リストのCSVには、メールアドレスや電話番号は入っていますか？', a: `「お問い合わせメールアドレス」と「お問い合わせ電話番号」の列はありますが、すべての行に入っているわけではありません。入力率はリストごとに違います。たとえばShopify全件データ（約${num(shopify.records)}件）の入力率は、会社名30%・住所29%・電話番号38%・メールアドレス93%です（商品ページの記載、${snapshotLabel}時点）。メールで営業する人は、買う前に各リストのページで入っている項目と入力率を確かめてください。` },
+  { q: '1日50件ずつメールを送ると、リストは何か月もちますか？', a: `リストの件数を1,000で割った月数が目安です（1日50件・月20営業日＝月1,000件の仮定）。たとえば、約${num(cd.records)}件のリストは1か月未満、約${num(flowers.records)}件の「${flowers.label}」は約${monthsOf(flowers.records)}か月、約${num(yahooAll.records)}件のYahoo!ショッピング全件は約${Math.round(yahooAll.records / 1000)}か月です。自分のペースが分からない人は、必要件数の逆算ツールで、営業のペースから買う件数を計算できます。` },
+];
 ---
 <BaseLayout
   title="営業リスト（法人名簿）一覧｜カテゴリー別・地方別・全件データ"
@@ -21,6 +43,11 @@ const answer = `営業リストは全${LISTS.length}種類で、価格は${yen(y
       url: abs('/lists/'),
       isPartOf: { '@type': 'WebSite', name: SITE.name, url: abs('/') },
       mainEntity: { '@type': 'ItemList', itemListElement: LISTS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(listPath(l.slug)), name: l.title })) },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
     {
       '@context': 'https://schema.org',
@@ -73,6 +100,12 @@ const answer = `営業リストは全${LISTS.length}種類で、価格は${yen(y
       </section>
     ))}
     <p class="note">※件数・価格は{snapshotLabel}時点の商品ページの表示にもとづく目安です。最新の内容は<a href={SITE.shopUrl} rel="noopener" target="_blank">ショップの商品ページ</a>でご確認ください。1件あたりの単価は、約{min.toFixed(2)}〜{Math.max(...LISTS.map((l) => l.yenPerRecord)).toFixed(2)}円です。</p>
+    <section class="block" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">よくある質問</h2>
+      <dl class="faq">
+        {faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+    </section>
     <p style="margin:2rem 0 4rem"><a class="btn" href={SITE.shopUrl} rel="noopener" target="_blank">営業リスト販売ショップへ</a></p>
   </div>
 </BaseLayout>
