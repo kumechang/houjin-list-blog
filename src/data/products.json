@@ -1,5 +1,5 @@
 {
- "snapshot": "2026-12-28",
+ "snapshot": "2026-12-29",
  "source": "BASE管理画面の商品一覧",
  "shopUrl": "https://listshop.base.ec/",
  "products": [
@@ -574,7 +574,7 @@
    "label": "関東×コスメ、美容、ヘアケアカテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-22"
+   "dataDate": "2026-12-28"
   },
   {
    "id": "168106446",
@@ -610,7 +610,7 @@
    "label": "関東×ダイエット、健康カテゴリ",
    "kind": "regioncat",
    "mall": "Yahoo!ショッピング",
-   "dataDate": "2026-12-22"
+   "dataDate": "2026-12-28"
   },
   {
    "id": "168286043",
@@ -853,5 +853,5 @@
    "dataDate": "2026-12-22"
   }
  ],
- "updatedAt": "2026-12-28T11:16:06.184Z"
+ "updatedAt": "2026-12-29T00:10:39.657Z"
 }
