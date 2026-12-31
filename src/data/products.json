@@ -385,6 +385,24 @@
    }
   },
   {
+   "id": "171918052",
+   "name": "楽天市場法人名簿全件データ(CSVデータ/約33,400件)",
+   "price": 13000,
+   "records": 33400,
+   "yenPerRecord": 0.39,
+   "url": "https://listshop.base.ec/items/171918052",
+   "label": "楽天市場全件",
+   "kind": "all",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01",
+   "fillRates": {
+    "company": 99,
+    "address": 100,
+    "phone": 99,
+    "email": 20
+   }
+  },
+  {
    "id": "168106389",
    "name": "複数モール出店企業 法人名簿データ(CSVデータ/約4,200件)",
    "price": 2900,

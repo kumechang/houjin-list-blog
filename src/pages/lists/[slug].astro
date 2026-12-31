@@ -207,7 +207,7 @@ const faq = [
 
       <h2>データについて</h2>
       <dl class="spec-defs">
-        <div><dt>データの種類</dt><dd>{l.mall === 'Yahoo!ショッピング' || l.mall === 'au PAY マーケット' || l.mall === 'カラーミーショップ' ? `${l.mall}に出店している企業の法人情報` : l.mall === 'Shopify' ? 'Shopifyで運営されているストアの情報' : '法人情報'}（{kindText}）</dd></div>
+        <div><dt>データの種類</dt><dd>{l.mall === 'Yahoo!ショッピング' || l.mall === 'au PAY マーケット' || l.mall === 'カラーミーショップ' || l.mall === '楽天市場' ? `${l.mall}に出店している企業の法人情報` : l.mall === 'Shopify' ? 'Shopifyで運営されているストアの情報' : '法人情報'}（{kindText}）</dd></div>
         <div><dt>収集方法</dt><dd>クローラーで、インターネット上に公開されている情報を収集しています。</dd></div>
         <div><dt>形式</dt><dd>CSVデータ（購入後、その場でダウンロード）</dd></div>
         <div><dt>収録項目</dt><dd>{cols.join('、')}{l.columnsNote && `。${l.columnsNote}`}</dd></div>
