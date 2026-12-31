@@ -1,5 +1,5 @@
 {
- "snapshot": "2026-12-31",
+ "snapshot": "2027-01-01",
  "source": "BASE管理画面の商品一覧",
  "shopUrl": "https://listshop.base.ec/",
  "products": [
@@ -280,24 +280,24 @@
   },
   {
    "id": "66662748",
-   "name": "中部地方 法人名簿データ(CSVデータ/約15,000件)",
+   "name": "中部地方 法人名簿データ(CSVデータ/約15,200件)",
    "label": "中部地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 10500,
-   "records": 15000,
+   "price": 10600,
+   "records": 15200,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662748"
   },
   {
    "id": "66662731",
-   "name": "中国地方 法人名簿データ(CSVデータ/約4,200件)",
+   "name": "中国地方 法人名簿データ(CSVデータ/約4,300件)",
    "label": "中国地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 2900,
-   "records": 4200,
-   "yenPerRecord": 0.69,
+   "price": 3000,
+   "records": 4300,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662731"
   },
   {
@@ -313,45 +313,45 @@
   },
   {
    "id": "66662701",
-   "name": "九州・沖縄地方 法人名簿データ(CSVデータ/約8,200件)",
+   "name": "九州・沖縄地方 法人名簿データ(CSVデータ/約8,300件)",
    "label": "九州・沖縄地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 5700,
-   "records": 8200,
+   "price": 5800,
+   "records": 8300,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662701"
   },
   {
    "id": "66662672",
-   "name": "近畿地方 法人名簿データ(CSVデータ/約22,600件)",
+   "name": "近畿地方 法人名簿データ(CSVデータ/約22,900件)",
    "label": "近畿地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 15800,
-   "records": 22600,
+   "price": 16000,
+   "records": 22900,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662672"
   },
   {
    "id": "66662659",
-   "name": "関東地方 法人名簿データ(CSVデータ/約33,600件)",
+   "name": "関東地方 法人名簿データ(CSVデータ/約34,000件)",
    "label": "関東地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 23500,
-   "records": 33600,
+   "price": 23800,
+   "records": 34000,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662659"
   },
   {
    "id": "66657658",
-   "name": "北海道・東北地方 法人名簿データ(CSVデータ/約6,100件)",
+   "name": "北海道・東北地方 法人名簿データ(CSVデータ/約6,200件)",
    "label": "北海道・東北地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 4200,
-   "records": 6100,
+   "price": 4300,
+   "records": 6200,
    "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/66657658"
   },
@@ -853,5 +853,5 @@
    "dataDate": "2026-12-22"
   }
  ],
- "updatedAt": "2026-12-31T10:41:40.650Z"
+ "updatedAt": "2026-12-31T21:22:18.293Z"
 }
