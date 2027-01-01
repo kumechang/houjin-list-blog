@@ -280,12 +280,12 @@
   },
   {
    "id": "66662748",
-   "name": "中部地方 法人名簿データ(CSVデータ/約15,200件)",
+   "name": "中部地方 法人名簿データ(CSVデータ/約15,500件)",
    "label": "中部地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 10600,
-   "records": 15200,
+   "price": 10800,
+   "records": 15500,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662748"
   },
@@ -302,57 +302,57 @@
   },
   {
    "id": "66662719",
-   "name": "四国地方 法人名簿データ(CSVデータ/約2,500件)",
+   "name": "四国地方 法人名簿データ(CSVデータ/約2,600件)",
    "label": "四国地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 1700,
-   "records": 2500,
-   "yenPerRecord": 0.68,
+   "price": 1800,
+   "records": 2600,
+   "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/66662719"
   },
   {
    "id": "66662701",
-   "name": "九州・沖縄地方 法人名簿データ(CSVデータ/約8,300件)",
+   "name": "九州・沖縄地方 法人名簿データ(CSVデータ/約8,500件)",
    "label": "九州・沖縄地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 5800,
-   "records": 8300,
-   "yenPerRecord": 0.7,
+   "price": 5900,
+   "records": 8500,
+   "yenPerRecord": 0.69,
    "url": "https://listshop.base.ec/items/66662701"
   },
   {
    "id": "66662672",
-   "name": "近畿地方 法人名簿データ(CSVデータ/約22,900件)",
+   "name": "近畿地方 法人名簿データ(CSVデータ/約23,400件)",
    "label": "近畿地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 16000,
-   "records": 22900,
+   "price": 16300,
+   "records": 23400,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662672"
   },
   {
    "id": "66662659",
-   "name": "関東地方 法人名簿データ(CSVデータ/約34,000件)",
+   "name": "関東地方 法人名簿データ(CSVデータ/約34,700件)",
    "label": "関東地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 23800,
-   "records": 34000,
+   "price": 24200,
+   "records": 34700,
    "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66662659"
   },
   {
    "id": "66657658",
-   "name": "北海道・東北地方 法人名簿データ(CSVデータ/約6,200件)",
+   "name": "北海道・東北地方 法人名簿データ(CSVデータ/約6,300件)",
    "label": "北海道・東北地方",
    "kind": "region",
    "mall": "地域別",
-   "price": 4300,
-   "records": 6200,
-   "yenPerRecord": 0.69,
+   "price": 4400,
+   "records": 6300,
+   "yenPerRecord": 0.7,
    "url": "https://listshop.base.ec/items/66657658"
   },
   {
@@ -386,10 +386,10 @@
   },
   {
    "id": "171918052",
-   "name": "楽天市場法人名簿全件データ(CSVデータ/約33,400件)",
+   "name": "楽天市場法人名簿全件データ(CSVデータ/約34,600件)",
    "price": 13000,
-   "records": 33400,
-   "yenPerRecord": 0.39,
+   "records": 34600,
+   "yenPerRecord": 0.38,
    "url": "https://listshop.base.ec/items/171918052",
    "label": "楽天市場全件",
    "kind": "all",
@@ -404,15 +404,15 @@
   },
   {
    "id": "168106389",
-   "name": "複数モール出店企業 法人名簿データ(CSVデータ/約4,200件)",
-   "price": 2900,
-   "records": 4200,
-   "yenPerRecord": 0.69,
+   "name": "複数モール出店企業 法人名簿データ(CSVデータ/約16,400件)",
+   "price": 8800,
+   "records": 16400,
+   "yenPerRecord": 0.54,
    "url": "https://listshop.base.ec/items/168106389",
    "label": "複数モール出店企業",
    "kind": "segment",
    "mall": "複数モール",
-   "dataDate": "2026-12-22"
+   "dataDate": "2026-12-28"
   },
   {
    "id": "168106399",
@@ -871,5 +871,5 @@
    "dataDate": "2026-12-22"
   }
  ],
- "updatedAt": "2026-12-31T21:22:18.293Z"
+ "updatedAt": "2027-01-01T10:57:00.652Z"
 }
