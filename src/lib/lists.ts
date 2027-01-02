@@ -3,7 +3,7 @@ import { LIST_META, regionCatMeta, type ListMeta } from '../data/listmeta';
 
 export interface ListItem extends ListMeta {
   id: string;
-  kind: 'category' | 'region' | 'all' | 'segment' | 'regioncat';
+  kind: 'category' | 'region' | 'all' | 'segment' | 'regioncat' | 'rakutencat';
   label: string;
   mall: string;
   price: number;
@@ -15,7 +15,7 @@ export interface ListItem extends ListMeta {
   title: string;
 }
 
-export const KIND_LABEL = { category: 'カテゴリー別', region: '地方別', all: '全件データ', segment: '条件別', regioncat: '地方×カテゴリー' } as const;
+export const KIND_LABEL = { category: 'カテゴリー別', region: '地方別', all: '全件データ', segment: '条件別', regioncat: '地方×カテゴリー', rakutencat: '楽天市場×カテゴリー' } as const;
 export const listPath = (slug: string) => `/lists/${slug}/`;
 
 export const yen = (n: number) => `¥${n.toLocaleString('ja-JP')}`;
@@ -66,6 +66,7 @@ export const columnsOf = (l: { id: string; kind: ListItem['kind'] }): string[] =
   if (COLS_BY_ID[l.id]) return COLS_BY_ID[l.id];
   if (l.kind === 'region') return ['取得元', '都道府県', ...BASE_COLS, 'カテゴリー'];
   if (l.kind === 'regioncat') return [...BASE_COLS, 'カテゴリー'];
+  if (l.kind === 'rakutencat') return ['URL', '会社名（商号）', '郵便番号', '住所', '代表者', 'ストア名', '運営責任者', 'お問い合わせ電話番号', 'お問い合わせメールアドレス', 'サブカテゴリー', 'お問い合わせフォームURL'];
   return [...BASE_COLS, 'サブカテゴリー']; // カテゴリー別・Yahoo!ショッピング全件
 };
 
