@@ -20,7 +20,7 @@ const fontCss = pathToFileURL(join(root, 'node_modules/@fontsource/noto-sans-jp/
 const fontCss5 = pathToFileURL(join(root, 'node_modules/@fontsource/noto-sans-jp/500.css')).href;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const KIND = { category: 'カテゴリー別', region: '地方別', all: '全件データ', segment: '条件別', regioncat: '地方×カテゴリー' };
+const KIND = { category: 'カテゴリー別', region: '地方別', all: '全件データ', segment: '条件別', regioncat: '地方×カテゴリー', rakutencat: '楽天市場×カテゴリー' };
 const yen = (n) => `¥${n.toLocaleString('ja-JP')}`;
 
 const only = process.argv.find((a) => a.startsWith('--ids='))?.slice(6).split(',');

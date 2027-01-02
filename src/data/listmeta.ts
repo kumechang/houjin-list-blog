@@ -62,6 +62,33 @@ LIST_META['168106389'] = { slug: 'multi-mall', name: '複数モール出店企�
 LIST_META['168106399'] = { slug: 'popular-stores', name: 'Yahoo!ショッピング人気ストア', angle: 'Yahoo!ショッピングの出店企業のうち、評価件数が300件以上、かつ評価平均が4.0以上のストアのリストです。評価件数の多い順に並べていて、評価平均・評価件数も入っています。お客様からの評価が集まっている店舗が中心です。', ideas: ['評価の高い店舗に向けた、さらに伸ばすためのページやバナーの提案', 'お客様の声を活かした商品ページ・特集の制作', '運用の負担を減らす、撮影やSNS運用の提案'], jobs: ['web-designer', 'photographer', 'sns-operator', 'ad-operator'] };
 LIST_META['168106408'] = { slug: 'own-site', name: 'Yahoo!ショッピング自社サイトあり', angle: 'Yahoo!ショッピングに出店していて、自社サイト（関連サイト）も持っている企業のリストです。ストア情報に関連サイトが載っている店舗を集めていて、関連サイトの名前とURL、評価平均・評価件数も入っています。', ideas: ['自社サイトの見直しやリニューアルの提案', '自社サイトとモールで統一した商品写真の制作', '自社サイトの文章やSNSでの発信の提案'], jobs: ['web-designer', 'writer', 'sns-operator', 'ec-operator', 'seo-writer'] };
 
+// ---- 楽天市場×カテゴリー (楽天市場のカテゴリーごとのリスト。ideas・jobs・切り口は、近いYahoo!ショッピングのカテゴリーから借りる) ----
+const RAKUTEN_CAT: Record<string, { slug: string; name: string; like: string }> = {
+  '171992734': { slug: 'rakuten-car-bike', name: '車・バイク', like: '64570267' },
+  '171992610': { slug: 'rakuten-electronics', name: '家電・パソコン・スマホ・カメラ', like: '64570342' },
+  '171992438': { slug: 'rakuten-pets', name: 'ペット用品', like: '64570257' },
+  '171992407': { slug: 'rakuten-sports-outdoor', name: 'スポーツ・アウトドア・ゴルフ', like: '64570122' },
+  '171992374': { slug: 'rakuten-interior-diy', name: 'インテリア・ガーデン・DIY・リフォーム', like: '64570213' },
+  '171992343': { slug: 'rakuten-kitchen-daily', name: 'キッチン・日用品・文具', like: '64570241' },
+  '171992313': { slug: 'rakuten-toys-hobby', name: 'おもちゃ・ホビー・ゲーム・楽器', like: '64570137' },
+  '171992284': { slug: 'rakuten-baby-kids', name: 'ベビー・キッズ・マタニティ', like: '64570350' },
+  '171992214': { slug: 'rakuten-bags-jewelry', name: 'バッグ・ジュエリー・腕時計', like: '64570365' },
+  '171992190': { slug: 'rakuten-fashion', name: 'ファッション・靴', like: '64570365' },
+  '171992164': { slug: 'rakuten-beauty-health', name: '美容・健康・医薬品', like: '64570204' },
+  '171992142': { slug: 'rakuten-sweets', name: 'スイーツ・お菓子', like: '64570170' },
+  '171992115': { slug: 'rakuten-food', name: '食品・飲料・お酒', like: '64570170' },
+};
+for (const [id, r] of Object.entries(RAKUTEN_CAT)) {
+  const like = LIST_META[r.like];
+  LIST_META[id] = {
+    slug: r.slug,
+    name: `楽天市場の${r.name}`,
+    angle: `楽天市場の「${r.name}」カテゴリに出品している企業のリストです。${like.angle.split('。').slice(1).join('。')}`,
+    ideas: like.ideas,
+    jobs: like.jobs,
+  };
+}
+
 // ---- 地方×カテゴリー (地方別リストとカテゴリー別リストの組み合わせ。2,000店以上ある組み合わせだけを商品化) ----
 const REGION_CAT: Record<string, { name: string; slug: string; prefectures: string; id: string }> = {
   関東: { name: '関東地方', slug: 'kanto', prefectures: '茨城県、栃木県、群馬県、埼玉県、千葉県、東京都、神奈川県', id: '66662659' },

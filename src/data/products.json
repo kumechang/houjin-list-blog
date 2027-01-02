@@ -403,6 +403,162 @@
    }
   },
   {
+   "id": "171992734",
+   "name": "楽天市場 車・バイクカテゴリ法人名簿データ(CSVデータ/約1300件)",
+   "price": 900,
+   "records": 1300,
+   "yenPerRecord": 0.69,
+   "url": "https://listshop.base.ec/items/171992734",
+   "label": "楽天市場 車・バイクカテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992610",
+   "name": "楽天市場 家電・パソコン・スマホ・カメラカテゴリ法人名簿データ(CSVデータ/約4400件)",
+   "price": 3000,
+   "records": 4400,
+   "yenPerRecord": 0.68,
+   "url": "https://listshop.base.ec/items/171992610",
+   "label": "楽天市場 家電・パソコン・スマホ・カメラカテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992438",
+   "name": "楽天市場 ペット用品カテゴリ法人名簿データ(CSVデータ/約2100件)",
+   "price": 1400,
+   "records": 2100,
+   "yenPerRecord": 0.67,
+   "url": "https://listshop.base.ec/items/171992438",
+   "label": "楽天市場 ペット用品カテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992407",
+   "name": "楽天市場 スポーツ・アウトドア・ゴルフカテゴリ法人名簿データ(CSVデータ/約4600件)",
+   "price": 3200,
+   "records": 4600,
+   "yenPerRecord": 0.7,
+   "url": "https://listshop.base.ec/items/171992407",
+   "label": "楽天市場 スポーツ・アウトドア・ゴルフカテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992374",
+   "name": "楽天市場 インテリア・ガーデン・DIY・リフォームカテゴリ法人名簿データ(CSVデータ/約6500件)",
+   "price": 4500,
+   "records": 6500,
+   "yenPerRecord": 0.69,
+   "url": "https://listshop.base.ec/items/171992374",
+   "label": "楽天市場 インテリア・ガーデン・DIY・リフォームカテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992343",
+   "name": "楽天市場 キッチン・日用品・文具カテゴリ法人名簿データ(CSVデータ/約7000件)",
+   "price": 4900,
+   "records": 7000,
+   "yenPerRecord": 0.7,
+   "url": "https://listshop.base.ec/items/171992343",
+   "label": "楽天市場 キッチン・日用品・文具カテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992313",
+   "name": "楽天市場 おもちゃ・ホビー・ゲーム・楽器カテゴリ法人名簿データ(CSVデータ/約5100件)",
+   "price": 3500,
+   "records": 5100,
+   "yenPerRecord": 0.69,
+   "url": "https://listshop.base.ec/items/171992313",
+   "label": "楽天市場 おもちゃ・ホビー・ゲーム・楽器カテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992284",
+   "name": "楽天市場 ベビー・キッズ・マタニティカテゴリ法人名簿データ(CSVデータ/約4200件)",
+   "price": 2900,
+   "records": 4200,
+   "yenPerRecord": 0.69,
+   "url": "https://listshop.base.ec/items/171992284",
+   "label": "楽天市場 ベビー・キッズ・マタニティカテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992214",
+   "name": "楽天市場 バッグ・ジュエリー・腕時計カテゴリ法人名簿データ(CSVデータ/約4100件)",
+   "price": 2800,
+   "records": 4100,
+   "yenPerRecord": 0.68,
+   "url": "https://listshop.base.ec/items/171992214",
+   "label": "楽天市場 バッグ・ジュエリー・腕時計カテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992190",
+   "name": "楽天市場 ファッション・靴カテゴリ法人名簿データ(CSVデータ/約3400件)",
+   "price": 2300,
+   "records": 3400,
+   "yenPerRecord": 0.68,
+   "url": "https://listshop.base.ec/items/171992190",
+   "label": "楽天市場 ファッション・靴カテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992164",
+   "name": "楽天市場 美容・健康・医薬品カテゴリ法人名簿データ(CSVデータ/約5900件)",
+   "price": 4100,
+   "records": 5900,
+   "yenPerRecord": 0.69,
+   "url": "https://listshop.base.ec/items/171992164",
+   "label": "楽天市場 美容・健康・医薬品カテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992142",
+   "name": "楽天市場 スイーツ・お菓子カテゴリ法人名簿データ(CSVデータ/約2900件)",
+   "price": 2000,
+   "records": 2900,
+   "yenPerRecord": 0.69,
+   "url": "https://listshop.base.ec/items/171992142",
+   "label": "楽天市場 スイーツ・お菓子カテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
+   "id": "171992115",
+   "name": "楽天市場 食品・飲料・お酒カテゴリ法人名簿データ(CSVデータ/約5400件)",
+   "price": 3700,
+   "records": 5400,
+   "yenPerRecord": 0.69,
+   "url": "https://listshop.base.ec/items/171992115",
+   "label": "楽天市場 食品・飲料・お酒カテゴリ",
+   "kind": "rakutencat",
+   "mall": "楽天市場",
+   "dataDate": "2027-01-01"
+  },
+  {
    "id": "168106389",
    "name": "複数モール出店企業 法人名簿データ(CSVデータ/約16,400件)",
    "price": 8800,
@@ -871,5 +1027,5 @@
    "dataDate": "2026-12-22"
   }
  ],
- "updatedAt": "2027-01-01T21:41:35.647Z"
+ "updatedAt": "2027-01-02T01:11:46.373Z"
 }
